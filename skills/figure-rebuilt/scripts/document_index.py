@@ -41,6 +41,13 @@ class DocumentIndex:
         if len(ds)!=1 or doi is not None and normalize_doi(doi) not in ds:raise ValueError("DOI mismatch")
         self.doi=next(iter(ds))
         self.figures=self._figures();self.tables=self._tables();self.references=self._references()
+        # Explicit variant definitions are often in the methods or results
+        # rather than a figure caption. Preserve whole native paragraph.
+        self.definition_sources=[]
+        for el in self.body.xpath(".//p[not(ancestor::fig or ancestor::figure or ancestor::table-wrap or ancestor::table or ancestor::ref-list or ancestor::figcaption)]"):
+            value=text(el)
+            if "represents the incorporation of" in value.lower():
+                self.definition_sources.append((self.loc(el),value))
     def loc(self,el):
         return dict(dom_path=el.getroottree().getpath(el),element_id=el.get("id"))
     def _figures(self):

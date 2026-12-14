@@ -2,10 +2,17 @@
 from __future__ import annotations
 import re
 
-MIX=re.compile(r"\b(?:mix(?:ing|ture)?\s+(?:proportions?|formulations?|designs?|compositions?)|mix\s+ratios?|mixture\s+ratios?|proportions?\s+of\s+(?:the\s+)?(?:mix(?:ture)?s?|specimens?|samples?)|mix(?:ture)?\s+parameters?)\b",re.I)
-KEY=re.compile(r"^(?:samples?|specimens?|mix(?:ture)?(?:\s+(?:id|no\.?|code|number|name))?|sample\s+(?:id|no\.?|code|number|name)|specimen\s+(?:id|no\.?|code|number|name)|designation|mixture\s+designation)$",re.I)
+MIX=re.compile(r"\b(?:mix(?:ing|ture)?\s+(?:proportions?|formulations?|designs?|compositions?|ratios?)|mix\s+ratios?|mixture\s+ratios?|proportions?\s+of\s+(?:the\s+)?(?:mix(?:ture)?s?|specimens?|samples?)|mix(?:ture)?\s+parameters?|compositions?\s+of\s+(?:cement paste|concrete|mortar|lightweight composite)|(?:cementitious|grouting)\s+material\s+proportioning\s+program)\b",re.I)
+KEY=re.compile(r"^(?:samples?|specimens?|mix(?:ture)?(?:\s+(?:id|no\.?|code|number|name))?|sample\s+(?:id|no\.?|code|number|name)|specimen\s+(?:id|no\.?|code|number|name)|designation|mixture\s+designation|code|materials?\s+number|mark\s+of\s+compositions?|denomination)$",re.I)
 CODE=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+\-]{0,59}")
 ALIAS_GROUP=re.compile(r"([A-Za-z0-9][A-Za-z0-9_.+\-]{0,59})\s*\(([^()]+)\)")
+
+def is_recipe_caption(text):
+    """Reject composition characterisation tables even if a sample column exists."""
+    if not MIX.search(text):return False
+    if re.search(r"\b(?:chemical|elemental|oxide|mineral(?:ogical)?)\s+compositions?\b|\b(?:XRF|EDS|EDX)\b",text,re.I):
+        return False
+    return True
 
 def expand_cells(rows):
     """Expand only explicit DOM spans, retaining original cell locators.
@@ -48,7 +55,7 @@ def codes_from_cell(value):
 def registry(index,graph):
     found={};skipped=[]
     for t in index.tables:
-        if not MIX.search(t["caption"]):continue
+        if not is_recipe_caption(t["caption"]):continue
         rows=t["rows"];head_count=sum(r["header"] for r in rows)
         if not head_count or head_count==len(rows) or not all(r["header"]==(i<head_count) for i,r in enumerate(rows)):
             skipped.append(dict(table_id=t["table_id"],reason="noncontiguous_header"));continue
@@ -66,12 +73,13 @@ def registry(index,graph):
         if len(matches)!=1 or len(cols)<2:
             skipped.append(dict(table_id=t["table_id"],reason="no_unique_specimen_header"));continue
         k=matches[0];cap=graph.source(t["caption_locator"],t["caption"])
+        spanning=[graph.source(c["locator"],c["text"]) for c in t.get("spanning_headers",[]) if c["text"]]
         for row,c in zip(rows[head_count:],grid[head_count:]):
             label=c[k]["text"];codes=codes_from_cell(label)
             # A row-spanned specimen identifier describes a group, not
             # necessarily one recipe. Do not create an assumed recipe.
             if c[k]["rowspan"]!=1 or not codes or not any(v["text"] for i,v in enumerate(c) if i!=k):continue
-            evidence=[cap,graph.source(c[k]["locator"],label)]
+            evidence=[cap,graph.source(c[k]["locator"],label),*spanning]
             values=[]
             for i,(hs,v) in enumerate(zip(cols,c)):
                 if i==k or not hs[-1]["text"] or not v["text"]:continue
@@ -83,10 +91,10 @@ def registry(index,graph):
                                    header_evidence=he,value_evidence=ve,explicit_rowspan=v["rowspan"]))
             if not values:continue
             row_id=graph.node("MixtureRow",[t["table_id"],row["locator"]],table_id=t["table_id"],
-                              literal_specimen_cell=label,specimen_codes=codes,cells=values,
+                              literal_specimen_cell=label,specimen_codes=codes,cells=values,unassigned_spanning_header_evidence=spanning,
                               structure_status=t.get("structure_status","native_table_structure"))
             for code in codes:
-                found.setdefault(code,[]).append(dict(row_id=row_id,evidence=evidence,values=values,shared_recipe=len(codes)>1,partial=t.get("structure_status")=="partial_pdf_alignment_review_required"))
+                found.setdefault(code,[]).append(dict(row_id=row_id,evidence=evidence,values=values,shared_recipe=len(codes)>1,partial=t.get("structure_status") in ("partial_pdf_alignment_review_required","rectangular_aligned_pdf_rows_review_required")))
     result={}
     for code,rows in sorted(found.items()):
         sid=graph.node("Specimen",code,code=code,scope="document_local")

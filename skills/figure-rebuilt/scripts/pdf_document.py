@@ -10,7 +10,7 @@ import pdfplumber
 import pypdfium2
 from semantic_schema import canonical,digest,normalize_doi
 from figure_inventory import candidates,propose,box,union
-from specimen_registry import MIX,KEY,CODE
+from specimen_registry import is_recipe_caption,KEY,CODE
 
 DOI=re.compile(r"10\.\d{4,9}/[A-Za-z0-9._()/;-]+")
 TABLE=re.compile(r"^Table\s+(\d+)\.\s+")
@@ -135,7 +135,7 @@ class PDFDocument:
     def _tables(self,p,n,lines):
         for j,l in enumerate(lines):
             cap=normalized(l["text"])
-            if not TABLE.match(cap) or not MIX.search(cap):continue
+            if not TABLE.match(cap) or not is_recipe_caption(cap):continue
             loc=dict(page=n,kind="table_caption",line_index=j,bbox_pt=list(box(l)),extraction="dedupe_chars_1pt_x_tolerance_1")
             # Only consider a table immediately below its caption, with
             # full-width top/header/bottom rules. Ignore later tables.
@@ -163,7 +163,8 @@ class PDFDocument:
                 raw=normalized(crop.extract_text(x_tolerance=1) or "")
                 rawloc=dict(page=n,kind="bounded_table_text",bbox_pt=list(bounds),extraction="dedupe_chars_1pt_x_tolerance_1")
                 if raw:self._record(rawloc,raw)
-                partial=self._partial_rows(crop,n,loc,cap,h["top"])
+                partial=self._rectangular_rows(crop,n,loc,cap,h["top"])
+                if partial is None:partial=self._partial_rows(crop,n,loc,cap,h["top"])
                 if partial is not None:self.tables.append(partial)
                 self.skipped_pdf_tables.append(dict(page=n,caption=cap,reason="complex_or_unruled_table",locator=rawloc,text=raw,partial_rows_retained=partial is not None));continue
             t=ts[0];rows=[]
@@ -184,6 +185,26 @@ class PDFDocument:
                 self.skipped_pdf_tables.append(dict(page=n,caption=cap,reason="merged_or_empty_cells"));continue
             self._record(loc,cap)
             self.tables.append(dict(table_id=f"page{n}-table{j}",caption=cap,caption_locator=loc,rows=rows))
+    def _rectangular_rows(self,crop,n,loc,cap,header_bottom):
+        from pdf_aligned_table import recover,rows,union as word_union
+        m=recover(crop.extract_words(x_tolerance=1),header_bottom,KEY)
+        if m is None:return None
+        def cell(ws,tag):
+            ws=[w for row in rows(ws) for w in row]
+            text=normalized(" ".join(w["text"] for w in ws))
+            cl=dict(page=n,kind="aligned_pdf_words",bbox_pt=word_union(ws),word_boxes=[list(box(w)) for w in ws],extraction="dedupe_chars_1pt_x_tolerance_1")
+            self._record(cl,text)
+            return dict(text=text,locator=cl,rowspan=1,colspan=1,tag=tag)
+        heads=[cell(ws,"th") for ws in m["header"]]
+        table_rows=[dict(cells=heads,header=True,locator=dict(page=n,kind="aligned_pdf_header",bbox_pt=list(union([c["locator"]["bbox_pt"] for c in heads]))))]
+        for r in m["rows"]:
+            cells=[cell(ws,"td") for ws in r]
+            table_rows.append(dict(cells=cells,header=False,locator=dict(page=n,kind="aligned_pdf_row",bbox_pt=list(union([c["locator"]["bbox_pt"] for c in cells])))))
+        # Keep spanning headings as raw source, not assumed unit or material assignments.
+        self._record(loc,cap)
+        return dict(table_id=f"page{n}-rectangular-{loc['line_index']}",caption=cap,caption_locator=loc,rows=table_rows,structure_status=m["extraction"],
+                    spanning_headers=[cell(ws,"th") for ws in m["spanning_headers"]])
+
     def _partial_rows(self,crop,n,loc,cap,header_bottom):
         """Recover only words directly aligned to a sample row. No span fill.
         The explicit header rule and word positions constrain columns;

@@ -53,12 +53,28 @@ def style_support(image,plot,entry):
 def roster(graph):
     return {n["code"]:n["id"] for n in graph["nodes"] if n["kind"]=="Specimen"}
 
+def canonical_code(s):
+    """Only typography equivalence: no case folding, digit correction or fuzzy match."""
+    s=s.strip().translate(str.maketrans({"‐":"-","‑":"-","–":"-","−":"-"}))
+    return re.sub(r"\s*-\s*","-",s)
+
+def code_match(s,codes):
+    """Formatting-only match, reject competing canonical spellings."""
+    k=canonical_code(s)
+    if not k:return None
+    hits=[c for c in codes if canonical_code(c)==k]
+    if len(hits)!=1:return None
+    return hits[0]
+
 def explicit_id(s,codes):
     # Match the full label, or explicit two-field forms only.
-    if s in codes:return s,None
+    match=code_match(s,codes)
+    if match is not None:return match,None
+    normalized=canonical_code(s)
     for code in sorted(codes,key=lambda q:(-len(q),q)):
-        if not s.startswith(code):continue
-        tail=s[len(code):]
+        k=canonical_code(code)
+        if not normalized.startswith(k) or code_match(k,codes)!=code:continue
+        tail=normalized[len(k):]
         m=re.fullmatch(r"\s*[,;:/]\s*(.+)",tail) or re.fullmatch(r"\s*\(\s*(.+?)\s*\)",tail)
         if m and (d:=duration(m[1])):return code,d
     return None,duration(s)
@@ -156,6 +172,7 @@ def build_series(image,plot,legends,subject,graph,measurement,ev,panel_id,full_c
         if support:visual.append(ev.add("series_color_components",support["bbox_px"],support))
         r=dict(series_id=identity("series_candidate",panel_id,e["entry_bbox_px"],e["text"]),
                legend_literal=e["text"],specimen_code=code,specimen_id=sid,
+               identity_method="literal_or_typographic_equivalence" if code and explicit_id(e["text"].strip(),codes)[0]==code else "explicit_caption_specimen_candidate" if code else "unresolved",
                recipe_edge_ids=[v["id"] for v in recipe],variant_edge_ids=[v["id"] for v in variant_links],
                base_recipe_edge_ids=[v["id"] for v in base_recipe],variant_conditions=variant_attrs,condition_candidate=condition,
                condition_role="curing_age_candidate" if condition and age_context else variable["role"] if variable and not condition else "unresolved",
