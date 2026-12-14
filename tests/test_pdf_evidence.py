@@ -67,7 +67,9 @@ class CalibrationTest(unittest.TestCase):
     def test_linear_reversed_y(self):
         self.assertAlmostEqual(Axis(200, 0, 100, 50).value(150), 25)
     def test_log_axis(self):
-        self.assertAlmostEqual(Axis(0, 1, 100, 100).value(50), 10)
+        self.assertAlmostEqual(Axis(0, 1, 100, 100, "log10").value(50), 10)
+    def test_log_reversed_axis(self):
+        self.assertAlmostEqual(Axis(100, 1, 0, 100, "log10").value(50), 10)
     def test_reject_invalid(self):
         for args in ((0, 0, 0, 1), (0, 0, 1, 10, "log10"),
                      (0, 0, 1, 1, "unknown")):
