@@ -25,4 +25,4 @@ RC2 development audit: 38 HTML-linked reports and 38 PDF-only reports from four 
 
 Alpha adds CLI checks, native dependency installation in CI, and release documentation; it does not claim new scientific accuracy. Complex tables, scan-only PDFs, unsupported DOI metadata, complex legends and series identities remain incomplete. Do not use candidate reports as automatically accepted research data.
 
-This repository currently has no explicit software license. Public visibility does not grant redistribution or reuse rights beyond applicable law and platform terms. A license must be selected by the rights holder before describing the project as open source.
+At the time of the v0.3.0-alpha.1 prerelease this repository had no explicit software license. It has since been licensed under the Apache License, Version 2.0; see ../LICENSE and ../NOTICE. The prerelease tag itself is unchanged.

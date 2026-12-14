@@ -176,3 +176,10 @@ them and builds review-only semantic reports with source/pixel evidence.
 Series candidates link legend styles, sample/recipe identities and fixed or
 variable conditions. See [RC2 development audit](benchmarks/v03_rc2/README.md).
 Full scientific association remains incomplete and V0.3 is not accepted.
+
+## License
+
+Figure-rebuilt is licensed under the Apache License, Version 2.0.
+See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for
+attribution. Third-party dependency licenses are listed in
+[docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
