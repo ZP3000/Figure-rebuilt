@@ -44,6 +44,17 @@ def load_inputs(path):
     return sha(data), items
 
 
+def load_package_pair(path_a, path_b):
+    """Validate both copies against their local PNGs, not just the same manifest."""
+    if path_a.resolve() == path_b.resolve():
+        raise ValueError("expected two separate reviewer package paths")
+    digest, items = load_inputs(path_a)
+    digest_b, _ = load_inputs(path_b)
+    if digest_b != digest:
+        raise ValueError("reviewer packages do not share the same frozen manifest")
+    return digest, items
+
+
 def valid_box(box, width, height):
     return (isinstance(box, list) and len(box) == 4
             and all(type(v) is int for v in box)
@@ -144,10 +155,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("inputs", "review-a", "review-b", "output"):
         p.add_argument("--"+name, required=True, type=Path)
+    p.add_argument("--inputs-b", type=Path, help="Second reviewer's own copy of the frozen manifest")
     args = p.parse_args()
-    digest, items = load_inputs(args.inputs)
-    report = compare(digest, items, json.loads(args.review_a.read_text()), json.loads(args.review_b.read_text()))
-    with args.output.open("x") as f:
+    digest, items = (load_package_pair(args.inputs, args.inputs_b)
+                     if args.inputs_b is not None else load_inputs(args.inputs))
+    report = compare(digest, items, json.loads(args.review_a.read_text(encoding="utf-8")), json.loads(args.review_b.read_text(encoding="utf-8")))
+    report["both_package_copies_verified"] = args.inputs_b is not None
+    with args.output.open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
         f.write("\n")
     return 0

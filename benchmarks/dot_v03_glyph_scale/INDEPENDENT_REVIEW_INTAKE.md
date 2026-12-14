@@ -22,11 +22,13 @@ caption assignment from labels, row order or plot similarity alone.
 
 ```sh
 python benchmarks/check_v03_manual_reviews.py \
-  --inputs inputs.json --review-a review-a.json --review-b review-b.json \
+  --inputs reviewer-a/inputs.json --inputs-b reviewer-b/inputs.json \
+  --review-a review-a.json --review-b review-b.json \
   --output disagreement-report.json
 ```
 
-This checks hashes, answerability, span validity, bounds and discrepancies at panel
+When given both input paths, this also verifies the images in each reviewer copy
+against the identical frozen manifest. This checks hashes, answerability, span validity, bounds and discrepancies at panel
 IoU 0.90 and label IoU 0.50, without changing any acceptance metric. It does not prove
 reviewer independence, approve identical reviews, adjudicate conflicting evidence, or
 write gold. Review discrepancies and document provenance before freezing any benchmark

@@ -96,6 +96,24 @@ class ReviewerIntakeTests(unittest.TestCase):
         result = self.compare()
         self.assertEqual(result["disagreements"][0]["discrepancies"], ["b:caption_span"])
 
+    def test_separate_copies_check_both_pngs(self):
+        second = self.tmp / "second"
+        second.mkdir()
+        manifest = second / self.path.name
+        manifest.write_bytes(self.path.read_bytes())
+        img = second / self.item["image"]
+        img.write_bytes((self.tmp / self.item["image"]).read_bytes())
+        self.assertEqual(check.load_package_pair(self.path, manifest), (self.digest, self.items))
+        img.write_bytes(b"edited after packet assembly")
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            check.load_package_pair(self.path, manifest)
+        img.write_bytes((self.tmp / self.item["image"]).read_bytes())
+        manifest.write_bytes(self.path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "same frozen manifest"):
+            check.load_package_pair(self.path, manifest)
+        with self.assertRaisesRegex(ValueError, "separate reviewer"):
+            check.load_package_pair(self.path, self.path)
+
     def test_file_tampering_rejected(self):
         (self.tmp/"image.png").write_bytes(b"replaced")
         with self.assertRaisesRegex(ValueError,"checksum"):
