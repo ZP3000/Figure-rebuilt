@@ -1,0 +1,62 @@
+{
+  "r2-final-score": {
+    "method": "anchor-repair",
+    "figures": 13,
+    "correct_review_priorities": 13,
+    "incorrect_review_priorities": 0,
+    "abstentions": 0,
+    "correct_candidate_figures": 13,
+    "total_seconds": 2.215,
+    "scientific_acceptance": false
+  },
+  "r3-final-score": {
+    "method": "anchor-repair",
+    "figures": 10,
+    "correct_review_priorities": 9,
+    "incorrect_review_priorities": 1,
+    "abstentions": 0,
+    "correct_candidate_figures": 9,
+    "total_seconds": 0.829,
+    "scientific_acceptance": false
+  },
+  "r4-final-score": {
+    "method": "anchor-repair",
+    "figures": 10,
+    "correct_review_priorities": 9,
+    "incorrect_review_priorities": 1,
+    "abstentions": 0,
+    "correct_candidate_figures": 9,
+    "total_seconds": 0.751,
+    "scientific_acceptance": false
+  },
+  "r2-edge-score": {
+    "method": "anchor-edge",
+    "figures": 13,
+    "correct_review_priorities": 13,
+    "incorrect_review_priorities": 0,
+    "abstentions": 0,
+    "correct_candidate_figures": 13,
+    "total_seconds": 2.046,
+    "scientific_acceptance": false
+  },
+  "r3-edge-score": {
+    "method": "anchor-edge",
+    "figures": 10,
+    "correct_review_priorities": 8,
+    "incorrect_review_priorities": 2,
+    "abstentions": 0,
+    "correct_candidate_figures": 9,
+    "total_seconds": 0.792,
+    "scientific_acceptance": false
+  },
+  "r4-edge-score": {
+    "method": "anchor-edge",
+    "figures": 10,
+    "correct_review_priorities": 9,
+    "incorrect_review_priorities": 1,
+    "abstentions": 0,
+    "correct_candidate_figures": 9,
+    "total_seconds": 0.753,
+    "scientific_acceptance": false
+  }
+}

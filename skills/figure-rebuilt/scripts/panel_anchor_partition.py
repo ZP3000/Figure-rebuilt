@@ -25,7 +25,7 @@ def _union(a,b):
 def _overlap(a,b):
     return min(a[2],b[2])>max(a[0],b[0]) and min(a[3],b[3])>max(a[1],b[1])
 
-def partition(image,labels,beam=8,max_states=1200):
+def partition(image,labels,beam=8,max_states=1200,edge_aware=False):
     """Bounded local label partitions, with geometry-only review priority."""
     if beam<1 or max_states<1:raise ValueError("positive search budgets required")
     im=image.convert("RGB");W,H=im.size
@@ -33,9 +33,20 @@ def partition(image,labels,beam=8,max_states=1200):
               frame_strips=[],status="review_required",downstream_eligible=False)
     if not 2<=len(labels)<=26 or len({p["label"] for p in labels})!=len(labels):
         return dict(base,reason="invalid_label_set")
+    normalized=[]
     for p in labels:
-        x,y,z,t=p["bbox_px"]
+        b=p["bbox_px"]
+        if len(b)!=4 or any(isinstance(v,(bool,np.bool_)) or not isinstance(v,(int,float,np.integer,np.floating)) or not math.isfinite(v) for v in b):
+            raise ValueError("invalid label coordinate")
+        x,y,z,t=b
         if not 0<=x<z<=W or not 0<=y<t<=H:raise ValueError("invalid label bounds")
+        q=[math.floor(x),math.floor(y),math.ceil(z),math.ceil(t)]
+        # Outward rounding at raster slicing boundary; preserve projected
+        # coordinates from OCR transforms as distinct evidence.
+        item=dict(p,bbox_px=q)
+        if list(b)!=q:item["original_label_bbox_px"]=list(b)
+        normalized.append(item)
+    labels=normalized
     if any(_overlap(a["bbox_px"],b["bbox_px"]) for i,a in enumerate(labels) for b in labels[i+1:]):
         return dict(base,reason="overlapping_labels")
     labels=sorted(labels,key=lambda v:v["label"])
@@ -100,15 +111,21 @@ def partition(image,labels,beam=8,max_states=1200):
                     if not len(valid):continue
                     # Each connected low-ink band supplies one candidate.
                     for run in _runs(valid.tolist()):
-                        k=min(run,key=lambda k:(float(cross[k])+float(min(proj[k-1],proj[k])/length)*2,abs(k-(run[0]+run[-1])/2)))
+                        def edge_support(k):
+                            # A narrow seam can be just before a dense tile.
+                            # Preserve the near-empty side in the neighboring
+                            # panel, rather than clipping its detached label.
+                            jump=abs(float(sp[k])-float(sp[k-1]))/length
+                            return jump if edge_aware and len(run)<=max(4,round(.02*size)) and jump>=.20 else 0.
+                        k=min(run,key=lambda k:(float(cross[k])+float(min(proj[k-1],proj[k])/length)*2-.08*edge_support(k),abs(k-(run[0]+run[-1])/2)))
                         gutter=len(run)/size
                         # Anchor interval only supplies a weak prior; do not
                         # assume all labels are upper-left or panels equal.
                         balance=abs(k/size-j/len(order))
-                        cost=4*float(cross[k])+3*float(min(proj[k-1],proj[k])/length)+.025*balance-.9*gutter
+                        cost=4*float(cross[k])+3*float(min(proj[k-1],proj[k])/length)+.025*balance-.9*gutter-.08*edge_support(k)
                         splits.append((cost,axis,k+lo,tuple(sorted(left)),tuple(sorted(right)),
                                        dict(axis=axis,coordinate=k+lo,segment=list(region),
-                                            gutter_px=len(run),strong_crossing=float(cross[k]),
+                                            gutter_px=len(run),strong_crossing=float(cross[k]),density_edge_support=edge_support(k),
                                             adjacent_ink_fraction=float(min(proj[k-1],proj[k])/length))))
             # Beam cuts per node; cap is algorithmic, reported as approximate
             # search rather than proof that the optimum is unique.
@@ -180,14 +197,14 @@ def partition(image,labels,beam=8,max_states=1200):
         results=[(h["scores"][0],h["layouts"][0],h["cuts"][0])]+results
         selected=0
     return dict(base,layouts=layouts,selected=selected,search_truncated=truncated,
-                preferred_shared_hypothesis=preferred_shared,
+                preferred_shared_hypothesis=preferred_shared,edge_aware=edge_aware,
                 shared_hypotheses=shared,states=count,isolated_noise_pixels_removed=noise,
                 cuts=[r[2] for r in results],scores=scores,beam_pruned=pruned,
                 content_audit=content_audit(raw,strong,layouts[selected],
-                    [shared[preferred_shared]["region"]["bbox_px"]] if preferred_shared is not None else []) if selected is not None else None,
+                    [shared[preferred_shared]["region"]["bbox_px"]] if preferred_shared is not None else [],denoised=mask) if selected is not None else None,
                 reason="ranked_local_review_candidate" if selected is not None else "no_supported_partition")
 
-def content_audit(raw,strong,layout,shared=()):
+def content_audit(raw,strong,layout,shared=(),denoised=None):
     """Measure coverage and split connected ink; never change source pixels.
 
     Full-image pixel ownership is explicitly audited. Small isolated marks
@@ -202,6 +219,7 @@ def content_audit(raw,strong,layout,shared=()):
         sub[sub==0]=i
     missing=owner==0
     n=int(raw.sum());ns=int(strong.sum())
+    if denoised is None:denoised,_=_remove_isolated_noise(raw)
     _,ids,stats,_=cv2.connectedComponentsWithStats(strong.astype("uint8"),8)
     splits=[];unassigned=[]
     for j,(x,y,w,h,area) in enumerate(stats[1:],1):
@@ -217,9 +235,69 @@ def content_audit(raw,strong,layout,shared=()):
                                    unassigned_pixels=int(counts[values==0][0])))
     return dict(raw_ink_pixels=n,strong_ink_pixels=ns,
                 raw_ink_unassigned=int((raw&missing).sum()),
+                non_noise_ink_unassigned=int((denoised&missing).sum()),
+                isolated_noise_ink_unassigned=int(((raw&~denoised)&missing).sum()),
                 strong_ink_unassigned=int((strong&missing).sum()),
                 raw_ink_coverage=1-int((raw&missing).sum())/max(1,n),
                 strong_ink_coverage=1-int((strong&missing).sum())/max(1,ns),
                 overlap_pixels=overlap,split_substantial_components=splits,
                 partially_unassigned_substantial_components=unassigned,
                 review_required=True)
+
+def prefer_edge_repair(base,alternate):
+    """Prefer a repair only if ownership evidence strictly improves.
+
+    A split component can contain touching marks from different panels.
+    Minority pixel counts are not semantic truth. Require a strict subset
+    of split substantial source components and no loss/overlap increase.
+    The alternative must never be upgraded to a verified crop.
+    """
+    if base.get("selected") is None or alternate.get("selected") is None:
+        return False
+    a=base.get("content_audit");b=alternate.get("content_audit")
+    if not a or not b or alternate.get("search_truncated"):return False
+    def keys(q):
+        return {(tuple(x["bbox_px"]),x["area"]) for x in q["split_substantial_components"]}
+    def shared_region(q):
+        i=q.get("preferred_shared_hypothesis")
+        return None if i is None else q["shared_hypotheses"][i]["region"]["bbox_px"]
+    return (keys(b)<keys(a) and
+            b["strong_ink_unassigned"]<=a["strong_ink_unassigned"] and
+            b["non_noise_ink_unassigned"]<=a["non_noise_ink_unassigned"] and
+            b["overlap_pixels"]<=a["overlap_pixels"] and
+            shared_region(alternate)==shared_region(base))
+
+def partition_with_edge_repair(image,labels,beam=8,max_states=1200):
+    """Run anchor baseline, try narrow density edges only on split-ink risk."""
+    base=partition(image,labels,beam,max_states)
+    audit=base.get("content_audit") or {}
+    if base["selected"] is None or not audit.get("split_substantial_components"):
+        return dict(base,repair=dict(attempted=False,chosen="baseline",
+                        reason="no_selected_layout_or_no_split_component"))
+    alt=partition(image,labels,beam,max_states,edge_aware=True)
+    chosen=prefer_edge_repair(base,alt)
+    result=dict(alt if chosen else base)
+    result["repair"]=dict(attempted=True,chosen="edge" if chosen else "baseline",
+        reason="strict_subset_of_split_components_no_content_loss" if chosen else "no_clear_ownership_improvement",
+        baseline=base,alternate=alt)
+    return result
+
+def main():
+    import argparse,json,hashlib
+    from pathlib import Path
+    from PIL import Image
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("image",type=Path)
+    p.add_argument("--labels",type=Path,required=True,help="JSON list of label and source-pixel bbox_px")
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--edge-repair",action="store_true")
+    a=p.parse_args()
+    labels=json.loads(a.labels.read_text(encoding="utf-8"))
+    if not isinstance(labels,list):raise ValueError("labels must be a list")
+    with Image.open(a.image) as im:
+        r=partition_with_edge_repair(im,labels) if a.edge_repair else partition(im,labels)
+    r.update(image_sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),
+             labels_sha256=hashlib.sha256(a.labels.read_bytes()).hexdigest(),
+             source="caller_supplied_anchors",coordinate_frame="source_pixels_top_left_half_open")
+    with a.output.open("x",encoding="utf-8") as f:json.dump(r,f,indent=2,ensure_ascii=False,allow_nan=False)
+if __name__=="__main__":main()

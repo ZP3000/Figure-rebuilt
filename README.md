@@ -128,3 +128,12 @@ mapping, normalized image and core scales, local OCR and component punctuation
 evidence. The default remains baseline; this opt-in mode remains review-only.
 [DOI-disjoint holdout R3](benchmarks/v03_scale_engine_holdout/README.md) found no
 net label-recall gain and one lost correct priority. V0.3 is not accepted.
+
+### Experimental label-anchored geometry
+
+`panel_anchor_partition.py IMAGE --labels LABELS.json --output OUT.json --edge-repair`
+produces review-only local partitions with explicit ink-ownership audit. It does
+not change the default detector. [Frozen geometry holdout](benchmarks/v03_anchor_geometry/README.md)
+and [conditional seam repair](benchmarks/v03_anchor_repair/README.md) report
+oracle-anchor results, not end-to-end acceptance. See the
+[scientific semantic association plan](docs/SCIENTIFIC_SEMANTIC_ASSOCIATION_PLAN.md).

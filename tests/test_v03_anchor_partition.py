@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"skills/figure-rebuilt/scripts"))
-from panel_anchor_partition import partition,content_audit
+from panel_anchor_partition import partition,content_audit,prefer_edge_repair,partition_with_edge_repair
 from panel_geometry import box_iou
 
 def fixture(boxes,anchors=None,size=(300,240)):
@@ -60,3 +60,40 @@ class AnchorTest(unittest.TestCase):
         l=[dict(bbox_px=[0,0,40,25]),dict(bbox_px=[40,0,80,25])]
         self.assertLess(content_audit(m,m,l)["strong_ink_coverage"],1.)
         self.assertEqual(content_audit(m,m,l,[[5,30,70,34]])["strong_ink_coverage"],1.)
+
+    def test_edge_repair_must_remove_split_without_new_damage(self):
+        def result(parts,non_noise=0,strong=0,overlap=0):
+            return dict(selected=0,search_truncated=False,preferred_shared_hypothesis=None,
+               content_audit=dict(split_substantial_components=[dict(bbox_px=b,area=30) for b in parts],
+                   non_noise_ink_unassigned=non_noise,strong_ink_unassigned=strong,overlap_pixels=overlap))
+        a=[1,2,10,20];b=[20,2,30,20];c=[40,2,50,20]
+        base=result([a,b])
+        self.assertTrue(prefer_edge_repair(base,result([a])))
+        self.assertFalse(prefer_edge_repair(base,result([c])))
+        self.assertFalse(prefer_edge_repair(base,result([a],non_noise=1)))
+        self.assertFalse(prefer_edge_repair(base,result([a],strong=1)))
+        self.assertFalse(prefer_edge_repair(base,result([a],overlap=1)))
+        self.assertFalse(prefer_edge_repair(base,result([a,b])))
+    def test_clean_layout_not_replaced(self):
+        im,ls=fixture([[5,5,140,235],[155,5,295,235]])
+        r=partition_with_edge_repair(im,ls)
+        self.assertFalse(r["repair"]["attempted"])
+        self.assertEqual(r["repair"]["chosen"],"baseline")
+        self.assertFalse(r["downstream_eligible"])
+    def test_audit_noise_is_not_silently_discarded(self):
+        raw=np.zeros((40,80),bool);raw[8:30,5:25]=True;raw[0,79]=True
+        strong=raw.copy();strong[0,79]=False
+        r=content_audit(raw,strong,[dict(bbox_px=[0,0,40,40])])
+        self.assertEqual(r["raw_ink_unassigned"],1)
+        self.assertEqual(r["non_noise_ink_unassigned"],0)
+        self.assertEqual(r["isolated_noise_ink_unassigned"],1)
+
+    def test_fractional_anchor_rounding_preserves_source_evidence(self):
+        im,ls=fixture([[5,5,140,235],[155,5,295,235]])
+        ls[0]["bbox_px"]=[8.2,8.1,16.7,17.8]
+        r=partition(im,ls)
+        self.assertIsNotNone(r["selected"])
+        q=next(p for p in r["layouts"][r["selected"]] if p["label"]=="a")["label_evidence"]
+        self.assertEqual(q["bbox_px"],[8,8,17,18])
+        self.assertEqual(q["original_label_bbox_px"],ls[0]["bbox_px"])
+        self.assertEqual(ls[0]["bbox_px"],[8.2,8.1,16.7,17.8])

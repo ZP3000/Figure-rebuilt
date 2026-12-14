@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"skills/figure-rebuilt/scripts"),str(ROOT/"benchmarks")]
-from panel_anchor_partition import partition
+from panel_anchor_partition import partition,partition_with_edge_repair
 from panel_geometry import labelled_layouts
 from evaluate_v03_modular import layout_metrics
 
@@ -25,7 +25,7 @@ def predict(corpus,output,method):
         labels=[dict(label=p["label"],bbox_px=p["label_bbox_px"],source="oracle_geometry_only") for p in t["panels"]]
         start=time.perf_counter()
         with Image.open(path) as im:
-            result=partition(im,labels) if method=="anchor" else labelled_layouts(im,labels)
+            result=partition_with_edge_repair(im,labels) if method=="anchor-repair" else partition(im,labels,edge_aware=method=="anchor-edge") if method in ("anchor","anchor-edge") else labelled_layouts(im,labels)
         rows.append(dict(id=f["id"],name=f["name"],seconds=round(time.perf_counter()-start,3),result=result))
         print(f["name"],"layouts",len(result["layouts"]),"selected",result["selected"],flush=True)
     with output.open("x") as o:json.dump(dict(method=method,inputs_sha256=sha(corpus/"inputs.json"),gold_sha256=sha(corpus/"gold.json"),rows=rows),o,indent=2)
@@ -52,7 +52,7 @@ def score(corpus,pred,output):
     return summary
 if __name__=="__main__":
     a=argparse.ArgumentParser();sp=a.add_subparsers(dest="mode",required=True)
-    b=sp.add_parser("predict");b.add_argument("corpus",type=Path);b.add_argument("output",type=Path);b.add_argument("--method",choices=("anchor","legacy"),default="anchor")
+    b=sp.add_parser("predict");b.add_argument("corpus",type=Path);b.add_argument("output",type=Path);b.add_argument("--method",choices=("anchor","anchor-edge","anchor-repair","legacy"),default="anchor")
     b=sp.add_parser("score");b.add_argument("corpus",type=Path);b.add_argument("prediction",type=Path);b.add_argument("output",type=Path)
     q=a.parse_args()
     if q.mode=="predict":predict(q.corpus,q.output,q.method)
