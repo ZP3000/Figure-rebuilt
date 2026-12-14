@@ -54,7 +54,7 @@ def solve_constraints(image,expected,labels,geometry,max_assignments=32):
     else:out["reason"]="competing_or_unresolved_assignment"
     return out
 
-def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_labels=None,context="",figure_id=None):
+def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_labels=None,context="",figure_id=None,label_strategy="baseline"):
     """Compatible result contract with the existing strict benchmark scorer."""
     from panel_relationships import extract_relationships,visual_point_evidence,corroborate_relationships
     im=image.convert("RGB")
@@ -67,6 +67,13 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     geo=region_proposals(im)
     detection=(detect_labels(im,expected,geo,local_budget=12) if labels is None and use_ocr
                else dict(candidates=labels or [],all_observations=labels or [],status="caller_supplied" if labels is not None else "disabled"))
+    if label_strategy not in ("baseline","scale-aware"):
+        raise ValueError("unknown label strategy")
+    if label_strategy=="scale-aware":
+        if labels is not None or expected_labels is not None or not use_ocr:
+            raise ValueError("scale-aware mode requires unassisted caption-driven OCR")
+        from panel_scale_labels import detect_scale_aware
+        detection=detect_scale_aware(im,expected,geo,baseline=detection,local_budget=12)
     solution=solve_constraints(im,expected,detection["candidates"],geo)
     result=dict(schema_version="0.3-modular",status="review_required",downstream_eligible=False,
                 expected_labels=sorted(expected),expected_source="caller_hint" if expected_labels is not None or labels is not None else "caption",
@@ -74,6 +81,9 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
                 ocr_evidence=detection,region_evidence=geo,constraint_solution=solution,
                 layouts=[],shared_regions=[],frame_strips=[],review_reasons=[],
                 relationship_candidates=relations,relationship_status="review_required" if relations else "not_applicable")
+    if label_strategy=="scale-aware":
+        result["label_strategy"]=label_strategy
+        result["review_reasons"].append("experimental_scale_evidence_requires_independent_validation")
     if parsed["status"]!="explicit_clause_candidates":
         result["review_reasons"].append("caption_association_ambiguous")
     if solution["missing"]:result["review_reasons"].append("missing_label_identities")
@@ -109,7 +119,7 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     if weak_local:
         result["weak_local_labels"]=weak_local
         result["review_reasons"].append("single_local_read_requires_independent_corroboration")
-    if parsed["status"]=="explicit_clause_candidates" and not g["shared_hypotheses"] and not template_only and not weak_local:
+    if label_strategy=="baseline" and parsed["status"]=="explicit_clause_candidates" and not g["shared_hypotheses"] and not template_only and not weak_local:
         result["status"]="candidate_requires_independent_review"
     if relations and use_ocr:
         visual=visual_point_evidence(im,[layout],relations)
@@ -129,10 +139,11 @@ def main():
     p.add_argument("image",type=Path);p.add_argument("--caption-file",type=Path,required=True)
     p.add_argument("--context-file",type=Path);p.add_argument("--figure-id")
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--label-strategy",choices=("baseline","scale-aware"),default="baseline")
     a=p.parse_args()
     with Image.open(a.image) as im:
         r=analyze(im,a.caption_file.read_text(encoding="utf-8"),
-            context=a.context_file.read_text(encoding="utf-8") if a.context_file else "",figure_id=a.figure_id)
+            context=a.context_file.read_text(encoding="utf-8") if a.context_file else "",figure_id=a.figure_id,label_strategy=a.label_strategy)
     r["source_image_sha256"]=hashlib.sha256(a.image.read_bytes()).hexdigest()
     if a.context_file:r["context_sha256"]=hashlib.sha256(a.context_file.read_bytes()).hexdigest()
     with a.output.open("x",encoding="utf-8") as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)

@@ -120,3 +120,11 @@ Use `panel_engine.py` for local image/caption analysis and
 `benchmarks/evaluate_v03_modular.py` for unassisted inference and separate
 stage diagnostics. See [modular development checkpoint](benchmarks/v03_modular_checkpoint/README.md).
 The end-to-end V0.3 gate is unchanged and has not passed. V0.4 is frozen.
+
+### Experimental scale-aware label engine
+
+`panel_engine.py --label-strategy scale-aware` uses original-source coordinate
+mapping, normalized image and core scales, local OCR and component punctuation
+evidence. The default remains baseline; this opt-in mode remains review-only.
+[DOI-disjoint holdout R3](benchmarks/v03_scale_engine_holdout/README.md) found no
+net label-recall gain and one lost correct priority. V0.3 is not accepted.

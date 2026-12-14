@@ -18,7 +18,7 @@ from panel_geometry import labelled_layouts
 from evaluate_v03 import read,write,score,iou,normalize,unique_rows
 from pdf_evidence import sha256_file
 
-def predict(inputs,output):
+def predict(inputs,output,label_strategy="baseline"):
     inputs=Path(inputs);manifest=read(inputs)
     rows=[]
     for id,row in unique_rows(manifest["figures"]).items():
@@ -28,13 +28,13 @@ def predict(inputs,output):
         ch=hashlib.sha256(context.encode()).hexdigest() if context else None
         if context and ch!=row.get("context_sha256"):raise ValueError("context hash mismatch: "+id)
         with Image.open(path) as im:
-            result=analyze(im,caption,context=context,figure_id=row.get("figure_id"))
+            result=analyze(im,caption,context=context,figure_id=row.get("figure_id"),label_strategy=label_strategy)
         rec=dict(id=id,image_sha256=row["image_sha256"],
                  caption_sha256=hashlib.sha256(caption.encode()).hexdigest(),result=result)
         if ch:rec["context_sha256"]=ch
         rows.append(rec)
         print(id,result["status"],flush=True)
-    write(output,dict(schema_version="0.3-modular",mode="ocr_only_no_gold_hints",
+    write(output,dict(schema_version="0.3-modular",mode="ocr_only_no_gold_hints",label_strategy=label_strategy,
                       inputs_sha256=sha256_file(inputs),figures=rows))
 
 def layout_metrics(layout,truth):
@@ -136,10 +136,10 @@ def diagnostics(inputs,predictions,gold,output,run_oracle=True):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sp=p.add_subparsers(dest="mode",required=True)
-    a=sp.add_parser("predict");a.add_argument("--inputs",type=Path,required=True);a.add_argument("--output",type=Path,required=True)
+    a=sp.add_parser("predict");a.add_argument("--inputs",type=Path,required=True);a.add_argument("--output",type=Path,required=True);a.add_argument("--label-strategy",choices=("baseline","scale-aware"),default="baseline")
     b=sp.add_parser("diagnose");b.add_argument("--inputs",type=Path,required=True);b.add_argument("--predictions",type=Path,required=True);b.add_argument("--gold",type=Path,required=True);b.add_argument("--output",type=Path,required=True);b.add_argument("--no-oracle",action="store_true")
     args=p.parse_args()
-    if args.mode=="predict":predict(args.inputs,args.output)
+    if args.mode=="predict":predict(args.inputs,args.output,args.label_strategy)
     else:
         r=diagnostics(args.inputs,args.predictions,args.gold,args.output,not args.no_oracle)
         sys.exit(0 if r["strict_gate"]["passed"] else 1)
