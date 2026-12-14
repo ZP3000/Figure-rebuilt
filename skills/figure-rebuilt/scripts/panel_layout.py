@@ -34,7 +34,7 @@ def caption_clauses(caption):
     pre=caption[:matches[0].start()]
     # Permit a figure identifier followed directly by a marker, or an explicit
     # colon ending a common description. A suffix marker is otherwise ambiguous.
-    is_prefix=not pre.strip() or pre.rstrip().endswith(":") or re.fullmatch(
+    is_prefix=not pre.strip() or pre.rstrip().endswith((":", ".")) or re.fullmatch(
         r"\s*(?:Fig(?:ure)?\.?)\s*[Ss]?\d+\s*[.:]?\s*",pre,re.I)
     if not is_prefix:
         # Suffix style: "quantity (a), other quantity (b) and third (c)."
@@ -64,9 +64,12 @@ def caption_clauses(caption):
         raw=caption[m.end():end]
         # A delimiter before a following marker is required. In particular,
         # '(a) and (b)' and '(a),(b)' must not generate separate clauses.
-        if i+1<len(matches) and not re.search(r"[,;.:]\s*$",raw):
+        if i+1<len(matches) and not re.search(r"(?:[,;.:]|\band)\s*$",raw,re.I):
             out["reason"]="ambiguous_clause_delimiter";return out
-        text=raw.strip(" \t\r\n,;:")
+        # A terminal conjunction is a delimiter, not part of the quantity.
+        # Strip it only before another explicit marker.
+        text_raw=re.sub(r"\s+and\s*$","",raw,flags=re.I) if i+1<len(matches) else raw
+        text=text_raw.strip(" \t\r\n,;:")
         if not text or re.fullmatch(r"(?:and|or|&|[-–—])\.?",text,re.I):
             out["reason"]="empty_or_grouped_clause";return out
         clauses[labels[i]]={"text":text,"marker_span":[m.start(),m.end()],
@@ -75,24 +78,61 @@ def caption_clauses(caption):
     return out
 
 
-def ocr_labels(image, expected, min_confidence=65):
-    """Local Tesseract candidates only. Standalone capital/parenthesized labels."""
+def _bbox_iou(a,b):
+    inter=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
+    denom=(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-inter
+    return inter/denom if denom else 0.
+
+
+def ocr_label_evidence(image, expected, min_confidence=65):
+    """Multi-scale local OCR. Explicit parenthesized tokens outrank bare letters.
+
+    Retain all detected and excluded evidence. Distinct parenthesized
+    occurrences of a label remain ambiguous; never pick by OCR score alone.
+    """
     import pytesseract
-    data=pytesseract.image_to_data(image,config="--psm 11",
-                                   output_type=pytesseract.Output.DICT)
-    result=[]
-    for i,raw in enumerate(data["text"]):
-        m=BARE_LABEL.fullmatch(raw)
-        if not m or float(data["conf"][i])<min_confidence:
-            continue
-        label=(m[1] or m[2]).lower()
-        if label not in expected:
-            continue
-        x,y,w,h=(int(data[k][i]) for k in ("left","top","width","height"))
-        result.append(dict(label=label,bbox_px=[x,y,x+w,y+h],
-                           source="local_ocr_candidate",text=raw,
-                           confidence=float(data["conf"][i])))
-    return result
+    from PIL import Image
+    w,h=image.size
+    hits=[]
+    for scale in (1,3):
+        if scale*w*scale*h>25_000_000:continue
+        im=image if scale==1 else image.resize((w*scale,h*scale),Image.Resampling.LANCZOS)
+        data=pytesseract.image_to_data(im,config="--psm 11",
+                                       output_type=pytesseract.Output.DICT)
+        for i,raw in enumerate(data["text"]):
+            m=BARE_LABEL.fullmatch(raw)
+            if not m or float(data["conf"][i])<min_confidence:continue
+            label=(m[1] or m[2]).lower()
+            if label not in expected:continue
+            x,y,bw,bh=(int(data[k][i]) for k in ("left","top","width","height"))
+            bbox=[x//scale,y//scale,min(w,(x+bw+scale-1)//scale),min(h,(y+bh+scale-1)//scale)]
+            if bbox[0]>=bbox[2] or bbox[1]>=bbox[3]:continue
+            hits.append(dict(label=label,bbox_px=bbox,source="local_ocr_candidate",
+                text=raw,confidence=float(data["conf"][i]),scale=scale,
+                explicit_parentheses=bool(m[1])))
+        explicit=[v for v in hits if v["explicit_parentheses"]]
+        if set(v["label"] for v in explicit)==set(expected) and len(explicit)==len(expected):
+            break
+    # Cluster repeated observations of the same physical label across scales.
+    clusters=[]
+    for hit in sorted(hits,key=lambda v:(v["explicit_parentheses"],v["confidence"]),reverse=True):
+        cluster=next((c for c in clusters if c[0]["label"]==hit["label"]
+            and _bbox_iou(c[0]["bbox_px"],hit["bbox_px"])>=.35),None)
+        if cluster is None:clusters.append([hit])
+        else:cluster.append(hit)
+    chosen=[];excluded=[]
+    explicit_complete=set(c[0]["label"] for c in clusters if c[0]["explicit_parentheses"])==set(expected)
+    for cluster in clusters:
+        hit=cluster[0]
+        if explicit_complete and not hit["explicit_parentheses"]:
+            excluded.append(dict(hit,reason="bare_letter_when_explicit_label_set_complete"))
+        else:
+            chosen.append(dict(hit,observations=cluster))
+    return chosen,dict(all_hits=hits,excluded=excluded)
+
+
+def ocr_labels(image, expected, min_confidence=65):
+    return ocr_label_evidence(image,expected,min_confidence)[0]
 
 
 def _rect(rect, width, height):
@@ -178,17 +218,115 @@ def _partition(mask, labels, region, min_panel_ink=12, budget=None):
             for k in valid:
                 if groups and k==groups[-1][-1]+1:groups[-1].append(k)
                 else:groups.append([k])
-            if len(groups)>4:budget["truncated"]=True
-            for gap in sorted(groups,key=len,reverse=True)[:4]:
+            if len(groups)>24:budget["truncated"]=True
+            for gap in sorted(groups,key=len,reverse=True)[:24]:
                 cut=gap[len(gap)//2]
                 r1=list(region);r2=list(region);r1[axis+2]=cut;r2[axis]=cut
                 for p in _partition(mask,ordered[:i],r1,min_panel_ink,budget):
                     for q in _partition(mask,ordered[i:],r2,min_panel_ink,budget):
                         layouts.append(p+q)
-                        if len(layouts)>=32:
+                        if len(layouts)>=128:
                             budget["truncated"]=True
                             return layouts
     return layouts
+
+
+def _graphic_cores(mask):
+    """Large connected graphical bodies, ignoring nested connected marks.
+
+    No axis values or scientific meaning are inferred. A core is only a
+    structural support for discriminating chart-body and text-only cuts.
+    """
+    import cv2
+    h,w=mask.shape
+    _,_,stats,_=cv2.connectedComponentsWithStats(mask.astype("uint8"),8)
+    candidates=[]
+    for x,y,bw,bh,area in stats[1:]:
+        if bw>=.17*w and bh>=.17*h and area>=60:
+            candidates.append([int(x),int(y),int(x+bw),int(y+bh)])
+    candidates.sort(key=lambda q:(q[2]-q[0])*(q[3]-q[1]),reverse=True)
+    cores=[]
+    for q in candidates:
+        if any(a[0]<=q[0] and a[1]<=q[1] and a[2]>=q[2] and a[3]>=q[3] for a in cores):
+            continue
+        cores.append(q)
+    return cores
+
+
+def _layout_support(layout,cores):
+    """Require an intact graphical core per panel and compare edge padding.
+
+    Similar-sized aligned plot bodies often use comparable margins for
+    ticks/axis labels. Large discrepancies are evidence of an internal cut.
+    """
+    if len(cores)!=len(layout):return None
+    pads=[];dims=[];used=set()
+    for v in layout:
+        b=v["bbox_px"]
+        matches=[(i,c) for i,c in enumerate(cores) if
+                 b[0]<=c[0] and b[1]<=c[1] and b[2]>=c[2] and b[3]>=c[3]]
+        if len(matches)!=1 or matches[0][0] in used:return None
+        i,c=matches[0];used.add(i)
+        cw,ch=c[2]-c[0],c[3]-c[1]
+        dims.append([cw,ch])
+        pads.append([(c[0]-b[0])/cw,(b[2]-c[2])/cw,
+                     (c[1]-b[1])/ch,(b[3]-c[3])/ch])
+    dims=np.asarray(dims,dtype=float)
+    if np.any(dims.max(axis=0)/dims.min(axis=0)>1.30):return None
+    # Compare relative margins only for similar-size graphic bodies.
+    pad=np.asarray(pads)
+    deviation=float(np.abs(pad-np.median(pad,axis=0)).sum())
+    gaps=[]
+    for i,u in enumerate(layout):
+        a=u["bbox_px"]
+        for v in layout[i+1:]:
+            b=v["bbox_px"]
+            for axis in (0,1):
+                other=1-axis
+                overlap=max(0,min(a[other+2],b[other+2])-max(a[other],b[other]))
+                if overlap<.55*min(a[other+2]-a[other],b[other+2]-b[other]):continue
+                gap=max(b[axis]-a[axis+2],a[axis]-b[axis+2])
+                if gap>=0:gaps.append(float(gap)/min(dims[:,axis]))
+    return dict(margin_deviation=deviation,min_relative_gutter=float(min(gaps)) if gaps else 0.,
+                total_relative_gutter=float(sum(gaps)),core_count=len(cores))
+
+
+def adjudicate_layouts(layouts,mask):
+    """Conservative evidence-based tie resolution, retaining alternatives.
+
+    Prefer consistent margins for equally sized intact graphic cores. For
+    two-panel figures additionally require a substantial margin advantage
+    or gutter advantage. Similar scores or insufficient supports abstain.
+    """
+    cores=_graphic_cores(mask)
+    diagnostics={"graphic_cores":cores,"alternatives":[],"status":"unresolved"}
+    if len(layouts)<2:return None,diagnostics
+    valid=[]
+    for i,l in enumerate(layouts):
+        support=_layout_support(l,cores)
+        diagnostics["alternatives"].append(dict(index=i,support=support))
+        if support:valid.append((i,support))
+    if not valid:return None,diagnostics
+    valid.sort(key=lambda x:x[1]["margin_deviation"])
+    index,first=valid[0]
+    if len(valid)==1:
+        diagnostics.update(status="intact_graphic_cores",selected_index=index)
+        return index,diagnostics
+    second=valid[1][1]
+    # Margin consistency is a structural test, not a fit to expected data.
+    if (second["margin_deviation"]-first["margin_deviation"]>=.045
+        and second["margin_deviation"]>=1.8*max(first["margin_deviation"],.005)):
+        diagnostics.update(status="dominant_core_margin_consistency",selected_index=index)
+        return index,diagnostics
+    if len(layouts[0])==2:
+        by_gap=sorted(valid,key=lambda q:q[1]["min_relative_gutter"],reverse=True)
+        index,first=by_gap[0];second=by_gap[1][1]
+        if (first["min_relative_gutter"]>=2.4*max(second["min_relative_gutter"],.001)
+            and first["min_relative_gutter"]-second["min_relative_gutter"]>=.015
+            and first["margin_deviation"]<=min(v["margin_deviation"] for _,v in valid)+.025):
+            diagnostics.update(status="dominant_gutter_with_core_support",selected_index=index)
+            return index,diagnostics
+    return None,diagnostics
 
 
 def _shared_top_band(mask, labels):
@@ -208,7 +346,7 @@ def _shared_top_band(mask, labels):
             "role":"shared_content_candidate_unknown"}
 
 
-def analyze(image,caption,labels=None,shared_regions=(),use_ocr=False,expected_labels=None):
+def analyze(image,caption,labels=None,shared_regions=(),use_ocr=False,expected_labels=None,context="",figure_id=None):
     """Generate label-anchored candidate regions and explicit caption matches.
 
     shared_regions are caller-identified, never inferred as panel semantics.
@@ -216,6 +354,8 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=False,expected_l
     """
     im=image.convert("RGB");w,h=im.size
     parsed=caption_clauses(caption)
+    from panel_relationships import extract_relationships
+    relationships=extract_relationships(parsed,context,figure_id)
     from_caption=set(parsed["clauses"]) or {m.group(1).lower() for m in LABEL.finditer(caption)}
     expected=set(expected_labels) if expected_labels is not None else from_caption
     if any(not re.fullmatch(r"[a-z]",v) for v in expected):
@@ -225,9 +365,13 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=False,expected_l
     result=dict(schema_version="0.3",status="review_required",downstream_eligible=False,
                 expected_labels=sorted(expected),expected_source="caller_hint" if expected_labels is not None else "caption",
                 image_size_px=[w,h],caption_evidence=parsed,labels=[],shared_regions=[],
-                frame_strips=[],layouts=[],review_reasons=[])
+                frame_strips=[],layouts=[],review_reasons=[],
+                relationship_candidates=relationships,
+                relationship_status="review_required" if relationships else "not_applicable")
     if labels is None:
-        labels=ocr_labels(im,expected) if use_ocr and expected else []
+        if use_ocr and expected:
+            labels,result["ocr_evidence"]=ocr_label_evidence(im,expected)
+        else:labels=[]
     if len(labels)>8 or len(expected)>8:
         result["review_reasons"].append("too_many_labels");return result
     for obj in labels:
@@ -274,19 +418,30 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=False,expected_l
             v["caption_clause"]=parsed["clauses"].get(v["label"])
             v["association_status"]="candidate" if v["caption_clause"] else "unresolved"
         result["layouts"].append(p)
-    if len(unique)!=1 and not shared_regions:
+    if len(result["layouts"])>1 and not budget["truncated"]:
+        selected,diagnostics=adjudicate_layouts(result["layouts"],mask)
+        result["geometry_adjudication"]=diagnostics
+        if selected is not None:
+            result["alternative_layouts"]=result["layouts"]
+            result["layouts"]=[result["layouts"][selected]]
+    if len(result["layouts"])!=1 and not shared_regions:
         shared=_shared_top_band(mask,labels)
         if shared:
             alternative=analyze(im,caption,labels,[shared],False,expected_labels)
             result["shared_region_hypotheses"]=[dict(region=shared,
                 layouts=alternative["layouts"],status="review_required")]
             result["review_reasons"].append("possible_shared_top_content")
-    if len(unique)!=1:
+    if len(result["layouts"])!=1:
         result["review_reasons"].append("no_unique_label_anchored_layout")
     if parsed["status"]!="explicit_clause_candidates":
         result["review_reasons"].append("caption_association_ambiguous")
-    if len(unique)==1 and parsed["status"]=="explicit_clause_candidates" and not budget["truncated"]:
+    if len(result["layouts"])==1 and parsed["status"]=="explicit_clause_candidates" and not budget["truncated"]:
         result["status"]="candidate_requires_independent_review"
+    if relationships and use_ocr and len(result["layouts"])==1 and not budget["truncated"]:
+        from panel_relationships import visual_point_evidence,corroborate_relationships
+        visual=visual_point_evidence(im,result["layouts"],relationships)
+        result["relationship_visual_evidence"]=visual
+        result["relationship_candidates"]=corroborate_relationships(relationships,visual)
     result["review_reasons"].append("scientific_association_not_independently_verified")
     return result
 
@@ -296,13 +451,17 @@ def main():
     p.add_argument("image",type=Path);p.add_argument("--caption-file",type=Path,required=True)
     p.add_argument("--evidence",type=Path,help="JSON with labels and shared_regions")
     p.add_argument("--ocr",action="store_true");p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--context-file",type=Path,help="Original body text for inset relationship evidence")
+    p.add_argument("--figure-id",help="Exact figure identifier (must agree with caption)")
     a=p.parse_args()
     evidence=json.loads(a.evidence.read_text()) if a.evidence else {}
     with Image.open(a.image) as im:
         result=analyze(im,a.caption_file.read_text(),evidence.get("labels"),
-                       evidence.get("shared_regions",()),a.ocr,evidence.get("expected_labels"))
+                       evidence.get("shared_regions",()),a.ocr,evidence.get("expected_labels"),
+                       a.context_file.read_text(encoding="utf-8") if a.context_file else "",a.figure_id)
     from pdf_evidence import sha256_file
     result["source_image_sha256"]=sha256_file(a.image)
+    if a.context_file:result["context_sha256"]=sha256_file(a.context_file)
     with a.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,ensure_ascii=False)
 
 

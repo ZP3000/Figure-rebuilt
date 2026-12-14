@@ -35,3 +35,19 @@ The second command returns failure when the gate is not met. Proposed gate: zero
 ## Development-only real example
 
 PLOS One DOI 10.1371/journal.pone.0347081 Fig.5, CC BY, existing V0.2 development corpus. Render at 250 dpi; caller supplies A/B expected-label hint for this development experiment only. Tesseract identifies both labels; frame removed, sliver candidates rejected, one plausible left/right layout. The original caption lacks explicit A/B marker mapping, so both associations remain unresolved and the whole figure is review_required. This is not independent validation. No images are redistributed here; development JSON contains source image hash, boxes and review reasons.
+
+## Relationship extension (repair round 1)
+
+For a separate inset-parent acceptance gate, add the exact original body
+context string, its SHA-256 (UTF-8), and provenance to the figure in inputs.json
+as context, context_sha256 and context_source. Add the same context_sha256 and
+independent relationships triples [child_panel, parent_panel, point_marker]
+to the matching gold row. Set relationship_gate_required=true at the gold
+root if the relationship gate is required. The scorer reports geometry and
+relationship gates separately. Correct ordered-text-only hypotheses do not
+pass the supported relationship gate: explicit text or matching text and
+visual-marker evidence is required. Never treat this as authorization to
+export scientific measurements without independent review.
+
+See [repair-round development regression](v03_repair_round1/README.md).
+The prior blind corpus is now a development corpus, not a new holdout.

@@ -104,3 +104,11 @@ hypotheses. Outputs are never automatically eligible for database export.
 See [blind benchmark protocol](benchmarks/V03_PROTOCOL.md) for independent
 manual annotations, separate prediction and scoring, and acceptance criteria.
 V0.4 automatic coordinate reading remains frozen until V0.3 scientific acceptance.
+
+### V0.3 repair round 1
+
+Multi-scale local OCR, explicit caption clause grammar, graphical-core
+adjudication, and evidence-linked magnification relationships are implemented.
+Use optional --context-file for original body references. All proposed
+associations remain unverified. [Development regression results](benchmarks/v03_repair_round1/README.md)
+are not independent acceptance. V0.4 remains frozen.

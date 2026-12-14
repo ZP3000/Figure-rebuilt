@@ -14,6 +14,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"skills/figure-rebuilt/scripts"))
 from panel_layout import analyze
+from panel_relationships import score_relationships
 from pdf_evidence import sha256_file
 
 
@@ -44,11 +45,16 @@ def predict(inputs,output):
         if sha256_file(image)!=row["image_sha256"]:
             raise ValueError("image hash mismatch: "+id)
         caption=row["caption"]
+        context=row.get("context","")
+        context_hash=hashlib.sha256(context.encode("utf-8")).hexdigest() if context else None
+        if context and context_hash!=row.get("context_sha256"):
+            raise ValueError("body context hash mismatch: "+id)
         with Image.open(image) as im:
-            r=analyze(im,caption,use_ocr=True)
-        results.append(dict(id=id,image_sha256=row["image_sha256"],
-            caption_sha256=hashlib.sha256(caption.encode("utf-8")).hexdigest(),
-            result=r))
+            r=analyze(im,caption,use_ocr=True,context=context,figure_id=row.get("figure_id"))
+        result=dict(id=id,image_sha256=row["image_sha256"],
+            caption_sha256=hashlib.sha256(caption.encode("utf-8")).hexdigest(),result=r)
+        if context:result["context_sha256"]=context_hash
+        results.append(result)
     write(output,dict(schema_version="0.3",mode="ocr_only_no_gold_hints",
                       inputs_sha256=sha256_file(inputs),figures=results))
 
@@ -73,6 +79,8 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
     p=unique_rows(predictions["figures"]);g=unique_rows(gold["figures"])
     if not g or set(p)!=set(g):raise ValueError("figure ID set mismatch or empty gold")
     rows=[];correct=wrong=abstained=answerable=0
+    relation_scores=[]
+    require_relations=bool(gold.get("relationship_gate_required",False))
     for id,truth in g.items():
         row=p[id];r=row["result"]
         for key in ("image_sha256","caption_sha256"):
@@ -127,11 +135,26 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
                                     caption_match=match,passed=passed))
             if ok:correct+=1;verdict="correct_candidate"
             else:wrong+=1;verdict="incorrect_candidate"
-        rows.append(dict(id=id,answerable=available,verdict=verdict,panels=details,
-                         shared_intrusions=shared_intrusions,
-                         reasons=r.get("review_reasons",[])))
+        item=dict(id=id,answerable=available,verdict=verdict,panels=details,
+                  shared_intrusions=shared_intrusions,reasons=r.get("review_reasons",[]))
+        if truth.get("relationships"):
+            if truth.get("context_sha256") and row.get("context_sha256")!=truth["context_sha256"]:
+                raise ValueError("body context hash mismatch against gold: "+id)
+            if require_relations and not truth.get("context_sha256"):
+                raise ValueError("relationship gate requires frozen body context: "+id)
+            # Relationships are scored only for an unambiguous panel layout;
+            # a correct body mapping cannot rescue a failed geometry proposal.
+            relations=r.get("relationship_candidates",[]) if proposed else []
+            rel=score_relationships(relations,truth["relationships"])
+            item["relationship_score"]=rel
+            relation_scores.append(rel)
+        rows.append(item)
     coverage=correct/answerable if answerable else 0.
-    return dict(passed=answerable>0 and wrong==0 and coverage>=min_coverage,
+    panel_passed=answerable>0 and wrong==0 and coverage>=min_coverage
+    relationship_passed=bool(relation_scores) and all(r["passed_supported_gate"] for r in relation_scores)
+    return dict(passed=panel_passed and (not require_relations or relationship_passed),
+                panel_gate_passed=panel_passed,relationship_gate_required=require_relations,
+                relationship_gate_passed=relationship_passed,
                 gate=dict(min_correct_coverage=min_coverage,min_panel_iou=min_iou,
                           min_label_iou=.5,max_incorrect_candidates=0),
                 figures=len(g),answerable=answerable,correct_candidates=correct,
