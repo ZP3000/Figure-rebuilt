@@ -92,7 +92,12 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
             raise ValueError("unverified association marked eligible")
         if r.get("expected_source")!="caption":
             raise ValueError("external label hints in prediction")
-        available=truth["answerable"]
+        available=truth.get("answerable")
+        if type(available) is not bool:
+            raise ValueError("gold answerability must be a boolean: "+id)
+        target={v["label"]:v for v in truth["panels"]}
+        if len(target)!=len(truth["panels"]) or (available and len(target)<2):
+            raise ValueError("invalid gold panel set: "+id)
         answerable+=int(available)
         proposed=r["status"]=="candidate_requires_independent_review" and len(r["layouts"])==1
         details=[];shared_intrusions=[]
@@ -100,9 +105,6 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
             abstained+=1;verdict="review_required"
         else:
             predicted={v["label"]:v for v in r["layouts"][0]}
-            target={v["label"]:v for v in truth["panels"]}
-            if available and (len(target)<2 or len(target)!=len(truth["panels"])):
-                raise ValueError("invalid answerable gold panels: "+id)
             ok=available and set(predicted)==set(target) and len(predicted)==len(r["layouts"][0])
             # A shared legend or shared title must not silently enter any
             # panel crop. Gold shared regions are independent of predictions.

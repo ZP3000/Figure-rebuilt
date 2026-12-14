@@ -64,3 +64,17 @@ class ScoreTest(unittest.TestCase):
             result["caption_evidence"]["caption"]=result["caption_evidence"]["caption"].removeprefix("Figure 1. ")
             with self.subTest(status=status), self.assertRaisesRegex(ValueError, "literal caption checksum mismatch"):
                 score(p,g)
+
+    def test_invalid_gold_cannot_hide_behind_abstention(self):
+        for mutation in ("duplicate-label", "missing-panel", "not-reviewed"):
+            p,g=self.fixture()
+            p["figures"][0]["result"]["status"]="review_required"
+            row=g["figures"][0]
+            if mutation=="duplicate-label":
+                row["panels"][1]["label"]="a"
+            elif mutation=="missing-panel":
+                row["panels"].pop()
+            else:
+                row["answerable"]=None
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "gold (panel set|answerability)"):
+                score(p,g)
