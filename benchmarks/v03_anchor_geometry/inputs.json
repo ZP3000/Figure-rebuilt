@@ -1,0 +1,699 @@
+{
+  "mode": "manual_anchor_only_geometry_holdout",
+  "figures": [
+    {
+      "id": "10.3390/molecules31173132/Fig2",
+      "doi": "10.3390/molecules31173132",
+      "pmc": "PMC13567060",
+      "name": "PMC13567060-f2",
+      "caption": "XRD patterns of all geopolymer samples at different curing times: (a) 3 d, (b) 7 d, (c) 28 d. The three subplots are vertically arranged with identical 2θ scales to facilitate direct comparison of peak positions across curing ages and CaO levels. Symbols: ☐, Quartz (SiO2); ○, Anatase (TiO2); ◇, Calcite (CaCO3); △, Hematite (Fe2O3).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b213/13567060/426bcd52d1de/molecules-31-03132-g002.webp",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567060/",
+      "image": "PMC13567060-f2.img",
+      "image_sha256": "2140e440af283e0bb5ffeca850239e7bf39933fc55310f11d6de7ffb7e2a79bb",
+      "image_size": [
+        964,
+        1345
+      ],
+      "review_size": [
+        466,
+        650
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            8,
+            17,
+            70,
+            62
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            480,
+            17,
+            544,
+            62
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            8,
+            679,
+            70,
+            726
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig3",
+      "doi": "10.3390/molecules31173132",
+      "pmc": "PMC13567060",
+      "name": "PMC13567060-f3",
+      "caption": "FTIR spectra of different samples at different curing times: (a) 3 d (b) 7 d (c) 28 d.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b213/13567060/4509cf81b43c/molecules-31-03132-g003.webp",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567060/",
+      "image": "PMC13567060-f3.img",
+      "image_sha256": "e51feae4b478785a8344e955918db7babcce5923d36eb6a0bcb77b0bd6755c0a",
+      "image_size": [
+        1245,
+        668
+      ],
+      "review_size": [
+        500,
+        268
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            10,
+            10,
+            52,
+            42
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            423,
+            10,
+            473,
+            42
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            837,
+            10,
+            884,
+            42
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig5",
+      "doi": "10.3390/molecules31173132",
+      "pmc": "PMC13567060",
+      "name": "PMC13567060-f5",
+      "caption": "29Si magic-angle spinning NMR spectra of the geopolymer samples after 28 days of curing: (a) GEO-1; (b) GEO-2; (c) GEO-3; (d) GEO-4; (e) GEO-5.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b213/13567060/cd7c19d07c26/molecules-31-03132-g005.webp",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567060/",
+      "image": "PMC13567060-f5.img",
+      "image_sha256": "6f5291a74db46e2925efa26d0c3a22779000f164d792a298464c0c2e0915897a",
+      "image_size": [
+        1175,
+        1469
+      ],
+      "review_size": [
+        500,
+        625
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            5,
+            9,
+            59,
+            52
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            585,
+            9,
+            639,
+            52
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            5,
+            498,
+            59,
+            541
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            585,
+            498,
+            639,
+            541
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            5,
+            994,
+            59,
+            1037
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig7",
+      "doi": "10.3390/molecules31173132",
+      "pmc": "PMC13567060",
+      "name": "PMC13567060-f7",
+      "caption": "Nitrogen adsorption–desorption isotherms of (a) GEO-1 and GEO-2 at 3 d curing time; (b) GEO-3, GEO-4 and GEO-5 at 3 d curing time; (c) GEO-1 and GEO-2 at 7 d curing time; (d) GEO-3, GEO-4 and GEO-5 at 7 d curing time; (e) GEO-1 and GEO-2 at 28 d curing time; and (f) GEO-3, GEO-4 and GEO-5 at 28 d curing time.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b213/13567060/fb0434ae17f5/molecules-31-03132-g007.webp",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567060/",
+      "image": "PMC13567060-f7.img",
+      "image_sha256": "48185d4045928564c6ca94d0a22713fb3b26474a33e33325c91515929f746090",
+      "image_size": [
+        1052,
+        1229
+      ],
+      "review_size": [
+        500,
+        584
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            4,
+            8,
+            42,
+            36
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            524,
+            8,
+            566,
+            36
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            4,
+            417,
+            42,
+            446
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            524,
+            417,
+            566,
+            446
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            4,
+            827,
+            42,
+            857
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            526,
+            827,
+            566,
+            857
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/polym17081072/Fig4",
+      "doi": "10.3390/polym17081072",
+      "pmc": "PMC12030155",
+      "name": "PMC12030155-f4",
+      "caption": "Effect of fiber on workability for (a) slump, and (b) slump flow.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8c00/12030155/d423e910f67d/polymers-17-01072-g004.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030155/",
+      "image": "PMC12030155-f4.img",
+      "image_sha256": "78a36ee80e3ef61fed0047d8bd0881d842065cd28a4f0a5a4a801fae773144a4",
+      "image_size": [
+        736,
+        315
+      ],
+      "review_size": [
+        500,
+        214
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            149,
+            294,
+            177,
+            311
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            500,
+            294,
+            528,
+            311
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/polym17081072/Fig11",
+      "doi": "10.3390/polym17081072",
+      "pmc": "PMC12030155",
+      "name": "PMC12030155-f11",
+      "caption": "Microscopic image of REF. (a) Microstructure, (b) characteristic product.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8c00/12030155/5540757f6ed0/polymers-17-01072-g011.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030155/",
+      "image": "PMC12030155-f11.img",
+      "image_sha256": "f6ab66198cb85b868a9000460ca893e3cdd50baebf66b198d88eb47c3d4d9b8c",
+      "image_size": [
+        793,
+        314
+      ],
+      "review_size": [
+        500,
+        198
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            178,
+            292,
+            203,
+            309
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            593,
+            292,
+            619,
+            309
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/polym17081072/Fig14",
+      "doi": "10.3390/polym17081072",
+      "pmc": "PMC12030155",
+      "name": "PMC12030155-f14",
+      "caption": "Microscopic image of PVA0.5. (a) Polyvinyl alcohol fiber distribution, (b) characteristic product.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8c00/12030155/52148a6182d9/polymers-17-01072-g014.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030155/",
+      "image": "PMC12030155-f14.img",
+      "image_sha256": "e1188ef1769fb4436d56c3ed505d2f95a1095a7f6dd9c84ce31d3472512d80d4",
+      "image_size": [
+        786,
+        310
+      ],
+      "review_size": [
+        500,
+        197
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            173,
+            288,
+            198,
+            305
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            588,
+            288,
+            615,
+            305
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/ma18174080/Fig2",
+      "doi": "10.3390/ma18174080",
+      "pmc": "PMC12430030",
+      "name": "PMC12430030-f2",
+      "caption": "Diagram of the X-ray results for the (a) fly ash and (b) metakaolin powders.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0f4c/12430030/0a6fe9ea5751/materials-18-04080-g002.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12430030/",
+      "image": "PMC12430030-f2.img",
+      "image_sha256": "f82e768f012ce5b7802cb156077485a9551bf6a00517f555152f5c0d0647ccea",
+      "image_size": [
+        724,
+        600
+      ],
+      "review_size": [
+        500,
+        414
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            469,
+            387,
+            504,
+            414
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            469,
+            514,
+            507,
+            542
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/ma18174080/Fig12",
+      "doi": "10.3390/ma18174080",
+      "pmc": "PMC12430030",
+      "name": "PMC12430030-f12",
+      "caption": "Hydration results and products of fly ash at 7 days and 28 days: (a) 80%MK + 20%FA at 7 days (NaOH + Na2SiO3), (b) 80%MK + 20%FA at 28 days (NaOH + Na2SiO3), (c) 70%MK + 30%FA at 7 days (NaOH + Na2SiO3), (d) 70%MK + 30%FA at 28 days (NaOH + Na2SiO3), (e) 90%MK + 10%FA at 7 days (KOH + Na2SiO3), (f) 90%MK + 10%FA at 28 days (KOH + Na2SiO3), (g) 80%MK + 20%FA at 7 days (KOH + Na2SiO3), (h) 80%MK + 20%FA at 28 days (KOH + Na2SiO3), (i) 70%MK + 30%FA at 28 days (KOH + Na2SiO3), (j) 70%MK + 30%FA at 28 days (KOH + Na2SiO3).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0f4c/12430030/ffbfd21ee347/materials-18-04080-g012.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12430030/",
+      "image": "PMC12430030-f12.img",
+      "image_sha256": "228bce16113fcaf2fb3d6728ab747cd31bb1157433401f52fcee2c65d381cdc7",
+      "image_size": [
+        790,
+        774
+      ],
+      "review_size": [
+        500,
+        490
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            186,
+            100,
+            216,
+            128
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            577,
+            100,
+            607,
+            128
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            186,
+            245,
+            216,
+            273
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            577,
+            250,
+            607,
+            278
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            186,
+            395,
+            216,
+            423
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            577,
+            395,
+            607,
+            423
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "g",
+          "bbox_px": [
+            186,
+            526,
+            216,
+            554
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "h",
+          "bbox_px": [
+            577,
+            526,
+            607,
+            554
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "i",
+          "bbox_px": [
+            186,
+            671,
+            216,
+            700
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "j",
+          "bbox_px": [
+            577,
+            671,
+            607,
+            700
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/ma19010012/Fig3",
+      "doi": "10.3390/ma19010012",
+      "pmc": "PMC12786520",
+      "name": "PMC12786520-f3",
+      "caption": "Evolution of (a) density and (b) porosity in GFC samples exposed to accelerated carbonation at 25 °C and 40 °C over 7 days.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9f99/12786520/4dbd14f8f7ef/materials-19-00012-g003.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786520/",
+      "image": "PMC12786520-f3.img",
+      "image_sha256": "55a8b10f6325f07dc360d48a5c0dff29553bdb7ca366a633981a2a9df812744f",
+      "image_size": [
+        782,
+        276
+      ],
+      "review_size": [
+        500,
+        176
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            3,
+            38,
+            28
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            391,
+            3,
+            429,
+            28
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/ma19010012/Fig4",
+      "doi": "10.3390/ma19010012",
+      "pmc": "PMC12786520",
+      "name": "PMC12786520-f4",
+      "caption": "(a) XRD pattern and (b) FTIR spectrum of uncarbonated GFC.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9f99/12786520/aa68fba46d2d/materials-19-00012-g004.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786520/",
+      "image": "PMC12786520-f4.img",
+      "image_sha256": "40d885288704b2e7f3859ea423162c6a23ae4caad27a188543ebbe51e300753f",
+      "image_size": [
+        797,
+        285
+      ],
+      "review_size": [
+        500,
+        179
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            3,
+            37,
+            29
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            397,
+            3,
+            435,
+            29
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "10.3390/ma19010012/Fig7",
+      "doi": "10.3390/ma19010012",
+      "pmc": "PMC12786520",
+      "name": "PMC12786520-f7",
+      "caption": "Effect of (a) exposure time, (b) carbonation percentage, (c) density, and (d) porosity on thermal conductivity of GFC carbonated at 25 °C and 40 °C, respectively.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9f99/12786520/06f2010fb0a1/materials-19-00012-g007.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786520/",
+      "image": "PMC12786520-f7.img",
+      "image_sha256": "f8894ebe282ac84ee2cb3bcc2e21417440e92f914215921ccbe8c73cff06df58",
+      "image_size": [
+        712,
+        504
+      ],
+      "review_size": [
+        500,
+        354
+      ],
+      "labels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            1,
+            1,
+            31,
+            24
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            357,
+            1,
+            387,
+            24
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            1,
+            256,
+            31,
+            279
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            357,
+            256,
+            387,
+            279
+          ],
+          "source": "manual_anchor_geometry_diagnostic"
+        }
+      ]
+    }
+  ]
+}

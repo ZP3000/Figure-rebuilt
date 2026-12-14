@@ -1,0 +1,81 @@
+{
+  "corpus": "11 figures, 5 DOI groups, 10 answerable, 35 answerable labels",
+  "baseline_commit": "51463adce7fa1bf3da4db2b0d27bb639b6db40f9",
+  "arms": {
+    "baseline": {
+      "strict": {
+        "passed": false,
+        "panel_gate_passed": false,
+        "relationship_gate_required": false,
+        "relationship_gate_passed": false,
+        "gate": {
+          "min_correct_coverage": 0.8,
+          "min_panel_iou": 0.9,
+          "min_label_iou": 0.5,
+          "max_incorrect_candidates": 0
+        },
+        "figures": 11,
+        "answerable": 10,
+        "correct_candidates": 3,
+        "incorrect_candidates": 2,
+        "abstained": 6,
+        "correct_coverage": 0.3
+      },
+      "modules": {
+        "answerable_figures": 10,
+        "answerable_panels": 35,
+        "caption_correct_panels": 30,
+        "caption_complete_figures": 8,
+        "label_identity_present_panels": 27,
+        "label_spatial_match_panels": 27,
+        "label_candidate_count": 27,
+        "spatially_supported_label_candidates": 27,
+        "detected_geometry_candidate_figures": 4,
+        "detected_geometry_or_shared_candidate_figures": 4,
+        "selected_geometry_figures": 4,
+        "oracle_geometry_candidate_figures": 7,
+        "oracle_geometry_or_shared_candidate_figures": 7,
+        "oracle_selected_geometry_figures": 6
+      }
+    },
+    "scale": {
+      "strict": {
+        "passed": false,
+        "panel_gate_passed": false,
+        "relationship_gate_required": false,
+        "relationship_gate_passed": false,
+        "gate": {
+          "min_correct_coverage": 0.8,
+          "min_panel_iou": 0.9,
+          "min_label_iou": 0.5,
+          "max_incorrect_candidates": 0
+        },
+        "figures": 11,
+        "answerable": 10,
+        "correct_candidates": 0,
+        "incorrect_candidates": 0,
+        "abstained": 11,
+        "correct_coverage": 0.0
+      },
+      "modules": {
+        "answerable_figures": 10,
+        "answerable_panels": 35,
+        "caption_correct_panels": 30,
+        "caption_complete_figures": 8,
+        "label_identity_present_panels": 26,
+        "label_spatial_match_panels": 26,
+        "label_candidate_count": 26,
+        "spatially_supported_label_candidates": 26,
+        "detected_geometry_candidate_figures": 3,
+        "detected_geometry_or_shared_candidate_figures": 3,
+        "selected_geometry_figures": 3,
+        "oracle_geometry_candidate_figures": 7,
+        "oracle_geometry_or_shared_candidate_figures": 7,
+        "oracle_selected_geometry_figures": 6
+      }
+    }
+  },
+  "scale_pool_spatial_matches": 27,
+  "scale_priority_spatial_matches": 26,
+  "frozen_detector_sha256": "301a4492a1fb03f461a68be413b7db12f5836508a89838cc5413fcab8d35430e"
+}

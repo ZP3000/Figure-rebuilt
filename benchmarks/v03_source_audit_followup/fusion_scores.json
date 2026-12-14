@@ -1,0 +1,354 @@
+[
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "a",
+    "candidate_best_iou": 0.8919825572227073,
+    "priority_iou": 0.8899140304543838,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "b",
+    "candidate_best_iou": 0.9558778315513002,
+    "priority_iou": 0.9032117805629701,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "c",
+    "candidate_best_iou": 0.9313074435929822,
+    "priority_iou": 0.9313074435929822,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "d",
+    "candidate_best_iou": 0.928138589278644,
+    "priority_iou": 0.888404434277484,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "a",
+    "candidate_best_iou": 0.9392795140837256,
+    "priority_iou": 0.9167650961767194,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "b",
+    "candidate_best_iou": 0.9492591683997386,
+    "priority_iou": 0.9282426742836111,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "c",
+    "candidate_best_iou": 0.9392527919879624,
+    "priority_iou": 0.9306493793439974,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "a",
+    "candidate_best_iou": 0.838862630818598,
+    "priority_iou": 0.838862630818598,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "b",
+    "candidate_best_iou": 0.8219027625886228,
+    "priority_iou": 0.7958573861166618,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "c",
+    "candidate_best_iou": 0.806699480423352,
+    "priority_iou": 0.806699480423352,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "a",
+    "candidate_best_iou": 0.8370679746176974,
+    "priority_iou": 0.7418032068297347,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "b",
+    "candidate_best_iou": 0.805661308609831,
+    "priority_iou": 0.7647416195573694,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "c",
+    "candidate_best_iou": 0.8990758029325677,
+    "priority_iou": 0.8508432152643506,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "d",
+    "candidate_best_iou": 0.8363813231237018,
+    "priority_iou": 0.7864345550284766,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "e",
+    "candidate_best_iou": 0.8877414047771841,
+    "priority_iou": 0.8564396983343592,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "f",
+    "candidate_best_iou": 0.8917953880427985,
+    "priority_iou": 0.8042906714851055,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "a",
+    "candidate_best_iou": 0.7185922472000326,
+    "priority_iou": 0.7185922472000326,
+    "groups": 3,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "b",
+    "candidate_best_iou": 0.5470351833616766,
+    "priority_iou": 0.5470351833616766,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "c",
+    "candidate_best_iou": 0.6458179280192068,
+    "priority_iou": 0.6458179280192068,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "d",
+    "candidate_best_iou": 0.75156083117437,
+    "priority_iou": 0.7169470846739173,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "a",
+    "candidate_best_iou": 0.937119736635571,
+    "priority_iou": 0.9238124916488207,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "b",
+    "candidate_best_iou": 0.9389152836188116,
+    "priority_iou": 0.9325530933842118,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "c",
+    "candidate_best_iou": 0.9691959060590015,
+    "priority_iou": 0.8888639471832981,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "d",
+    "candidate_best_iou": 0.9277310739362628,
+    "priority_iou": 0.8785628941056446,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig5",
+    "label": "a",
+    "candidate_best_iou": 0.9223265938658375,
+    "priority_iou": 0.9223265938658375,
+    "groups": 2,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig5",
+    "label": "b",
+    "candidate_best_iou": 0.9511947098726241,
+    "priority_iou": 0.9511947098726241,
+    "groups": 2,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "a",
+    "candidate_best_iou": 0.941461929901713,
+    "priority_iou": 0.9165709413225881,
+    "groups": 2,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "b",
+    "candidate_best_iou": 0.9697023709857174,
+    "priority_iou": 0.9697023709857174,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "c",
+    "candidate_best_iou": 0.5132794310955862,
+    "priority_iou": 0.5132794310955862,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "a",
+    "candidate_best_iou": 0.7578845897814087,
+    "priority_iou": 0.7443350247370756,
+    "groups": 2,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "b",
+    "candidate_best_iou": 0.8182609156337207,
+    "priority_iou": 0.775137826964547,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "c",
+    "candidate_best_iou": 0.777518086911416,
+    "priority_iou": 0.777518086911416,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "d",
+    "candidate_best_iou": 0.8038819478135109,
+    "priority_iou": 0.7899453479046653,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig6",
+    "label": "a",
+    "candidate_best_iou": 0.9216381310373502,
+    "priority_iou": 0.8240898356817604,
+    "groups": 2,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig6",
+    "label": "b",
+    "candidate_best_iou": 0.9255327451622567,
+    "priority_iou": 0.9255327451622567,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "a",
+    "candidate_best_iou": 0.9878736186114238,
+    "priority_iou": 0.9878736186114238,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "b",
+    "candidate_best_iou": 0.9717504793509292,
+    "priority_iou": 0.9371232885309081,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "c",
+    "candidate_best_iou": 0.9319773113222686,
+    "priority_iou": 0.9295764455783754,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "a",
+    "candidate_best_iou": 0.9613375856429757,
+    "priority_iou": 0.9613375856429757,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "b",
+    "candidate_best_iou": 0.9363727374952983,
+    "priority_iou": 0.9261938513699673,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "c",
+    "candidate_best_iou": 0.938057723063537,
+    "priority_iou": 0.9331951175099823,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "d",
+    "candidate_best_iou": 0.9453040954012563,
+    "priority_iou": 0.9453040954012563,
+    "groups": 1,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig14",
+    "label": "a",
+    "candidate_best_iou": 0.8922620808944269,
+    "priority_iou": 0.8922620808944269,
+    "groups": 4,
+    "supported_groups": 1
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig14",
+    "label": "b",
+    "candidate_best_iou": 0.9416899207108167,
+    "priority_iou": 0.9159584494851724,
+    "groups": 1,
+    "supported_groups": 1
+  }
+]

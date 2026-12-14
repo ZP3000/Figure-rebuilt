@@ -1,0 +1,278 @@
+{
+  "schema_version": "0.3",
+  "annotation_method": "Manual visual review of rendered original images, grid and label zoom overlays; generated without running detector; approximate boxes, single assistant reviewer, not user-approved.",
+  "figures": [
+    {
+      "id": "10.3390/ma17194696/Fig3",
+      "image_sha256": "4b8a8af8d492874dc39c9a7f368f96e6a8ebc8d1de8524ad8baa37515dadfd31",
+      "caption_sha256": "46b20defd1da87b0930708d65692195972ce1a4a6e8ecbdcc0d0919157b3694b",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            15,
+            27,
+            503,
+            423
+          ],
+          "label_bbox_px": [
+            78,
+            49,
+            101,
+            65
+          ],
+          "caption_text": "the compressive strength"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            14,
+            444,
+            511,
+            850
+          ],
+          "label_bbox_px": [
+            75,
+            460,
+            99,
+            478
+          ],
+          "caption_text": "the compressive strength rate."
+        }
+      ],
+      "shared_regions": [],
+      "relationships": []
+    },
+    {
+      "id": "10.3390/ma17194696/Fig9",
+      "image_sha256": "0bf277b32d46ce159edc2808575759dd21676f7839946879a394f0c85729f56b",
+      "caption_sha256": "2ae30dad90c7941f1f9478d9d3d12951f2675bf0204d08f373791725f886ff73",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            16,
+            28,
+            366,
+            264
+          ],
+          "label_bbox_px": [
+            20,
+            32,
+            46,
+            52
+          ],
+          "caption_text": "FA0-28d"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            370,
+            28,
+            718,
+            264
+          ],
+          "label_bbox_px": [
+            373,
+            32,
+            400,
+            52
+          ],
+          "caption_text": "FA10-28d"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            16,
+            267,
+            366,
+            506
+          ],
+          "label_bbox_px": [
+            20,
+            271,
+            46,
+            292
+          ],
+          "caption_text": "Amplification area of point A"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            370,
+            267,
+            718,
+            506
+          ],
+          "label_bbox_px": [
+            373,
+            271,
+            400,
+            292
+          ],
+          "caption_text": "Amplification area of point B."
+        }
+      ],
+      "shared_regions": [],
+      "relationships": [
+        [
+          "c",
+          "a",
+          "point A"
+        ],
+        [
+          "d",
+          "b",
+          "point B"
+        ]
+      ],
+      "context_sha256": "6bcdba08118ae318a1798998555c07883a9e8a353b05a272d9ae3fe90b45a4d4"
+    },
+    {
+      "id": "10.3390/ma17204945/Fig5",
+      "image_sha256": "515599536550fdbe8afbe95ff2d1b372daeb186913c3a47f6a88c5cb3d8705dd",
+      "caption_sha256": "fd1089fe315a16ff82e085a83d106420c86189f894c93cc4bd46a2ae4e356cbc",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            5,
+            10,
+            515,
+            445
+          ],
+          "label_bbox_px": [
+            248,
+            26,
+            287,
+            53
+          ],
+          "caption_text": "Fly ash dosage"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            523,
+            10,
+            1046,
+            445
+          ],
+          "label_bbox_px": [
+            763,
+            26,
+            802,
+            53
+          ],
+          "caption_text": "Alkali equivalent"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            235,
+            453,
+            787,
+            892
+          ],
+          "label_bbox_px": [
+            503,
+            461,
+            547,
+            487
+          ],
+          "caption_text": "Sodium silicate modulus."
+        }
+      ],
+      "shared_regions": [],
+      "relationships": []
+    },
+    {
+      "id": "10.3390/ma17204945/Fig11",
+      "image_sha256": "04d2e2257c6a765edee70d06839b2741e9758859b54c2a6938337e1d32e899d9",
+      "caption_sha256": "74ed92b1db83a39df3c7d1372a43ffb14d63758289966680927b97e90e0d7d67",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            4,
+            8,
+            511,
+            435
+          ],
+          "label_bbox_px": [
+            70,
+            20,
+            96,
+            43
+          ],
+          "caption_text": "quality"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            526,
+            8,
+            1035,
+            435
+          ],
+          "label_bbox_px": [
+            590,
+            20,
+            623,
+            43
+          ],
+          "caption_text": "strength."
+        }
+      ],
+      "shared_regions": [],
+      "relationships": []
+    },
+    {
+      "id": "10.3390/ma15248914/Fig3",
+      "image_sha256": "e6d6ede6a28bfef3e0c6582a88d52a5c3687d72e08cbdbe1ddadc535b4e81226",
+      "caption_sha256": "0eabd702743c35360dfb79bd22925968dcc93f119202ee6dc3c544c665165cff",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            11,
+            12,
+            493,
+            320
+          ],
+          "label_bbox_px": [
+            236,
+            301,
+            266,
+            322
+          ],
+          "caption_text": "at 28-days"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            534,
+            12,
+            1016,
+            320
+          ],
+          "label_bbox_px": [
+            758,
+            301,
+            788,
+            322
+          ],
+          "caption_text": "at 90-days."
+        }
+      ],
+      "shared_regions": [],
+      "relationships": []
+    }
+  ],
+  "inputs_sha256": "ad8603ea87ad1d97996335cfe18127ac283ca3ed35c908b9efee7e46fe60d445",
+  "relationship_gate_required": true
+}

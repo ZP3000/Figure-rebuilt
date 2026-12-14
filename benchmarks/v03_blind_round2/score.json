@@ -1,0 +1,177 @@
+{
+  "passed": false,
+  "panel_gate_passed": false,
+  "relationship_gate_required": false,
+  "relationship_gate_passed": false,
+  "gate": {
+    "min_correct_coverage": 0.8,
+    "min_panel_iou": 0.9,
+    "min_label_iou": 0.5,
+    "max_incorrect_candidates": 0
+  },
+  "figures": 15,
+  "answerable": 13,
+  "correct_candidates": 0,
+  "incorrect_candidates": 0,
+  "abstained": 15,
+  "correct_coverage": 0.0,
+  "rows": [
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig4",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig5",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig7",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig8",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig9",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.3390/ma17174218/Fig7",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.3390/ma17174218/Fig8",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig5",
+      "answerable": false,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "shared_frame_candidate_removed_for_segmentation",
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig10",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "shared_frame_candidate_removed_for_segmentation",
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig6",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "caption_association_ambiguous",
+        "scientific_association_not_independently_verified"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig9",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "caption_association_ambiguous",
+        "scientific_association_not_independently_verified"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig13",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "possible_shared_top_content",
+        "no_unique_label_anchored_layout",
+        "caption_association_ambiguous",
+        "scientific_association_not_independently_verified"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig14",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.3390/ma19020389/Fig10",
+      "answerable": true,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pone.0327351/Fig19",
+      "answerable": false,
+      "verdict": "review_required",
+      "panels": [],
+      "shared_intrusions": [],
+      "reasons": [
+        "missing_duplicate_or_unexpected_labels"
+      ]
+    }
+  ]
+}

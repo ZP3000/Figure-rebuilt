@@ -25,3 +25,8 @@ Use this skill when a user supplies **an existing figure** and requests editable
 - Do not erase data labels without confirmed OCR extraction; missing OCR should be recorded.
 - Do not vectorize SEM/BSE photos, analytical plots or experimental evidence as though the resulting paths reproduce original measurements.
 - Never state that Fig2Slide or Image-to-PPT is integrated until its adapter is implemented and tested.
+
+
+## Project direction
+
+The broader repository is now a deterministic Python scientific PDF evidence engine. This optional legacy skill is only a convenience wrapper for raster-to-editable reconstruction; no LLM is required or permitted in the software runtime. Use `pdf_evidence.py` and `digitize_points.py` for the separate experimental evidence pipeline. Do not confuse traced contours with recovered experimental data.

@@ -1,0 +1,802 @@
+[
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "name": "PMC6219606-f7",
+    "label": "a",
+    "old_reference_bbox": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "search_bbox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      3,
+      5,
+      17,
+      16
+    ],
+    "tight_visible_ink_bbox": [
+      4.25,
+      6.25,
+      16.0,
+      15.0
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.401611328125,
+    "search_iou": 0.1784939236111111,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.45112781954887216,
+    "baseline_tight_iou": 0.7908653846153846,
+    "low_tight_iou": 0.9312726449275365,
+    "low_old_iou": 0.4210363015823767,
+    "high_tight_iou": 0.9368369278642757,
+    "high_old_iou": 0.397855365451637
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "name": "PMC6219606-f7",
+    "label": "b",
+    "old_reference_bbox": [
+      348,
+      0,
+      364,
+      16
+    ],
+    "search_bbox": [
+      340,
+      0,
+      372,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      346,
+      0,
+      362,
+      15
+    ],
+    "tight_visible_ink_bbox": [
+      347.875,
+      0.875,
+      360.75,
+      13.125
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.606479796141245,
+    "search_iou": 0.20536295572916666,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.6282527881040892,
+    "baseline_tight_iou": 0.8502255127223215,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "name": "PMC6219606-f7",
+    "label": "c",
+    "old_reference_bbox": [
+      0,
+      285,
+      16,
+      301
+    ],
+    "search_bbox": [
+      0,
+      277,
+      24,
+      309
+    ],
+    "manually_selected_rough_bbox": [
+      1,
+      286,
+      14,
+      297
+    ],
+    "tight_visible_ink_bbox": [
+      1.5,
+      286.875,
+      12.5,
+      295.625
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.3759765625,
+    "search_iou": 0.12532552083333334,
+    "baseline_identity": false,
+    "baseline_old_iou": 0,
+    "baseline_tight_iou": 0,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "name": "PMC6219606-f7",
+    "label": "d",
+    "old_reference_bbox": [
+      348,
+      285,
+      364,
+      301
+    ],
+    "search_bbox": [
+      340,
+      277,
+      372,
+      309
+    ],
+    "manually_selected_rough_bbox": [
+      346,
+      281,
+      361,
+      296
+    ],
+    "tight_visible_ink_bbox": [
+      347.375,
+      281.75,
+      360.25,
+      293.875
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.35834577947159707,
+    "search_iou": 0.1524505615234375,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.40372670807453415,
+    "baseline_tight_iou": 0.7964764030612245,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "name": "PMC6219606-f9",
+    "label": "a",
+    "old_reference_bbox": [
+      0,
+      0,
+      31,
+      31
+    ],
+    "search_bbox": [
+      0,
+      0,
+      45,
+      45
+    ],
+    "manually_selected_rough_bbox": [
+      4,
+      0,
+      28,
+      17
+    ],
+    "tight_visible_ink_bbox": [
+      5.125,
+      0.75,
+      26.125,
+      16.25
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.3387096774193548,
+    "search_iou": 0.16074074074074074,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.3891779396462019,
+    "baseline_tight_iou": 0.8703208556149733,
+    "low_tight_iou": 0.9491756306073559,
+    "low_old_iou": 0.33597814776274715,
+    "high_tight_iou": 0.9546162923784068,
+    "high_old_iou": 0.33996850245771226
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "name": "PMC6219606-f9",
+    "label": "b",
+    "old_reference_bbox": [
+      0,
+      518,
+      31,
+      549
+    ],
+    "search_bbox": [
+      0,
+      504,
+      45,
+      563
+    ],
+    "manually_selected_rough_bbox": [
+      10,
+      525,
+      34,
+      548
+    ],
+    "tight_visible_ink_bbox": [
+      11.125,
+      526.375,
+      32.625,
+      547.125
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.41459583424963087,
+    "search_iou": 0.16803201506591336,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.43781094527363185,
+    "baseline_tight_iou": 0.921745867768595,
+    "low_tight_iou": 0.9482607764087156,
+    "low_old_iou": 0.4047263858686268,
+    "high_tight_iou": 0.9599356670797823,
+    "high_old_iou": 0.407757887467265
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "name": "PMC6219606-f9",
+    "label": "c",
+    "old_reference_bbox": [
+      0,
+      1047,
+      31,
+      1078
+    ],
+    "search_bbox": [
+      0,
+      1033,
+      45,
+      1092
+    ],
+    "manually_selected_rough_bbox": [
+      2,
+      1051,
+      28,
+      1071
+    ],
+    "tight_visible_ink_bbox": [
+      3.5,
+      1052.375,
+      27.0,
+      1069.75
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.42488293444328823,
+    "search_iou": 0.1537900188323917,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.46826222684703434,
+    "baseline_tight_iou": 0.9073611111111111,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0.9511901249506459,
+    "high_old_iou": 0.4251146977790504
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "name": "PMC11395811-f8",
+    "label": "a",
+    "old_reference_bbox": [
+      69,
+      11,
+      88,
+      26
+    ],
+    "search_bbox": [
+      60,
+      4,
+      97,
+      33
+    ],
+    "manually_selected_rough_bbox": [
+      67,
+      14,
+      79,
+      25
+    ],
+    "tight_visible_ink_bbox": [
+      67.625,
+      15.5,
+      79.0,
+      24.5
+    ],
+    "threshold": "red",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.3026481715006305,
+    "search_iou": 0.09541006523765144,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.36065573770491804,
+    "baseline_tight_iou": 0.7875,
+    "low_tight_iou": 0.8273997191606612,
+    "low_old_iou": 0.4403591093025991,
+    "high_tight_iou": 0.8216476881221093,
+    "high_old_iou": 0.3412556925410337
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "name": "PMC11395811-f8",
+    "label": "b",
+    "old_reference_bbox": [
+      425,
+      11,
+      444,
+      26
+    ],
+    "search_bbox": [
+      416,
+      4,
+      453,
+      33
+    ],
+    "manually_selected_rough_bbox": [
+      423,
+      14,
+      435,
+      25
+    ],
+    "tight_visible_ink_bbox": [
+      423.625,
+      15.5,
+      434.875,
+      24.5
+    ],
+    "threshold": "red",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.2988650693568726,
+    "search_iou": 0.09436160298229264,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.39344262295081966,
+    "baseline_tight_iou": 0.7232142857142857,
+    "low_tight_iou": 0.7707725963086669,
+    "low_old_iou": 0.34680964729713254,
+    "high_tight_iou": 0.7841309084243628,
+    "high_old_iou": 0.3514954494109422
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "name": "PMC11395811-f8",
+    "label": "c",
+    "old_reference_bbox": [
+      246,
+      273,
+      264,
+      287
+    ],
+    "search_bbox": [
+      237,
+      266,
+      273,
+      294
+    ],
+    "manually_selected_rough_bbox": [
+      243,
+      273,
+      255,
+      285
+    ],
+    "tight_visible_ink_bbox": [
+      243.625,
+      274.625,
+      255.0,
+      283.625
+    ],
+    "threshold": "red",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.2962962962962963,
+    "search_iou": 0.1015625,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.3900709219858156,
+    "baseline_tight_iou": 0.73125,
+    "low_tight_iou": 0.810793870187473,
+    "low_old_iou": 0.35856253764304546,
+    "high_tight_iou": 0.7983021440290415,
+    "high_old_iou": 0.3533389255487758
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "a",
+    "old_reference_bbox": [
+      12,
+      15,
+      30,
+      30
+    ],
+    "search_bbox": [
+      3,
+      8,
+      39,
+      37
+    ],
+    "manually_selected_rough_bbox": [
+      14,
+      16,
+      25,
+      27
+    ],
+    "tight_visible_ink_bbox": [
+      14.875,
+      16.625,
+      23.375,
+      25.25
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.27152777777777776,
+    "search_iou": 0.07022270114942529,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.3,
+    "baseline_tight_iou": 0.8107810781078107,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "b",
+    "old_reference_bbox": [
+      257,
+      15,
+      275,
+      30
+    ],
+    "search_bbox": [
+      248,
+      8,
+      284,
+      37
+    ],
+    "manually_selected_rough_bbox": [
+      259,
+      16,
+      270,
+      27
+    ],
+    "tight_visible_ink_bbox": [
+      260.75,
+      16.75,
+      268.125,
+      25.375
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.23559027777777777,
+    "search_iou": 0.06092852011494253,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.25925925925925924,
+    "baseline_tight_iou": 0.824407936846597,
+    "low_tight_iou": 0.0437300072115917,
+    "low_old_iou": 0.1856188957544349,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "c",
+    "old_reference_bbox": [
+      503,
+      15,
+      521,
+      30
+    ],
+    "search_bbox": [
+      494,
+      8,
+      530,
+      37
+    ],
+    "manually_selected_rough_bbox": [
+      504,
+      16,
+      516,
+      27
+    ],
+    "tight_visible_ink_bbox": [
+      505.625,
+      16.5,
+      514.125,
+      25.5
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.2833333333333333,
+    "search_iou": 0.07327586206896551,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.37037037037037035,
+    "baseline_tight_iou": 0.765,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "d",
+    "old_reference_bbox": [
+      12,
+      177,
+      30,
+      192
+    ],
+    "search_bbox": [
+      3,
+      170,
+      39,
+      199
+    ],
+    "manually_selected_rough_bbox": [
+      14,
+      178,
+      25,
+      189
+    ],
+    "tight_visible_ink_bbox": [
+      14.75,
+      178.5,
+      23.5,
+      187.125
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.2795138888888889,
+    "search_iou": 0.07228807471264367,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.3333333333333333,
+    "baseline_tight_iou": 0.7955239064089522,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "e",
+    "old_reference_bbox": [
+      257,
+      177,
+      275,
+      192
+    ],
+    "search_bbox": [
+      248,
+      170,
+      284,
+      199
+    ],
+    "manually_selected_rough_bbox": [
+      259,
+      178,
+      270,
+      189
+    ],
+    "tight_visible_ink_bbox": [
+      260.375,
+      178.5,
+      268.0,
+      187.125
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.24357638888888888,
+    "search_iou": 0.06299389367816093,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.26666666666666666,
+    "baseline_tight_iou": 0.8884129363889484,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "name": "PMC12029452-f10",
+    "label": "f",
+    "old_reference_bbox": [
+      503,
+      177,
+      521,
+      192
+    ],
+    "search_bbox": [
+      494,
+      170,
+      530,
+      199
+    ],
+    "manually_selected_rough_bbox": [
+      504,
+      178,
+      514,
+      189
+    ],
+    "tight_visible_ink_bbox": [
+      505.75,
+      178.5,
+      512.875,
+      187.125
+    ],
+    "threshold": "white",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.22760416666666666,
+    "search_iou": 0.05886314655172414,
+    "baseline_identity": true,
+    "baseline_old_iou": 0.23333333333333334,
+    "baseline_tight_iou": 0.8852071005917159,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "name": "PMC12843286-f10",
+    "label": "a",
+    "old_reference_bbox": [
+      5,
+      5,
+      20,
+      18
+    ],
+    "search_bbox": [
+      0,
+      0,
+      27,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      14,
+      10,
+      26,
+      20
+    ],
+    "tight_visible_ink_bbox": [
+      14.0,
+      10.875,
+      26.0,
+      20.0
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.16332378223495703,
+    "search_iou": 0.16898148148148148,
+    "baseline_identity": false,
+    "baseline_old_iou": 0,
+    "baseline_tight_iou": 0,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0.711812191825696,
+    "high_old_iou": 0.1493748002925674
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "name": "PMC12843286-f10",
+    "label": "b",
+    "old_reference_bbox": [
+      198,
+      5,
+      213,
+      18
+    ],
+    "search_bbox": [
+      191,
+      0,
+      220,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      203,
+      10,
+      216,
+      20
+    ],
+    "tight_visible_ink_bbox": [
+      203.0,
+      10.5,
+      216.0,
+      20.0
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.3080082135523614,
+    "search_iou": 0.17744252873563218,
+    "baseline_identity": false,
+    "baseline_old_iou": 0,
+    "baseline_tight_iou": 0,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0.5314583548117585,
+    "high_old_iou": 0.20327319034032626
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "name": "PMC12843286-f10",
+    "label": "c",
+    "old_reference_bbox": [
+      386,
+      5,
+      401,
+      18
+    ],
+    "search_bbox": [
+      379,
+      0,
+      408,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      392,
+      10,
+      404,
+      20
+    ],
+    "tight_visible_ink_bbox": [
+      392.0,
+      10.625,
+      404.0,
+      20.0
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.27527216174183516,
+    "search_iou": 0.16163793103448276,
+    "baseline_identity": false,
+    "baseline_old_iou": 0,
+    "baseline_tight_iou": 0,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "name": "PMC12843286-f10",
+    "label": "d",
+    "old_reference_bbox": [
+      576,
+      5,
+      591,
+      18
+    ],
+    "search_bbox": [
+      569,
+      0,
+      598,
+      24
+    ],
+    "manually_selected_rough_bbox": [
+      580,
+      9,
+      593,
+      19
+    ],
+    "tight_visible_ink_bbox": [
+      580.0,
+      10.25,
+      593.0,
+      19.0
+    ],
+    "threshold": "dark",
+    "annotation_status": "single_reviewer_diagnostic_not_replacement_gold",
+    "old_ref_iou": 0.3814317673378076,
+    "search_iou": 0.16343390804597702,
+    "baseline_identity": false,
+    "baseline_old_iou": 0,
+    "baseline_tight_iou": 0,
+    "low_tight_iou": 0,
+    "low_old_iou": 0,
+    "high_tight_iou": 0,
+    "high_old_iou": 0
+  }
+]

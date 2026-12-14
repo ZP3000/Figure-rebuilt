@@ -1,0 +1,531 @@
+[
+  {
+    "doi": "10.3390/ma18102388",
+    "source_sha256": "e0dda4b5c20cb02538f33a6f002b584de09c06fd8ac9dd384fbe1b4511bc2599",
+    "pages": 18,
+    "rows": [
+      {
+        "figure": "1",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "646e1dfc0228267ddfc75196b66ab51b824fad0da09f43029b81cc6df0e452f5",
+        "report_sha256": "cf89f26f24184d482830cc0e2e974edae5c6ee9eacb1750abe430895f05841f0"
+      },
+      {
+        "figure": "3",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "2040c1b896646e24339a35d4a9bad328a36fce8f22e690093e569f9b6c2a8467",
+        "report_sha256": "1af0f14f0294b9684c67fe7696180c630fc6411338654173fddd81a0b46f12ad"
+      },
+      {
+        "figure": "4",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 1,
+        "image_sha256": "71930dfe91d1d4b5df9e0cb3a6783445e0aafd867014a4ce8b161a02892defbe",
+        "report_sha256": "58ba1724d732e4323e1872b2f7e54d691a4f64babaf8237d3b1d09caae025735"
+      },
+      {
+        "figure": "5",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 1,
+        "image_sha256": "528683124773ed0f25dd1825ecb341d55dfc33dbb9115bcfc8bb9646d9846af4",
+        "report_sha256": "a462a7c3104c892d988b761797431d1a8f88eace51e3b93ea0413382ddc0b14f"
+      },
+      {
+        "figure": "6",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 1,
+        "image_sha256": "f9bb3b9c01cee70b3d3293583240d7dce97b84dd5ff4671de9e87d334a5562ce",
+        "report_sha256": "895f6467ab6f659c74eadb1074970c158670a220be09a47a0ccce63c2626e832"
+      },
+      {
+        "figure": "7",
+        "valid": true,
+        "panels": 1,
+        "series": 2,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 1,
+        "image_sha256": "fa1a902167f7805c02d9f3989591a58d1aaabd169e05eb8462dd1346e1eb1f68",
+        "report_sha256": "fbd2d670046e8b93ab6b77c90d2195d11a1861614e5adec2bb61784561b14fb8"
+      },
+      {
+        "figure": "8",
+        "valid": true,
+        "panels": 2,
+        "series": 6,
+        "complete_series_candidates": 0,
+        "specimen_links": 1,
+        "condition_links": 6,
+        "measurement_candidates": 2,
+        "image_sha256": "9242a8b3862ea3b35b12dfe015001cc9ea5530b84757c782366af8895e3e8296",
+        "report_sha256": "0afb76c486277742dbc673c2e78bcbddc19ec56f639e99c966d29e2761e7909c"
+      },
+      {
+        "figure": "9",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 1,
+        "image_sha256": "a8de9a04349a811c6c9818fd0929cad1c31febdca627a16cd6f84c6b1cfd7b81",
+        "report_sha256": "e7ebd19d92ee5616991af621e3474af56e9a4c2d51e070b237062eb5ebe7a3a2"
+      },
+      {
+        "figure": "10",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "a8ab21308ff3ee844b7c6dc900a5741dc5d95c1438b1de18e6df4eb5b5dc2510",
+        "report_sha256": "074fa7800e95d6c5194746417f75d2e9581b841a300597894a2658d9d1673be1"
+      },
+      {
+        "figure": "11",
+        "valid": true,
+        "panels": 2,
+        "series": 2,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "3dc8d09a9020b526a584f8ba4701e56ddcd55d11a00aed2a16fd956f1a976376",
+        "report_sha256": "d471a28b0871769fc059fa7ce00bdbf154c5a32a2126e61463acc21edf95dc82"
+      },
+      {
+        "figure": "13",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "c09f735e622e3818b2168e644de4964664b7b19f741f2c6408bc48925672d0e9",
+        "report_sha256": "7719d1f179c726b382dc3700d2b6f62e77d3d464c4d817031fc7d56bb66a0a30"
+      }
+    ],
+    "skipped_figure_reasons": [
+      {
+        "figure_id": "12",
+        "reason": "competing_pdf_caption_or_geometry"
+      }
+    ],
+    "unpaired_caption_candidate_count": 2,
+    "table_candidate_count": 1,
+    "skipped_table_reasons": [
+      {
+        "page": 4,
+        "reason": "complex_or_unruled_table"
+      }
+    ]
+  },
+  {
+    "doi": "10.3390/ma15248914",
+    "source_sha256": "ecfbefef0f6f04bb4fddb3d4653d7386f86798577cd7eb4a3c5e234101e3da6a",
+    "pages": 17,
+    "rows": [
+      {
+        "figure": "1",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "a1322cc860d9a2ea6ab31431959b6fee4e0fd66666a09efe0bd47f210152d9ad",
+        "report_sha256": "635ca565d13b2c95b5a6def59a0b10aa60c026433ceebb56de580edae28738e1"
+      },
+      {
+        "figure": "2",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "85d7b5af485d357498a9ed0d99597dbe61e7bbcb2ea7ada4156c46a995e6dc7c",
+        "report_sha256": "a73348f94a8d0cc20b26d8b904e823f5db5c98dc50493cb42634b0dccacffbdb"
+      },
+      {
+        "figure": "3",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "6abb488a59e6c0d931bcafadb284c04ae1542d748b18e5fe6e21381168a6021c",
+        "report_sha256": "5060448c3523e5a986447d27cfb9a7da31e71c8d5d401a6ae7329b6ab5e61a77"
+      },
+      {
+        "figure": "4",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "66a275629b55222c8de9db055d001812ea65c44011f5075b68b01258bbfa6e1d",
+        "report_sha256": "c68d8e2128734498b4c62c0a5a7b46bcba89782225127a119fbf55b3414e6ae2"
+      },
+      {
+        "figure": "5",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "a453f2b81ec1a03ed73c53ab93cc4cdab82a776d7ff9daa3a4a25e0126b75cfb",
+        "report_sha256": "2b67cd111b3ce1d17f52fca3b6477b67c00bedccbf7bf14e0658f0b63173b640"
+      },
+      {
+        "figure": "6",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "5ef76f4c11ad0bcb4d52813a8437ead4575b1fe637630a55940fd80cabe89350",
+        "report_sha256": "8700be492be7751774e0d06883eac2183f9eb7d7114e809d452e53f35e26bcf4"
+      },
+      {
+        "figure": "7",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "d075f5477226c1256f0084cd7a6446ba3985e4d33878493a705beae547e5b2ce",
+        "report_sha256": "7506012ffdce635a07f59f89d36563c8107257e67ac39909e70ea2df4dc2f028"
+      },
+      {
+        "figure": "8",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "d092d21d16f210d9b1f73d4a809f9db1d64fd3370de9a97ac173869adce85be3",
+        "report_sha256": "58342e5595a2963604ebd24d35b7afb5d916dc8cddc5ce8d1c6b453ef66d30b5"
+      },
+      {
+        "figure": "9",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "130833c1e23a82f1dd606c2e6e0741e04def3ff98286a375641aac851faae28b",
+        "report_sha256": "cfc975c4cf9d3cb679796941092417a1b6d3bf925e5b6ede79217a8017a6391b"
+      }
+    ],
+    "skipped_figure_reasons": [],
+    "unpaired_caption_candidate_count": 1,
+    "table_candidate_count": 0,
+    "skipped_table_reasons": [
+      {
+        "page": 4,
+        "reason": "no_bounded_table_rules"
+      },
+      {
+        "page": 4,
+        "reason": "no_bounded_table_rules"
+      }
+    ]
+  },
+  {
+    "doi": "10.3390/ma17194696",
+    "source_sha256": "b87d47d1c428cd763e06279a1fcc4f655e817d98928dc34fda85b0b04f2cd5e3",
+    "pages": 15,
+    "rows": [
+      {
+        "figure": "3",
+        "valid": true,
+        "panels": 2,
+        "series": 8,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 2,
+        "measurement_candidates": 2,
+        "image_sha256": "ccd840cb5c0b24a062f6eb9ac59d27bba8c6942e72ae1680a1790e7c87ed45b5",
+        "report_sha256": "f24a60a25f2cfa48544f941fbc4b41fa91b3691d3303ca8e0128be2c99f68f9c"
+      },
+      {
+        "figure": "4",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "fb27c783936d56bd40cd782cb81b0aeb5b802cbf9fb86dc43d7fe9f280e40f92",
+        "report_sha256": "272759767b5cde73390eb8efeea5d75a10e38ffbadbb93e14f1c90733afe4713"
+      },
+      {
+        "figure": "5",
+        "valid": true,
+        "panels": 1,
+        "series": 1,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "d565666c3fa86c8ffa0bbffc5b3107e504fde2864c340c5244cc7aee6cf609cf",
+        "report_sha256": "c9ee983c17133a262bb72eb5f521c2a818c6578e7d3a32a56b8d4b03c1315cd4"
+      },
+      {
+        "figure": "10",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "ece412dc06e88b4ababe0c958c7f297ca675bb364d9a03a5a772cc0a2de6d57e",
+        "report_sha256": "f66a25304a6dd5b9fd52fbef15215d5e672a3366c22b2d3a5380079455319c5f"
+      }
+    ],
+    "skipped_figure_reasons": [
+      {
+        "figure_id": "9",
+        "reason": "competing_pdf_caption_or_geometry"
+      }
+    ],
+    "unpaired_caption_candidate_count": 2,
+    "table_candidate_count": 0,
+    "skipped_table_reasons": [
+      {
+        "page": 5,
+        "reason": "complex_or_unruled_table"
+      }
+    ]
+  },
+  {
+    "doi": "10.3390/ma17204945",
+    "source_sha256": "1b19be6ed64b62fb44e99c9324457bfa2517081cc505a5c659a053f95b5c7b86",
+    "pages": 23,
+    "rows": [
+      {
+        "figure": "1",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "83731c2704fbfb0b4191c0ed38f1917633e36c3beeefc548041d3d56bcf8da19",
+        "report_sha256": "8c1682144203e662848309a6e00e0ec58d9dcefddacebcba54730885e4c466ba"
+      },
+      {
+        "figure": "2",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "f505ca8e4b553c640ddda35a04503b6f3a33b0d0a2f09165e14ba738cafcfa86",
+        "report_sha256": "5cd76559022867bf7ce7881858ab98c36c18a2481fa207a9dc8d2f0cc523e0e5"
+      },
+      {
+        "figure": "3",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "6ee403f93b00fc2bf9dad49573eb6b2b07f1afdf8298badea218ee96e84de250",
+        "report_sha256": "d6cd31a6bd07a69b7303cd1cdde746ec30f0816855d94afab98cf8f9f1b6a6ba"
+      },
+      {
+        "figure": "4",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "422d24fb25b855d36a87d69c0acd4b3c1f129336fcfa55a4e3fb27ad44ae0c4a",
+        "report_sha256": "8a9eef03c07ae369ef6cdb9d3618bcba691a886a4b33eb474ff0b6f741f88aa6"
+      },
+      {
+        "figure": "5",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "ccbee64b9e70e3c149446e83291953f52ebd66eb28d4a5edd7e25e45ee047cdf",
+        "report_sha256": "752f65e8dcee1896ad43fdbe9f8dcc6f2865425371d94524acb23a96076005ca"
+      },
+      {
+        "figure": "6",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "94997768e5f63bf9c6818a78c2f66c57ec6ed2dedff25b268f10c912e29d1e24",
+        "report_sha256": "37df7672e4371b8f7e10e21c5b3e06d9f19cb7a24e2d6197391010da59dd854b"
+      },
+      {
+        "figure": "7",
+        "valid": true,
+        "panels": 3,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "95a65e7662959f19862a7c30e798d2895d7298825d98a2c4e81a620052653b1a",
+        "report_sha256": "cf1bb4da88f5301c340c8a39f41c5681bb6be42953ab233abea538bab02aca3f"
+      },
+      {
+        "figure": "8",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "524d0cac5082201a8d4ac892d8bc7ab8698c2c2a8421ff3b69616325dfedf3fe",
+        "report_sha256": "c12cbd7ab557ad599c09966116f583ce50ab012ad9e08c9a6e68d1e4b416b102"
+      },
+      {
+        "figure": "9",
+        "valid": true,
+        "panels": 3,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "c9a61ab76c7b9ba77c58133dfefca0388563cb25da0760bfdc75ea621e163568",
+        "report_sha256": "485cfb23f3893ef202ace92d1784e32d7b9046dfeaa5004533c436d4490f298d"
+      },
+      {
+        "figure": "11",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "5393604ffe0f52feb3cd482e975811acbb7b8264bfe74e1ef8674e29e08c99e7",
+        "report_sha256": "0e63a8167567ad67c6b050b6530b0504043bbaed74e1312b1dfa9319b3db952a"
+      },
+      {
+        "figure": "12",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "5137c68f0ec574d6aab2c12d7a504dd707d6851618f6b55a5b53cf90dafb8d29",
+        "report_sha256": "da7abb6ba083c0c7b720d597fe39e8c167caa63f5ae703928a8675bed0f16559"
+      },
+      {
+        "figure": "14",
+        "valid": true,
+        "panels": 2,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "89b0b9a9fde06faa96b97030166ca39d44a520f8f44d4ed3a05165f8517e082f",
+        "report_sha256": "6b8504855e1c743e99967246b2cbc8728e1ee59402c80550fa5302f430ec2e32"
+      },
+      {
+        "figure": "15",
+        "valid": true,
+        "panels": 0,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "5afb8eeea7fe9ac0cce05e5446f4f07eac78b2f078195a3a11d2dff88699ed0a",
+        "report_sha256": "b7d99db4333ecf2e7825a6348e15f07f11bab8e91946ea3d6e4dc9fd7caf2e52"
+      },
+      {
+        "figure": "16",
+        "valid": true,
+        "panels": 1,
+        "series": 0,
+        "complete_series_candidates": 0,
+        "specimen_links": 0,
+        "condition_links": 0,
+        "measurement_candidates": 0,
+        "image_sha256": "8f810eeed2185e598283d1f21fa73541a8406d7c6dad6e4afc5e13e99123eb4e",
+        "report_sha256": "c587b4fd382cb95fff1d1edf47905c932462056ae9cb35f73f73bd46e6d64474"
+      }
+    ],
+    "skipped_figure_reasons": [],
+    "unpaired_caption_candidate_count": 3,
+    "table_candidate_count": 0,
+    "skipped_table_reasons": []
+  }
+]

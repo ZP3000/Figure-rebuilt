@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.3",
+  "frozen_commit": "b16361eddfbbd4c4a674602d57d3858e63261c8d",
+  "figures": [
+    {
+      "id": "10.3390/ma17194696/Fig3",
+      "image": "wang3.png",
+      "image_sha256": "4b8a8af8d492874dc39c9a7f368f96e6a8ebc8d1de8524ad8baa37515dadfd31",
+      "caption": "Figure 3. The effect of fly ash content on compressive strength. (a) the compressive strength, (b) the compressive strength rate.",
+      "doi": "10.3390/ma17194696",
+      "license": "CC BY 4.0",
+      "source_pdf": "materials-17-04696.pdf",
+      "pdf_sha256": "b87d47d1c428cd763e06279a1fcc4f655e817d98928dc34fda85b0b04f2cd5e3",
+      "source_url": "https://mdpi-res.com/d_attachment/materials/materials-17-04696/article_deploy/materials-17-04696.pdf",
+      "page": 6,
+      "figure_id": "3",
+      "render_dpi": 144,
+      "parent_bbox_pt": [
+        160,
+        75,
+        425,
+        507
+      ],
+      "caption_source": "PMC HTML (Wang) or PDF visible caption"
+    },
+    {
+      "id": "10.3390/ma17194696/Fig9",
+      "image": "wang9.png",
+      "image_sha256": "0bf277b32d46ce159edc2808575759dd21676f7839946879a394f0c85729f56b",
+      "caption": "Figure 9. The 28d SEM photos of solid waste-based cementitious materials: (a) FA0-28d; (b) FA10-28d; (c) Amplification area of point A; (d) Amplification area of point B.",
+      "doi": "10.3390/ma17194696",
+      "license": "CC BY 4.0",
+      "source_pdf": "materials-17-04696.pdf",
+      "pdf_sha256": "b87d47d1c428cd763e06279a1fcc4f655e817d98928dc34fda85b0b04f2cd5e3",
+      "source_url": "https://mdpi-res.com/d_attachment/materials/materials-17-04696/article_deploy/materials-17-04696.pdf",
+      "page": 11,
+      "figure_id": "9",
+      "render_dpi": 144,
+      "parent_bbox_pt": [
+        160,
+        75,
+        530,
+        333
+      ],
+      "caption_source": "PMC HTML (Wang) or PDF visible caption"
+    },
+    {
+      "id": "10.3390/ma17204945/Fig5",
+      "image": "hu5.png",
+      "image_sha256": "515599536550fdbe8afbe95ff2d1b372daeb186913c3a47f6a88c5cb3d8705dd",
+      "caption": "Figure 5. Results of single-factor experiments: (a) Fly ash dosage; (b) Alkali equivalent; (c) Sodium silicate modulus.",
+      "doi": "10.3390/ma17204945",
+      "license": "CC BY 4.0",
+      "source_pdf": "materials-17-04945.pdf",
+      "pdf_sha256": "1b19be6ed64b62fb44e99c9324457bfa2517081cc505a5c659a053f95b5c7b86",
+      "source_url": "https://mdpi-res.com/d_attachment/materials/materials-17-04945/article_deploy/materials-17-04945.pdf",
+      "page": 8,
+      "figure_id": "5",
+      "render_dpi": 144,
+      "parent_bbox_pt": [
+        35,
+        82,
+        560,
+        530
+      ],
+      "caption_source": "PMC HTML (Wang) or PDF visible caption"
+    },
+    {
+      "id": "10.3390/ma17204945/Fig11",
+      "image": "hu11.png",
+      "image_sha256": "04d2e2257c6a765edee70d06839b2741e9758859b54c2a6938337e1d32e899d9",
+      "caption": "Figure 11. Changes of backfill: (a) quality and (b) strength.",
+      "doi": "10.3390/ma17204945",
+      "license": "CC BY 4.0",
+      "source_pdf": "materials-17-04945.pdf",
+      "pdf_sha256": "1b19be6ed64b62fb44e99c9324457bfa2517081cc505a5c659a053f95b5c7b86",
+      "source_url": "https://mdpi-res.com/d_attachment/materials/materials-17-04945/article_deploy/materials-17-04945.pdf",
+      "page": 16,
+      "figure_id": "11",
+      "render_dpi": 144,
+      "parent_bbox_pt": [
+        38,
+        133,
+        558,
+        360
+      ],
+      "caption_source": "PMC HTML (Wang) or PDF visible caption"
+    },
+    {
+      "id": "10.3390/ma15248914/Fig3",
+      "image": "sanjuan3.png",
+      "image_sha256": "e6d6ede6a28bfef3e0c6582a88d52a5c3687d72e08cbdbe1ddadc535b4e81226",
+      "caption": "Figure 3. A-Concrete and B-Concrete compressive strength (MPa): (a) at 28-days; (b) at 90-days.",
+      "doi": "10.3390/ma15248914",
+      "license": "CC BY 4.0",
+      "source_pdf": "materials-15-08914.pdf",
+      "pdf_sha256": "ecfbefef0f6f04bb4fddb3d4653d7386f86798577cd7eb4a3c5e234101e3da6a",
+      "source_url": "https://mdpi-res.com/d_attachment/materials/materials-15-08914/article_deploy/materials-15-08914.pdf",
+      "page": 7,
+      "figure_id": "3",
+      "render_dpi": 144,
+      "parent_bbox_pt": [
+        40,
+        85,
+        555,
+        250
+      ],
+      "caption_source": "PMC HTML (Wang) or PDF visible caption"
+    }
+  ]
+}

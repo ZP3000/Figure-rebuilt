@@ -1,0 +1,238 @@
+{
+  "schema_version": "0.3",
+  "source_mode": "PMC single original figure assets",
+  "evaluation_kind": "new_doi_holdout_r3",
+  "figures": [
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "doi": "10.1038/s41598-024-65552-w",
+      "pmc": "PMC11199567",
+      "figure_id": "3",
+      "name": "PMC11199567-f3",
+      "caption": "Figure 3. (a) XRD analysis of FCS, (b) XRD analysis of FA and (c) SEM images of FCS, (d) SEM images of FA.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/53fa/11199567/ee840f0a049c/41598_2024_65552_Fig3_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11199567/",
+      "image": "PMC11199567-f3.jpg",
+      "image_sha256": "986e0e07538d343cb7883549d3297c59383738de056da3a43cd5d9c9d98eca39",
+      "image_size": [
+        652,
+        1180
+      ],
+      "review_size": [
+        359,
+        650
+      ]
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "doi": "10.1038/s41598-024-65552-w",
+      "pmc": "PMC11199567",
+      "figure_id": "22",
+      "name": "PMC11199567-f22",
+      "caption": "Figure 22. SEM images of specimens heated at 70 °C. (a) A1, (b) B4, (c) C1, (d) D4).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/53fa/11199567/03b62d94e251/41598_2024_65552_Fig22_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11199567/",
+      "image": "PMC11199567-f22.jpg",
+      "image_sha256": "defcdd87c5c394138b083c846311ac2e9c1f12dcd827add3349ee201180d8fda",
+      "image_size": [
+        708,
+        543
+      ],
+      "review_size": [
+        500,
+        383
+      ]
+    },
+    {
+      "id": "10.3390/ma18102388/Fig8",
+      "doi": "10.3390/ma18102388",
+      "pmc": "PMC12112953",
+      "figure_id": "8",
+      "name": "PMC12112953-f8",
+      "caption": "Figure 8. The relationship between workability and BaCl2 content. (a) Setting time. (b) Fluidity. Note: LB-1.0-C represents the incorporation of 1.0% BaCl2 into S40GF51 using the C mixing method.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/19cc/12112953/7eedf34206b0/materials-18-02388-g008.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112953/",
+      "image": "PMC12112953-f8.jpg",
+      "image_sha256": "0b909d996e6303b0962ae4b77f4f4ce7a36cf3d242faa897ecb13560b72e50df",
+      "image_size": [
+        779,
+        308
+      ],
+      "review_size": [
+        500,
+        198
+      ]
+    },
+    {
+      "id": "10.3390/ma18102388/Fig11",
+      "doi": "10.3390/ma18102388",
+      "pmc": "PMC12112953",
+      "figure_id": "11",
+      "name": "PMC12112953-f11",
+      "caption": "Figure 11. XRD pattern of hardened samples at initial setting and 1 day: (a) initial setting; (b) 1 day.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/19cc/12112953/e3f4ef1cd213/materials-18-02388-g011.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112953/",
+      "image": "PMC12112953-f11.jpg",
+      "image_sha256": "b47831197114396da2b994c38899f8b20a813b06fea300f7df5ad37f4aba5614",
+      "image_size": [
+        775,
+        336
+      ],
+      "review_size": [
+        500,
+        217
+      ]
+    },
+    {
+      "id": "10.3390/ma16114137/Fig2",
+      "doi": "10.3390/ma16114137",
+      "pmc": "PMC10254324",
+      "figure_id": "2",
+      "name": "PMC10254324-f2",
+      "caption": "Figure 2. Micromorphology of SSA and GGBS: (a) SSA; (b) GGBS.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7141/10254324/59bef81806f2/materials-16-04137-g002.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10254324/",
+      "image": "PMC10254324-f2.jpg",
+      "image_sha256": "04a85e11ad532497d2006a36b8717514f1085bcd661a33f04020e1a2c5d35665",
+      "image_size": [
+        764,
+        319
+      ],
+      "review_size": [
+        500,
+        209
+      ]
+    },
+    {
+      "id": "10.3390/ma16114137/Fig3",
+      "doi": "10.3390/ma16114137",
+      "pmc": "PMC10254324",
+      "figure_id": "3",
+      "name": "PMC10254324-f3",
+      "caption": "Figure 3. XRD and Activity of SSA and GGBS: (a) XRD; (b) activity.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7141/10254324/c1d74c400b7e/materials-16-04137-g003.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10254324/",
+      "image": "PMC10254324-f3.jpg",
+      "image_sha256": "09abc5a6a47693c11eeb3edcec34887a637e6e743cb155400fbfa16cec051b78",
+      "image_size": [
+        769,
+        355
+      ],
+      "review_size": [
+        500,
+        231
+      ]
+    },
+    {
+      "id": "10.3390/ma16114137/Fig7",
+      "doi": "10.3390/ma16114137",
+      "pmc": "PMC10254324",
+      "figure_id": "7",
+      "name": "PMC10254324-f7",
+      "caption": "Figure 7. Effect of SSA/GGBS on strength of mortar: (a) Compressive; (b) Flexural.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7141/10254324/c22b34ca86d7/materials-16-04137-g007.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10254324/",
+      "image": "PMC10254324-f7.jpg",
+      "image_sha256": "41aa7375614621d8b2aae4ac9a703a023c2b548c663933e2134ed5642bdae1cd",
+      "image_size": [
+        790,
+        336
+      ],
+      "review_size": [
+        500,
+        213
+      ]
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "doi": "10.3390/ma16114137",
+      "pmc": "PMC10254324",
+      "figure_id": "11",
+      "name": "PMC10254324-f11",
+      "caption": "Figure 11. Micromorphology of geopolymer mortar: (a) A1; (b) A5; (c) B1; (d) B2; (e) B3/C3; (f) B4; (g) C1; (h) C2; (i) C4.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7141/10254324/0572b987c20b/materials-16-04137-g011.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10254324/",
+      "image": "PMC10254324-f11.jpg",
+      "image_sha256": "c22aedb78707816d091f46474eafcf6363f43912ef20cf3a1d4a4f2f01909bd9",
+      "image_size": [
+        773,
+        665
+      ],
+      "review_size": [
+        500,
+        430
+      ]
+    },
+    {
+      "id": "10.3390/ma17133225/Fig8",
+      "doi": "10.3390/ma17133225",
+      "pmc": "PMC11242646",
+      "figure_id": "8",
+      "name": "PMC11242646-f8",
+      "caption": "Figure 8. SEM images of GMPF at different magnifications.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5148/11242646/d82ebcef2619/materials-17-03225-g008.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11242646/",
+      "image": "PMC11242646-f8.jpg",
+      "image_sha256": "71e54ba8e915337db07d1d67908a8a0a2c0e066443dc40329bff1bddf0e3728a",
+      "image_size": [
+        772,
+        452
+      ],
+      "review_size": [
+        500,
+        293
+      ]
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "doi": "10.3390/polym18141723",
+      "pmc": "PMC13416724",
+      "figure_id": "12",
+      "name": "PMC13416724-f12",
+      "caption": "Figure 12. SEM images of the FA-based geopolymer mortar activated with 12 M NaOH and cured at 60 °C. (a) General matrix morphology. (b) Partially dissolved FA particles and open pores. (c) Amorphous geopolymer gel matrix. (d) Heterogeneous matrix with N-A-S-H-type gel and open pores.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2fcf/13416724/054341f04256/polymers-18-01723-g012.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416724/",
+      "image": "PMC13416724-f12.jpg",
+      "image_sha256": "3e649db463990a066a517200a3d739e1a72e397940cea0fb92725c8c262af646",
+      "image_size": [
+        784,
+        590
+      ],
+      "review_size": [
+        500,
+        376
+      ]
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "doi": "10.3390/polym18141723",
+      "pmc": "PMC13416724",
+      "figure_id": "14",
+      "name": "PMC13416724-f14",
+      "caption": "Figure 14. SEM images of the MK-based geopolymer mortar activated with 12 M NaOH and cured at 90 °C. (a) Heterogeneous porous matrix with loose aluminosilicate gel. (b) Zeolitic-type gel formation. (c) Needle-like zeolitic-type reaction products. (d) Partially reacted MK particles.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2fcf/13416724/f76bbe38370a/polymers-18-01723-g014.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416724/",
+      "image": "PMC13416724-f14.jpg",
+      "image_sha256": "32d6113a772a011082ed16f36fcd4af7396f4ff185b84075fddc119987d3efa5",
+      "image_size": [
+        798,
+        605
+      ],
+      "review_size": [
+        500,
+        379
+      ]
+    }
+  ]
+}

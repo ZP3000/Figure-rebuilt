@@ -1,0 +1,110 @@
+[
+  {
+    "iteration": 1,
+    "summary": {
+      "mode": "source_integrity_and_determinism_only",
+      "independent_semantic_accuracy_test": false,
+      "documents": 22,
+      "errors": 4,
+      "figures": 259,
+      "labelled_figures": 95,
+      "parsed_labelled_figures": 76,
+      "labelled_subjects": 223,
+      "subjects_with_property": 206,
+      "subjects_with_specimen_mentions": 51,
+      "specimen_codes": 61,
+      "ambiguous_codes": 0,
+      "skipped_figures": 34,
+      "skipped_mixture_tables": 5,
+      "nodes": 1504,
+      "edges": 1487,
+      "sources": 2286
+    },
+    "failures": [
+      {
+        "source": "PMC12988228.html",
+        "error": "ValueError: compiler literal mismatch",
+        "source_verified": false,
+        "deterministic": false
+      },
+      {
+        "source": "PMC12029452.html",
+        "error": "ValueError: compiler literal mismatch",
+        "source_verified": false,
+        "deterministic": false
+      },
+      {
+        "source": "PMC8538329.html",
+        "error": "ValueError: compiler literal mismatch",
+        "source_verified": false,
+        "deterministic": false
+      },
+      {
+        "source": "PMC9967828.html",
+        "error": "ValueError: expected one HTML article",
+        "source_verified": false,
+        "deterministic": false
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "summary": {
+      "mode": "source_integrity_and_determinism_only",
+      "independent_semantic_accuracy_test": false,
+      "documents": 25,
+      "errors": 1,
+      "figures": 333,
+      "labelled_figures": 115,
+      "parsed_labelled_figures": 86,
+      "labelled_subjects": 251,
+      "subjects_with_property": 238,
+      "subjects_with_specimen_mentions": 51,
+      "specimen_codes": 61,
+      "ambiguous_codes": 0,
+      "skipped_figures": 29,
+      "skipped_mixture_tables": 5,
+      "nodes": 1792,
+      "edges": 1772,
+      "sources": 2686
+    },
+    "failures": [
+      {
+        "source": "PMC9967828.html",
+        "error": "ValueError: expected one HTML article",
+        "source_verified": false,
+        "deterministic": false
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "summary": {
+      "mode": "source_integrity_and_determinism_only",
+      "independent_semantic_accuracy_test": false,
+      "documents": 25,
+      "errors": 1,
+      "figures": 362,
+      "labelled_figures": 133,
+      "parsed_labelled_figures": 94,
+      "labelled_subjects": 293,
+      "subjects_with_property": 269,
+      "subjects_with_specimen_mentions": 51,
+      "specimen_codes": 61,
+      "ambiguous_codes": 0,
+      "skipped_figures": 0,
+      "skipped_mixture_tables": 5,
+      "nodes": 1967,
+      "edges": 1947,
+      "sources": 2933
+    },
+    "failures": [
+      {
+        "source": "PMC9967828.html",
+        "error": "ValueError: expected one HTML article",
+        "source_verified": false,
+        "deterministic": false
+      }
+    ]
+  }
+]

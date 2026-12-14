@@ -1,0 +1,178 @@
+[
+  {
+    "paper": "1706.03762",
+    "figure": "2",
+    "page": 4,
+    "bbox_pt": [
+      148.5,
+      72.0,
+      466.5,
+      237.5
+    ],
+    "result": {
+      "schema_version": "0.3-prototype",
+      "coordinate_space": "image_top_origin_pixels_half_open",
+      "image_size_px": [
+        636,
+        331
+      ],
+      "expected_count": 2,
+      "outer_ink_bbox_px": [
+        0,
+        0,
+        636,
+        331
+      ],
+      "status": "split_candidates_unverified",
+      "candidates": [
+        {
+          "orientation": "left_right",
+          "boxes_px": [
+            [
+              0,
+              0,
+              234,
+              295
+            ],
+            [
+              398,
+              0,
+              636,
+              331
+            ]
+          ],
+          "gap_px": 164,
+          "gap_fraction": 0.2578616352201258
+        }
+      ],
+      "warnings": [
+        "Expected count is supplied, not inferred.",
+        "Whitespace cuts may separate chart elements rather than panels.",
+        "Panel labels and caption associations are not inferred.",
+        "Shared borders and overlapping panels are unsupported."
+      ]
+    }
+  },
+  {
+    "paper": "1706.03762",
+    "figure": "4",
+    "page": 14,
+    "bbox_pt": [
+      124.5,
+      171.5,
+      501.0,
+      604.0
+    ],
+    "result": {
+      "schema_version": "0.3-prototype",
+      "coordinate_space": "image_top_origin_pixels_half_open",
+      "image_size_px": [
+        753,
+        865
+      ],
+      "expected_count": 2,
+      "outer_ink_bbox_px": [
+        0,
+        0,
+        753,
+        865
+      ],
+      "status": "unresolved",
+      "candidates": [],
+      "warnings": [
+        "Expected count is supplied, not inferred.",
+        "Whitespace cuts may separate chart elements rather than panels.",
+        "Panel labels and caption associations are not inferred.",
+        "Shared borders and overlapping panels are unsupported."
+      ]
+    }
+  },
+  {
+    "paper": "1706.03762",
+    "figure": "5",
+    "page": 15,
+    "bbox_pt": [
+      123.5,
+      186.0,
+      496.5,
+      589.5
+    ],
+    "result": {
+      "schema_version": "0.3-prototype",
+      "coordinate_space": "image_top_origin_pixels_half_open",
+      "image_size_px": [
+        746,
+        807
+      ],
+      "expected_count": 2,
+      "outer_ink_bbox_px": [
+        0,
+        0,
+        746,
+        807
+      ],
+      "status": "split_candidates_unverified",
+      "candidates": [
+        {
+          "orientation": "top_bottom",
+          "boxes_px": [
+            [
+              1,
+              0,
+              746,
+              370
+            ],
+            [
+              0,
+              436,
+              746,
+              807
+            ]
+          ],
+          "gap_px": 66,
+          "gap_fraction": 0.08178438661710037
+        }
+      ],
+      "warnings": [
+        "Expected count is supplied, not inferred.",
+        "Whitespace cuts may separate chart elements rather than panels.",
+        "Panel labels and caption associations are not inferred.",
+        "Shared borders and overlapping panels are unsupported."
+      ]
+    }
+  },
+  {
+    "paper": "plos-0347081",
+    "figure": "5",
+    "page": 9,
+    "bbox_pt": [
+      36.0,
+      97.5,
+      575.5,
+      275.5
+    ],
+    "result": {
+      "schema_version": "0.3-prototype",
+      "coordinate_space": "image_top_origin_pixels_half_open",
+      "image_size_px": [
+        1079,
+        356
+      ],
+      "expected_count": 2,
+      "outer_ink_bbox_px": [
+        0,
+        0,
+        1079,
+        356
+      ],
+      "status": "unresolved",
+      "candidates": [],
+      "warnings": [
+        "Expected count is supplied, not inferred.",
+        "Whitespace cuts may separate chart elements rather than panels.",
+        "Panel labels and caption associations are not inferred.",
+        "Shared borders and overlapping panels are unsupported."
+      ]
+    }
+  }
+]

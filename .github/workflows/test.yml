@@ -2,14 +2,42 @@ name: Python smoke tests
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    env:
+      OMP_THREAD_LIMIT: '1'
+      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python-version }}
+      - name: Install native OCR dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          tesseract --version
       - run: python -m pip install -r requirements.txt
+      - run: python figure_rebuilt.py --version
+      - run: python figure_rebuilt.py doctor
       - run: python -m unittest discover -s tests -v
+  alpha-release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/v0.3.0-alpha.1'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish exact tested commit as prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.0-alpha.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "V0.3 Alpha 1 — Development preview" --notes-file docs/RELEASE_V0.3_ALPHA.md

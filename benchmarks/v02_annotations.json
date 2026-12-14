@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.2",
+  "criterion": {
+    "min_iou": 0.9,
+    "max_edge_error_pt": 10,
+    "missed": 0,
+    "false_or_mismatched": 0
+  },
+  "method": "Transformer: manually estimated visible ink envelopes on the published 1088x1408 screenshots, converted to 612x792 PDF points and rounded. PLOS: source embedded image placement bounds, confirmed against full rendered original regions (not detector outputs). Caption IDs and page identity verified visually. Approximate boundaries, single reviewer; not generalization proof.",
+  "papers": [
+    {
+      "name": "1706.03762",
+      "url": "https://arxiv.org/pdf/1706.03762v7",
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "citation": "Vaswani et al., Attention Is All You Need, 2017; arXiv v7. Figures permitted in scholarly works with attribution; no PDF/images redistributed.",
+      "figures": [
+        [
+          "1",
+          3,
+          [
+            196,
+            73,
+            417,
+            394
+          ]
+        ],
+        [
+          "2",
+          4,
+          [
+            147,
+            72,
+            468,
+            239
+          ]
+        ],
+        [
+          "3",
+          13,
+          [
+            122,
+            100,
+            503,
+            303
+          ]
+        ],
+        [
+          "4",
+          14,
+          [
+            123,
+            171,
+            502,
+            605
+          ]
+        ],
+        [
+          "5",
+          15,
+          [
+            123,
+            185,
+            501,
+            590
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "plos-0347081",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0347081&type=printable",
+      "sha256": "d32bf07873daf2994f81830d85f361603f0cd23f8654f2b13e52e61a36d3cc33",
+      "citation": "Cardaras A et al., PLOS One 21(7):e0347081 (2026), DOI 10.1371/journal.pone.0347081, CC BY.",
+      "figures": [
+        [
+          "1",
+          4,
+          [
+            35.8,
+            97.3,
+            576,
+            398.7
+          ]
+        ],
+        [
+          "2",
+          6,
+          [
+            36,
+            508.7,
+            515.8,
+            685.5
+          ]
+        ],
+        [
+          "3",
+          7,
+          [
+            36,
+            501.2,
+            516.2,
+            683.2
+          ]
+        ],
+        [
+          "4",
+          8,
+          [
+            36,
+            454.3,
+            349.3,
+            677.7
+          ]
+        ],
+        [
+          "5",
+          9,
+          [
+            36,
+            97.3,
+            576,
+            275.7
+          ]
+        ]
+      ]
+    }
+  ]
+}

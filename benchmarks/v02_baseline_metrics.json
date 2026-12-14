@@ -1,0 +1,199 @@
+{
+  "passed": false,
+  "missed": 2,
+  "false_or_mismatched": 2,
+  "total": 10,
+  "passed_regions": 2,
+  "rows": [
+    {
+      "paper": "1706.03762",
+      "figure": "1",
+      "page": 3,
+      "expected": [
+        196,
+        73,
+        417,
+        394
+      ],
+      "actual": [
+        196.559,
+        72.00199999999995,
+        415.43899999999996,
+        394.418
+      ],
+      "iou": 0.9861,
+      "max_edge_error_pt": 1.561,
+      "passed": true
+    },
+    {
+      "paper": "1706.03762",
+      "figure": "2",
+      "page": 4,
+      "expected": [
+        147,
+        72,
+        468,
+        239
+      ],
+      "actual": [
+        174.96,
+        82.6869999999999,
+        467.012,
+        267.29499999999996
+      ],
+      "iou": 0.7379,
+      "max_edge_error_pt": 28.295,
+      "passed": false
+    },
+    {
+      "paper": "1706.03762",
+      "figure": "3",
+      "page": 13,
+      "expected": [
+        122,
+        100,
+        503,
+        303
+      ],
+      "actual": [
+        119.6680617,
+        84.25203848000001,
+        504.72134825999996,
+        302.06
+      ],
+      "iou": 0.914,
+      "max_edge_error_pt": 15.748,
+      "passed": false
+    },
+    {
+      "paper": "1706.03762",
+      "figure": "4",
+      "page": 14,
+      "expected": [
+        123,
+        171,
+        502,
+        605
+      ],
+      "actual": [
+        121.9762602,
+        142.53610588000004,
+        503.74102274000006,
+        603.954
+      ],
+      "iou": 0.9294,
+      "max_edge_error_pt": 28.464,
+      "passed": false
+    },
+    {
+      "paper": "1706.03762",
+      "figure": "5",
+      "page": 15,
+      "expected": [
+        123,
+        185,
+        501,
+        590
+      ],
+      "actual": [
+        120.78546761,
+        138.21046256,
+        499.35105996,
+        543.411175511
+      ],
+      "iou": 0.7861,
+      "max_edge_error_pt": 46.79,
+      "passed": false
+    },
+    {
+      "paper": "plos-0347081",
+      "figure": "1",
+      "page": 4,
+      "expected": [
+        35.8,
+        97.3,
+        576,
+        398.7
+      ],
+      "actual": [
+        35.8762,
+        18.31409999999994,
+        117.4853,
+        57.779699999999934
+      ],
+      "iou": 0.0,
+      "max_edge_error_pt": 458.515,
+      "passed": false
+    },
+    {
+      "paper": "plos-0347081",
+      "figure": "2",
+      "page": 6,
+      "expected": [
+        36,
+        508.7,
+        515.8,
+        685.5
+      ],
+      "actual": null,
+      "iou": 0,
+      "max_edge_error_pt": null,
+      "passed": false
+    },
+    {
+      "paper": "plos-0347081",
+      "figure": "3",
+      "page": 7,
+      "expected": [
+        36,
+        501.2,
+        516.2,
+        683.2
+      ],
+      "actual": null,
+      "iou": 0,
+      "max_edge_error_pt": null,
+      "passed": false
+    },
+    {
+      "paper": "plos-0347081",
+      "figure": "4",
+      "page": 8,
+      "expected": [
+        36,
+        454.3,
+        349.3,
+        677.7
+      ],
+      "actual": [
+        36.0,
+        327.6836,
+        241.884,
+        417.3395
+      ],
+      "iou": 0.0,
+      "max_edge_error_pt": 260.361,
+      "passed": false
+    },
+    {
+      "paper": "plos-0347081",
+      "figure": "5",
+      "page": 9,
+      "expected": [
+        36,
+        97.3,
+        576,
+        275.7
+      ],
+      "actual": [
+        36.0,
+        97.3295897999999,
+        576.0000215,
+        275.70959689999995
+      ],
+      "iou": 0.9998,
+      "max_edge_error_pt": 0.03,
+      "passed": true
+    }
+  ]
+}

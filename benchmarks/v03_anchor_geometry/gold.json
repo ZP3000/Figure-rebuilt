@@ -1,0 +1,750 @@
+{
+  "annotation": "Visual rectangles and anchor windows from original PMC figure assets before prediction; one assistant reviewer; no independent human adjudication. Shared region retained as separately identified geometry. No OCR or caption scoring.",
+  "inputs_sha256": "48b0bdb5a4c3a110302155caf1df3ef49817877ceeee991f3cd7209c09971db6",
+  "figures": [
+    {
+      "id": "10.3390/molecules31173132/Fig2",
+      "image_sha256": "2140e440af283e0bb5ffeca850239e7bf39933fc55310f11d6de7ffb7e2a79bb",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            8,
+            480,
+            670
+          ],
+          "label_bbox_px": [
+            8,
+            17,
+            70,
+            62
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            480,
+            8,
+            958,
+            670
+          ],
+          "label_bbox_px": [
+            480,
+            17,
+            544,
+            62
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            672,
+            480,
+            1337
+          ],
+          "label_bbox_px": [
+            8,
+            679,
+            70,
+            726
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig3",
+      "image_sha256": "e51feae4b478785a8344e955918db7babcce5923d36eb6a0bcb77b0bd6755c0a",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            413,
+            663
+          ],
+          "label_bbox_px": [
+            10,
+            10,
+            52,
+            42
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            413,
+            0,
+            827,
+            663
+          ],
+          "label_bbox_px": [
+            423,
+            10,
+            473,
+            42
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            829,
+            0,
+            1245,
+            663
+          ],
+          "label_bbox_px": [
+            837,
+            10,
+            884,
+            42
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig5",
+      "image_sha256": "6f5291a74db46e2925efa26d0c3a22779000f164d792a298464c0c2e0915897a",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            588,
+            484
+          ],
+          "label_bbox_px": [
+            5,
+            9,
+            59,
+            52
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            585,
+            0,
+            1175,
+            484
+          ],
+          "label_bbox_px": [
+            585,
+            9,
+            639,
+            52
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            489,
+            588,
+            978
+          ],
+          "label_bbox_px": [
+            5,
+            498,
+            59,
+            541
+          ]
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            585,
+            489,
+            1175,
+            978
+          ],
+          "label_bbox_px": [
+            585,
+            498,
+            639,
+            541
+          ]
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            0,
+            985,
+            588,
+            1467
+          ],
+          "label_bbox_px": [
+            5,
+            994,
+            59,
+            1037
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/molecules31173132/Fig7",
+      "image_sha256": "48185d4045928564c6ca94d0a22713fb3b26474a33e33325c91515929f746090",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            526,
+            406
+          ],
+          "label_bbox_px": [
+            4,
+            8,
+            42,
+            36
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            524,
+            0,
+            1052,
+            406
+          ],
+          "label_bbox_px": [
+            524,
+            8,
+            566,
+            36
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            410,
+            526,
+            817
+          ],
+          "label_bbox_px": [
+            4,
+            417,
+            42,
+            446
+          ]
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            524,
+            410,
+            1052,
+            817
+          ],
+          "label_bbox_px": [
+            524,
+            417,
+            566,
+            446
+          ]
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            0,
+            821,
+            526,
+            1229
+          ],
+          "label_bbox_px": [
+            4,
+            827,
+            42,
+            857
+          ]
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            526,
+            821,
+            1052,
+            1229
+          ],
+          "label_bbox_px": [
+            526,
+            827,
+            566,
+            857
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/polym17081072/Fig4",
+      "image_sha256": "78a36ee80e3ef61fed0047d8bd0881d842065cd28a4f0a5a4a801fae773144a4",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            368,
+            312
+          ],
+          "label_bbox_px": [
+            149,
+            294,
+            177,
+            311
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            369,
+            0,
+            736,
+            312
+          ],
+          "label_bbox_px": [
+            500,
+            294,
+            528,
+            311
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/polym17081072/Fig11",
+      "image_sha256": "f6ab66198cb85b868a9000460ca893e3cdd50baebf66b198d88eb47c3d4d9b8c",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            5,
+            6,
+            374,
+            309
+          ],
+          "label_bbox_px": [
+            178,
+            292,
+            203,
+            309
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            422,
+            6,
+            787,
+            309
+          ],
+          "label_bbox_px": [
+            593,
+            292,
+            619,
+            309
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/polym17081072/Fig14",
+      "image_sha256": "e1188ef1769fb4436d56c3ed505d2f95a1095a7f6dd9c84ce31d3472512d80d4",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            3,
+            6,
+            366,
+            305
+          ],
+          "label_bbox_px": [
+            173,
+            288,
+            198,
+            305
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            421,
+            6,
+            781,
+            305
+          ],
+          "label_bbox_px": [
+            588,
+            288,
+            615,
+            305
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/ma18174080/Fig2",
+      "image_sha256": "f82e768f012ce5b7802cb156077485a9551bf6a00517f555152f5c0d0647ccea",
+      "answerable": false,
+      "panels": [],
+      "shared_regions": [],
+      "reason": "Two stacked spectra share a single coordinate system and plot frame; a and b label curves, not independently croppable panels.",
+      "note": null
+    },
+    {
+      "id": "10.3390/ma18174080/Fig12",
+      "image_sha256": "228bce16113fcaf2fb3d6728ab747cd31bb1157433401f52fcee2c65d381cdc7",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            13,
+            52,
+            387,
+            190
+          ],
+          "label_bbox_px": [
+            186,
+            100,
+            216,
+            128
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            403,
+            52,
+            777,
+            190
+          ],
+          "label_bbox_px": [
+            577,
+            100,
+            607,
+            128
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            13,
+            190,
+            387,
+            333
+          ],
+          "label_bbox_px": [
+            186,
+            245,
+            216,
+            273
+          ]
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            403,
+            190,
+            777,
+            333
+          ],
+          "label_bbox_px": [
+            577,
+            250,
+            607,
+            278
+          ]
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            13,
+            336,
+            387,
+            477
+          ],
+          "label_bbox_px": [
+            186,
+            395,
+            216,
+            423
+          ]
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            403,
+            336,
+            777,
+            477
+          ],
+          "label_bbox_px": [
+            577,
+            395,
+            607,
+            423
+          ]
+        },
+        {
+          "label": "g",
+          "bbox_px": [
+            13,
+            479,
+            387,
+            619
+          ],
+          "label_bbox_px": [
+            186,
+            526,
+            216,
+            554
+          ]
+        },
+        {
+          "label": "h",
+          "bbox_px": [
+            403,
+            479,
+            777,
+            619
+          ],
+          "label_bbox_px": [
+            577,
+            526,
+            607,
+            554
+          ]
+        },
+        {
+          "label": "i",
+          "bbox_px": [
+            13,
+            621,
+            387,
+            761
+          ],
+          "label_bbox_px": [
+            186,
+            671,
+            216,
+            700
+          ]
+        },
+        {
+          "label": "j",
+          "bbox_px": [
+            403,
+            621,
+            777,
+            761
+          ],
+          "label_bbox_px": [
+            577,
+            671,
+            607,
+            700
+          ]
+        }
+      ],
+      "shared_regions": [
+        {
+          "bbox_px": [
+            6,
+            6,
+            784,
+            52
+          ],
+          "role": "parent_header"
+        }
+      ],
+      "reason": null,
+      "note": "Composite cells contain two microscopy images. Turquoise background and sample headers span cells; panel geometry includes the cell-local header overlay, parent header retained separately. The last row has literal I/J-style uppercase/lowercase glyphs normalized to i,j for geometry only."
+    },
+    {
+      "id": "10.3390/ma19010012/Fig3",
+      "image_sha256": "55a8b10f6325f07dc360d48a5c0dff29553bdb7ca366a633981a2a9df812744f",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            389,
+            274
+          ],
+          "label_bbox_px": [
+            0,
+            3,
+            38,
+            28
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            391,
+            0,
+            782,
+            274
+          ],
+          "label_bbox_px": [
+            391,
+            3,
+            429,
+            28
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/ma19010012/Fig4",
+      "image_sha256": "40d885288704b2e7f3859ea423162c6a23ae4caad27a188543ebbe51e300753f",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            397,
+            283
+          ],
+          "label_bbox_px": [
+            0,
+            3,
+            37,
+            29
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            397,
+            0,
+            797,
+            283
+          ],
+          "label_bbox_px": [
+            397,
+            3,
+            435,
+            29
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    },
+    {
+      "id": "10.3390/ma19010012/Fig7",
+      "image_sha256": "f8894ebe282ac84ee2cb3bcc2e21417440e92f914215921ccbe8c73cff06df58",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            355,
+            252
+          ],
+          "label_bbox_px": [
+            1,
+            1,
+            31,
+            24
+          ]
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            356,
+            0,
+            712,
+            252
+          ],
+          "label_bbox_px": [
+            357,
+            1,
+            387,
+            24
+          ]
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            253,
+            355,
+            503
+          ],
+          "label_bbox_px": [
+            1,
+            256,
+            31,
+            279
+          ]
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            356,
+            253,
+            712,
+            503
+          ],
+          "label_bbox_px": [
+            357,
+            256,
+            387,
+            279
+          ]
+        }
+      ],
+      "shared_regions": [],
+      "reason": null,
+      "note": null
+    }
+  ]
+}

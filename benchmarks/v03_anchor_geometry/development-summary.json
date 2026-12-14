@@ -1,0 +1,420 @@
+[
+  {
+    "corpus": "blind-v03-r2",
+    "answerable": 13,
+    "correct": 13,
+    "incorrect": 0,
+    "abstentions": 0,
+    "negative_splits": 0,
+    "candidate_coverage": 13,
+    "rows": [
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig4",
+        "answerable": true,
+        "selected_iou": 0.9360188165975695,
+        "best_iou": 0.9360188165975695,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 477,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig5",
+        "answerable": true,
+        "selected_iou": 0.9875389408099688,
+        "best_iou": 0.9875389408099688,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 31,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig7",
+        "answerable": true,
+        "selected_iou": 0.9566696864573436,
+        "best_iou": 0.9566696864573436,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 50,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig8",
+        "answerable": true,
+        "selected_iou": 0.9652509652509652,
+        "best_iou": 0.9784735812133072,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 130,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig9",
+        "answerable": true,
+        "selected_iou": 0.9879275653923542,
+        "best_iou": 0.9879275653923542,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 110,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma17174218/Fig7",
+        "answerable": true,
+        "selected_iou": 0.9747226845320064,
+        "best_iou": 0.9747226845320064,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 86,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma17174218/Fig8",
+        "answerable": true,
+        "selected_iou": 0.9547508928665493,
+        "best_iou": 0.9547508928665493,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 89,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/molecules30081725/Fig10",
+        "answerable": true,
+        "selected_iou": 0.9233454766241651,
+        "best_iou": 0.9233454766241651,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 64,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig6",
+        "answerable": true,
+        "selected_iou": 0.9968553459119497,
+        "best_iou": 0.9968553459119497,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 19,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig9",
+        "answerable": true,
+        "selected_iou": 0.9700587836724229,
+        "best_iou": 0.9700587836724229,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 151,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig13",
+        "answerable": true,
+        "selected_iou": 0.9727932814276966,
+        "best_iou": 0.9727932814276966,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 246,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig14",
+        "answerable": true,
+        "selected_iou": 0.9843400447427293,
+        "best_iou": 0.9843400447427293,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 15,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma19020389/Fig10",
+        "answerable": true,
+        "selected_iou": 0.9736842105263158,
+        "best_iou": 0.9740932642487047,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 29,
+        "search_truncated": false
+      }
+    ]
+  },
+  {
+    "corpus": "blind-v03-r3-labels",
+    "answerable": 10,
+    "correct": 10,
+    "incorrect": 0,
+    "abstentions": 0,
+    "negative_splits": 0,
+    "candidate_coverage": 10,
+    "rows": [
+      {
+        "id": "10.1038/s41598-024-65552-w/Fig3",
+        "answerable": true,
+        "selected_iou": 0.9620971752962766,
+        "best_iou": 0.9620971752962766,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 123,
+        "search_truncated": false
+      },
+      {
+        "id": "10.1038/s41598-024-65552-w/Fig22",
+        "answerable": true,
+        "selected_iou": 0.9840357598978289,
+        "best_iou": 0.9840357598978289,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 41,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma18102388/Fig8",
+        "answerable": true,
+        "selected_iou": 0.9938271604938271,
+        "best_iou": 0.9938271604938271,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 33,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma18102388/Fig11",
+        "answerable": true,
+        "selected_iou": 0.9736155610413713,
+        "best_iou": 0.9736155610413713,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 19,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma16114137/Fig2",
+        "answerable": true,
+        "selected_iou": 0.968694684671016,
+        "best_iou": 0.968694684671016,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 11,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma16114137/Fig3",
+        "answerable": true,
+        "selected_iou": 0.9664575689430702,
+        "best_iou": 0.9664575689430702,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 29,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma16114137/Fig7",
+        "answerable": true,
+        "selected_iou": 0.919494459833795,
+        "best_iou": 0.919494459833795,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 21,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma16114137/Fig11",
+        "answerable": true,
+        "selected_iou": 0.9523085025454971,
+        "best_iou": 0.9568685376661743,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 172,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/polym18141723/Fig12",
+        "answerable": true,
+        "selected_iou": 0.96961321164711,
+        "best_iou": 0.96961321164711,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 27,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/polym18141723/Fig14",
+        "answerable": true,
+        "selected_iou": 0.9746056938795754,
+        "best_iou": 0.9746056938795754,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 31,
+        "search_truncated": false
+      }
+    ]
+  },
+  {
+    "corpus": "blind-v03-anchor-r4",
+    "answerable": 11,
+    "correct": 9,
+    "incorrect": 0,
+    "abstentions": 2,
+    "negative_splits": 0,
+    "candidate_coverage": 10,
+    "rows": [
+      {
+        "id": "10.3390/molecules31173132/Fig2",
+        "answerable": true,
+        "selected_iou": null,
+        "best_iou": 0.9724118351375706,
+        "priority_present": false,
+        "valid_geometry": true,
+        "reason": "ambiguous_graphic_extent",
+        "states": 102,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/molecules31173132/Fig3",
+        "answerable": true,
+        "selected_iou": 0.9044588989441931,
+        "best_iou": 0.960157679853583,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 48,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/molecules31173132/Fig5",
+        "answerable": true,
+        "selected_iou": 0.9585472225700096,
+        "best_iou": 0.9786215099536747,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 1238,
+        "search_truncated": true
+      },
+      {
+        "id": "10.3390/molecules31173132/Fig7",
+        "answerable": true,
+        "selected_iou": 0.9552626576262594,
+        "best_iou": 0.967211973223653,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 1252,
+        "search_truncated": true
+      },
+      {
+        "id": "10.3390/polym17081072/Fig4",
+        "answerable": true,
+        "selected_iou": 0.9593023255813954,
+        "best_iou": 0.9718116636036549,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 27,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/polym17081072/Fig11",
+        "answerable": true,
+        "selected_iou": 0.9590270551508845,
+        "best_iou": 0.9590270551508845,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 11,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/polym17081072/Fig14",
+        "answerable": true,
+        "selected_iou": 0.9564174330267893,
+        "best_iou": 0.9564174330267893,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 9,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma18174080/Fig2",
+        "answerable": false,
+        "selected_iou": null,
+        "best_iou": 0,
+        "priority_present": false,
+        "valid_geometry": true,
+        "reason": "no_supported_partition",
+        "states": 3,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma18174080/Fig12",
+        "answerable": true,
+        "selected_iou": null,
+        "best_iou": 0,
+        "priority_present": false,
+        "valid_geometry": true,
+        "reason": "no_supported_partition",
+        "states": 3,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma19010012/Fig3",
+        "answerable": true,
+        "selected_iou": 0.9876755995403833,
+        "best_iou": 0.9876755995403833,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 29,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma19010012/Fig4",
+        "answerable": true,
+        "selected_iou": 0.9855310723976701,
+        "best_iou": 0.9855310723976701,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 11,
+        "search_truncated": false
+      },
+      {
+        "id": "10.3390/ma19010012/Fig7",
+        "answerable": true,
+        "selected_iou": 0.9876382200820403,
+        "best_iou": 0.9876382200820403,
+        "priority_present": true,
+        "valid_geometry": true,
+        "reason": "ranked_local_review_candidate",
+        "states": 388,
+        "search_truncated": false
+      }
+    ]
+  }
+]

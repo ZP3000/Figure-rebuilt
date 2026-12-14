@@ -1,0 +1,310 @@
+[
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "a",
+    "iou": 0.8899140304543838,
+    "minimum_with_independent_1px_edge_perturbation": 0.5696531757255113,
+    "maximum": 0.9430236875955605
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "b",
+    "iou": 0.9032117805629701,
+    "minimum_with_independent_1px_edge_perturbation": 0.6432270717873669,
+    "maximum": 0.9032117805629701
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "c",
+    "iou": 0.9313074435929822,
+    "minimum_with_independent_1px_edge_perturbation": 0.5878122306314147,
+    "maximum": 0.9313074435929822
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "label": "d",
+    "iou": 0.888404434277484,
+    "minimum_with_independent_1px_edge_perturbation": 0.6521034702103554,
+    "maximum": 0.9272043966246067
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "a",
+    "iou": 0.9167650961767194,
+    "minimum_with_independent_1px_edge_perturbation": 0.722427794683037,
+    "maximum": 0.9419394161606635
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "b",
+    "iou": 0.9282426742836111,
+    "minimum_with_independent_1px_edge_perturbation": 0.7748863665046748,
+    "maximum": 0.9562174023457443
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "label": "c",
+    "iou": 0.9306493793439974,
+    "minimum_with_independent_1px_edge_perturbation": 0.7678228790345946,
+    "maximum": 0.9442868359861656
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "a",
+    "iou": 0.838862630818598,
+    "minimum_with_independent_1px_edge_perturbation": 0.5461770873535312,
+    "maximum": 0.9132341191928559
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "b",
+    "iou": 0.7958573861166618,
+    "minimum_with_independent_1px_edge_perturbation": 0.5089557111215195,
+    "maximum": 0.8666002648825872
+  },
+  {
+    "id": "10.3390/ma17174218/Fig8",
+    "label": "c",
+    "iou": 0.806699480423352,
+    "minimum_with_independent_1px_edge_perturbation": 0.56195305282195,
+    "maximum": 0.8785441595966748
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "a",
+    "iou": 0.7418032068297347,
+    "minimum_with_independent_1px_edge_perturbation": 0.46970340683599726,
+    "maximum": 0.8988435598280898
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "b",
+    "iou": 0.7647416195573694,
+    "minimum_with_independent_1px_edge_perturbation": 0.46206079795433685,
+    "maximum": 0.9157090099927786
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "c",
+    "iou": 0.8508432152643506,
+    "minimum_with_independent_1px_edge_perturbation": 0.5060570757454634,
+    "maximum": 0.9230346937483326
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "d",
+    "iou": 0.7864345550284766,
+    "minimum_with_independent_1px_edge_perturbation": 0.5004687197347765,
+    "maximum": 0.9223751707246252
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "e",
+    "iou": 0.8564396983343592,
+    "minimum_with_independent_1px_edge_perturbation": 0.5206394554923561,
+    "maximum": 0.8756812280246463
+  },
+  {
+    "id": "10.3390/molecules30081725/Fig10",
+    "label": "f",
+    "iou": 0.8042906714851055,
+    "minimum_with_independent_1px_edge_perturbation": 0.4772854545149157,
+    "maximum": 0.8751001431277508
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "a",
+    "iou": 0.7185922472000326,
+    "minimum_with_independent_1px_edge_perturbation": 0.49877033776827234,
+    "maximum": 0.9394983761771681
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "b",
+    "iou": 0.5470351833616766,
+    "minimum_with_independent_1px_edge_perturbation": 0.38030377835168727,
+    "maximum": 0.716178624200319
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "c",
+    "iou": 0.6458179280192068,
+    "minimum_with_independent_1px_edge_perturbation": 0.4546146045964686,
+    "maximum": 0.8675166197272927
+  },
+  {
+    "id": "10.3390/ma19020389/Fig10",
+    "label": "d",
+    "iou": 0.7169470846739173,
+    "minimum_with_independent_1px_edge_perturbation": 0.5027588016267983,
+    "maximum": 0.9346364765527465
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "a",
+    "iou": 0.9238124916488207,
+    "minimum_with_independent_1px_edge_perturbation": 0.6273880238216424,
+    "maximum": 0.9298971512552943
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "b",
+    "iou": 0.9325530933842118,
+    "minimum_with_independent_1px_edge_perturbation": 0.6663521419952394,
+    "maximum": 0.9325530933842118
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "c",
+    "iou": 0.8888639471832981,
+    "minimum_with_independent_1px_edge_perturbation": 0.5967802005360604,
+    "maximum": 0.8914323574604489
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "label": "d",
+    "iou": 0.8785628941056446,
+    "minimum_with_independent_1px_edge_perturbation": 0.5861683359417567,
+    "maximum": 0.9092996956462243
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig5",
+    "label": "a",
+    "iou": 0.9223265938658375,
+    "minimum_with_independent_1px_edge_perturbation": 0.6131169540682169,
+    "maximum": 0.9223265938658375
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig5",
+    "label": "b",
+    "iou": 0.9511947098726241,
+    "minimum_with_independent_1px_edge_perturbation": 0.668752554475044,
+    "maximum": 0.9511947098726241
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "a",
+    "iou": 0.9165709413225881,
+    "minimum_with_independent_1px_edge_perturbation": 0.748709861396118,
+    "maximum": 0.9535800042117596
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "b",
+    "iou": 0.9697023709857174,
+    "minimum_with_independent_1px_edge_perturbation": 0.8025378127532443,
+    "maximum": 0.9697023709857174
+  },
+  {
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "label": "c",
+    "iou": 0.5132794310955862,
+    "minimum_with_independent_1px_edge_perturbation": 0.40883530701254717,
+    "maximum": 0.6013581906656137
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "a",
+    "iou": 0.7443350247370756,
+    "minimum_with_independent_1px_edge_perturbation": 0.5546303099284828,
+    "maximum": 0.8032177235028276
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "b",
+    "iou": 0.775137826964547,
+    "minimum_with_independent_1px_edge_perturbation": 0.580836596013667,
+    "maximum": 0.8318530565305289
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "c",
+    "iou": 0.777518086911416,
+    "minimum_with_independent_1px_edge_perturbation": 0.5423766304056008,
+    "maximum": 0.8356502803253537
+  },
+  {
+    "id": "10.3390/ma17174218/Fig7",
+    "label": "d",
+    "iou": 0.7899453479046653,
+    "minimum_with_independent_1px_edge_perturbation": 0.5550312988194223,
+    "maximum": 0.8972705327493533
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig6",
+    "label": "a",
+    "iou": 0.8240898356817604,
+    "minimum_with_independent_1px_edge_perturbation": 0.701540606195404,
+    "maximum": 0.8707515899669553
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig6",
+    "label": "b",
+    "iou": 0.9255327451622567,
+    "minimum_with_independent_1px_edge_perturbation": 0.7820558933181484,
+    "maximum": 0.977929539023136
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "a",
+    "iou": 0.9878736186114238,
+    "minimum_with_independent_1px_edge_perturbation": 0.7917479334564353,
+    "maximum": 0.9878736186114238
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "b",
+    "iou": 0.9371232885309081,
+    "minimum_with_independent_1px_edge_perturbation": 0.7550571005707122,
+    "maximum": 0.9728891284972275
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "label": "c",
+    "iou": 0.9295764455783754,
+    "minimum_with_independent_1px_edge_perturbation": 0.7585491736387044,
+    "maximum": 0.9589608846368232
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "a",
+    "iou": 0.9613375856429757,
+    "minimum_with_independent_1px_edge_perturbation": 0.7852325117849405,
+    "maximum": 0.9613375856429757
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "b",
+    "iou": 0.9261938513699673,
+    "minimum_with_independent_1px_edge_perturbation": 0.7453394306882577,
+    "maximum": 0.970037347292806
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "c",
+    "iou": 0.9331951175099823,
+    "minimum_with_independent_1px_edge_perturbation": 0.7632339934963298,
+    "maximum": 0.9641497829514026
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "label": "d",
+    "iou": 0.9453040954012563,
+    "minimum_with_independent_1px_edge_perturbation": 0.7856561204919561,
+    "maximum": 0.9765691405509277
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig14",
+    "label": "a",
+    "iou": 0.8922620808944269,
+    "minimum_with_independent_1px_edge_perturbation": 0.7233977222676603,
+    "maximum": 0.9467894381179958
+  },
+  {
+    "id": "10.1371/journal.pone.0314277/Fig14",
+    "label": "b",
+    "iou": 0.9159584494851724,
+    "minimum_with_independent_1px_edge_perturbation": 0.7295756097350213,
+    "maximum": 0.960913465410825
+  }
+]

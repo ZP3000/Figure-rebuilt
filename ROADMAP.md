@@ -1,31 +1,26 @@
-# Development roadmap and verification gates
+# Figure-rebuilt: deterministic scientific figure evidence engine
 
-## V1 — reproducible local baseline (implemented, pending environment-level and scientific figure validation)
+## Non-negotiable runtime constraints
 
-- [x] Codex skill entry, requirements and CLI contract.
-- [x] Local color-quantized contour extraction into editable SVG/PPTX geometry.
-- [x] Optional local Tesseract OCR text restoration (when executable installed).
-- [x] Original preservation, manifest, warnings and reconstructed preview.
-- [x] Optional VTracer full-image artifact (experimental diagnostic; not used as native PPT objects).
-- [ ] CI and a real-image acceptance suite on Windows PowerPoint and macOS.
-- [ ] Robust object-level z-order, transparency, holes, gradients and curve fidelity.
+- Python-first, local and reproducible. No LLM, generative AI, remote inference, or paid API in runtime.
+- Python is the orchestration and scientific logic layer. Native libraries and local conventional OCR are allowed; optional external tools require documented licensing and offline operation.
+- Source pixels, native PDF objects, and text evidence are immutable inputs. Estimates, inferred facts, and raw author-reported measurements must be distinguished.
+- Ambiguity is an explicit output. Do not fabricate data, labels, units, sample identity, error-bar semantics or scientific conclusions.
+- Keep the existing raster-to-editable-SVG/PPTX module as a separate legacy visualization path, not a measurement engine.
 
-## V2 — semantic parsing
+## Milestones and acceptance
 
-- [ ] Study Fig2Slide interfaces and implement an **adapter** for semantic grouping, text layout, connectors and raster fallback. Preserve its Apache-2.0 notices if code is copied.
-- [ ] Implement alternate Image-to-PPT region segmentation adapter, benchmark the same image set.
-- [ ] Expand scene IR with path/shape/text/raster, source boxes, confidence and scientific roles.
-- [ ] Create annotation-based gold standards for workflow diagrams, cementitious reaction diagrams, SEM-image composites and dense charts.
-- [ ] Exclude SEM/BSE raster panels from automatic fake geometry, preserve scale bars and legends.
+1. PDF evidence foundation: native objects, words, explicit reference candidates, manual crops, deterministic linear/log10 calibration. Synthetic tests and no silent overwrite. This is a manual-region baseline.
+2. Automatic figure inventory: caption detection, multi-column reading order, figure boundaries, multi-panel split, vector/raster/mixed classification. Benchmark against annotated PDFs; report precision and recall per publisher/layout.
+3. Quantitative extraction: orthogonal axes, linear/log/reversed scales, categorical axes, bars, scatter, traces, error bars, legends, grayscale/hatches. Use native vector paths first; raster segmentation and local OCR second. Reject unsupported broken/dual axes until explicitly modeled. Multi-tick fit residuals, uncertainty and original-image overlays are required before acceptance.
+4. Deterministic semantic compiler: exact figure and panel references, caption and body context, units and variable vocabulary, sample aliases, explicit measurement/condition relationships. Cross-check tables and textual reports, distinguish fitted/predicted/observed values. Rules are versioned and tested; conflicting evidence is retained, not automatically resolved.
+5. Domain plug-ins: materials science first (strength, age, XRD, FTIR, Raman, TG/DTG, MIP, SEM/EDS). No unconstrained scientific inference; preserve spectra offsets, normalization, phase labels and error definitions as reported.
+6. Batch execution and audit: CLI, versioned JSON/CSV/SQLite, reproducible configuration, content hashes, stable source coordinates, per-stage status, review queue, regression corpus and quantitative benchmarks. Original paper PDFs and figures never committed by default.
 
-## V3 — scientific quality gates
+## Upstream strategy
 
-- [ ] Pixel and structural similarity after rendering to original canvas.
-- [ ] OCR exact-match audits on chemical species, subscripts, charges and phase labels.
-- [ ] Arrow direction and connectivity verification.
-- [ ] PPT shape-level editability tests in desktop PowerPoint.
-- [ ] Region-level failure report and guided correction of uncertain objects.
+Use pdfplumber as a library for native text and geometry; investigate pypdfium2 for rendering, OpenCV/scikit-image for raster algorithms, and Matplotlib for data-driven plots. PDFFigures2 (Scala) and GROBID (Java) are references for layout and scholarly text structure, not required runtime dependencies. WebPlotDigitizer (AGPL-3.0) is an algorithmic reference; do not copy its code into this project unless licensing is explicitly resolved. No third-party source has been vendored in this milestone. Verify license and notices before reusing code, including transitive dependencies. A public repository alone is not a license; choose a project license explicitly before third-party redistribution.
 
-## Scope boundaries
+## Benchmark gates
 
-No paid API requirement. External Python packages and OCR model weights may need a one-time download; then the reconstruction can run offline. Optional Codex model reasoning is separate from local image processing and is not billed here as an external drawing API. Do not make publication-readiness claims without visual and scientific acceptance.
+Separate synthetic ground truth from real-paper annotations. Measure figure-region IoU and caption matching, panel identity, axis-scale and unit accuracy, data point error in axis units, series assignment, semantic field precision/recall, rejection rate, and failure types. Use independent holdout PDFs and report coverage together with accuracy. Never claim scientific validity solely from a reconstructed image looking similar.
