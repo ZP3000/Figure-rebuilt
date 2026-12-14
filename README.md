@@ -112,3 +112,11 @@ adjudication, and evidence-linked magnification relationships are implemented.
 Use optional --context-file for original body references. All proposed
 associations remain unverified. [Development regression results](benchmarks/v03_repair_round1/README.md)
 are not independent acceptance. V0.4 remains frozen.
+
+### V0.3 modular evidence engine (experimental branch)
+
+The modular engine is separate from the frozen legacy implementation.
+Use `panel_engine.py` for local image/caption analysis and
+`benchmarks/evaluate_v03_modular.py` for unassisted inference and separate
+stage diagnostics. See [modular development checkpoint](benchmarks/v03_modular_checkpoint/README.md).
+The end-to-end V0.3 gate is unchanged and has not passed. V0.4 is frozen.
