@@ -22,7 +22,7 @@ def _compatible(labels):
     heights=[p["bbox_px"][3]-p["bbox_px"][1] for p in labels]
     return max(heights)<=3*min(heights)
 
-def solve_constraints(image,expected,labels,geometry,max_assignments=32):
+def solve_constraints(image,expected,labels,geometry,max_assignments=32,geometry_strategy="baseline"):
     """Enumerate bounded identity assignments without using panel reading order.
 
     A missing label, contradictory identity, truncated search, or two
@@ -32,14 +32,19 @@ def solve_constraints(image,expected,labels,geometry,max_assignments=32):
     out=dict(status="review_required",missing=[k for k,v in groups.items() if not v],
              candidate_counts={k:len(v) for k,v in groups.items()},assignments=[],
              selected=None,search_truncated=False)
-    if len(groups)<2 or len(groups)>8 or out["missing"]:return out
+    if geometry_strategy not in ("baseline","anchor"):raise ValueError("unknown geometry strategy")
+    limit=26 if geometry_strategy=="anchor" else 8
+    if len(groups)<2 or len(groups)>limit or out["missing"]:return out
     total=math.prod(len(v) for v in groups.values())
     if total>max_assignments:
         out["search_truncated"]=True;out["reason"]="identity_search_budget";return out
     feasible=[]
     for combination in itertools.product(*groups.values()):
         if not _compatible(combination):continue
-        g=labelled_layouts(image,list(combination),geometry)
+        if geometry_strategy=="anchor":
+            from panel_anchor_partition import partition
+            g=partition(image,list(combination))
+        else:g=labelled_layouts(image,list(combination),geometry)
         record=dict(labels=list(combination),geometry=g)
         idx=len(out["assignments"]);out["assignments"].append(record)
         if g["search_truncated"]:out["search_truncated"]=True
@@ -49,12 +54,13 @@ def solve_constraints(image,expected,labels,geometry,max_assignments=32):
         # Consistency is supporting evidence, not a forced reading order.
         record["relative_label_position_deviation"]=float(np.abs(loc-np.median(loc,axis=0)).mean())
         feasible.append(idx)
-    if len(feasible)==1 and not out["search_truncated"]:
-        out.update(status="unique_supported_assignment",selected=feasible[0])
+    if len(feasible)==1 and (not out["search_truncated"] or
+                              (geometry_strategy=="anchor" and total==1)):
+        out.update(status="review_priority" if geometry_strategy=="anchor" else "unique_supported_assignment",selected=feasible[0])
     else:out["reason"]="competing_or_unresolved_assignment"
     return out
 
-def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_labels=None,context="",figure_id=None,label_strategy="baseline"):
+def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_labels=None,context="",figure_id=None,label_strategy="baseline",geometry_strategy="baseline"):
     """Compatible result contract with the existing strict benchmark scorer."""
     from panel_relationships import extract_relationships,visual_point_evidence,corroborate_relationships
     im=image.convert("RGB")
@@ -74,13 +80,16 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
             raise ValueError("scale-aware mode requires unassisted caption-driven OCR")
         from panel_scale_labels import detect_scale_aware
         detection=detect_scale_aware(im,expected,geo,baseline=detection,local_budget=12)
-    solution=solve_constraints(im,expected,detection["candidates"],geo)
+    solution=solve_constraints(im,expected,detection["candidates"],geo,geometry_strategy=geometry_strategy)
     result=dict(schema_version="0.3-modular",status="review_required",downstream_eligible=False,
                 expected_labels=sorted(expected),expected_source="caller_hint" if expected_labels is not None or labels is not None else "caption",
                 image_size_px=list(im.size),caption_evidence=parsed,labels=detection["candidates"],
                 ocr_evidence=detection,region_evidence=geo,constraint_solution=solution,
                 layouts=[],shared_regions=[],frame_strips=[],review_reasons=[],
                 relationship_candidates=relations,relationship_status="review_required" if relations else "not_applicable")
+    if geometry_strategy=="anchor":
+        result["geometry_strategy"]="anchor"
+        result["review_reasons"].append("experimental_anchor_geometry_requires_independent_validation")
     if label_strategy=="scale-aware":
         result["label_strategy"]=label_strategy
         result["review_reasons"].append("experimental_scale_evidence_requires_independent_validation")
@@ -100,6 +109,10 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
         p["caption_clause"]=parsed["clauses"].get(p["label"])
         p["association_status"]="candidate" if p["caption_clause"] else "unresolved"
     result["layouts"]=[layout];result["frame_strips"]=g["frame_strips"]
+    if g.get("preferred_shared_hypothesis") is not None:
+        result["shared_regions"]=[g["shared_hypotheses"][g["preferred_shared_hypothesis"]]["region"]]
+    if any(p.get("unassigned_fragments") for p in layout):
+        result["review_reasons"].append("detached_boundary_fragments_require_review")
     if g["shared_hypotheses"]:
         result["review_reasons"].append("shared_region_hypothesis_requires_review")
     template_only=any(v.get("source")=="coherent_local_glyph_templates" for v in record["labels"])
@@ -119,7 +132,7 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     if weak_local:
         result["weak_local_labels"]=weak_local
         result["review_reasons"].append("single_local_read_requires_independent_corroboration")
-    if label_strategy=="baseline" and parsed["status"]=="explicit_clause_candidates" and not g["shared_hypotheses"] and not template_only and not weak_local:
+    if geometry_strategy=="baseline" and label_strategy=="baseline" and parsed["status"]=="explicit_clause_candidates" and not g["shared_hypotheses"] and not template_only and not weak_local:
         result["status"]="candidate_requires_independent_review"
     if relations and use_ocr:
         visual=visual_point_evidence(im,[layout],relations)
@@ -140,10 +153,11 @@ def main():
     p.add_argument("--context-file",type=Path);p.add_argument("--figure-id")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--label-strategy",choices=("baseline","scale-aware"),default="baseline")
+    p.add_argument("--geometry-strategy",choices=("baseline","anchor"),default="baseline")
     a=p.parse_args()
     with Image.open(a.image) as im:
         r=analyze(im,a.caption_file.read_text(encoding="utf-8"),
-            context=a.context_file.read_text(encoding="utf-8") if a.context_file else "",figure_id=a.figure_id,label_strategy=a.label_strategy)
+            context=a.context_file.read_text(encoding="utf-8") if a.context_file else "",figure_id=a.figure_id,label_strategy=a.label_strategy,geometry_strategy=a.geometry_strategy)
     r["source_image_sha256"]=hashlib.sha256(a.image.read_bytes()).hexdigest()
     if a.context_file:r["context_sha256"]=hashlib.sha256(a.context_file.read_bytes()).hexdigest()
     with a.output.open("x",encoding="utf-8") as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)

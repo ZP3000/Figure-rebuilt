@@ -128,3 +128,12 @@ mapping, normalized image and core scales, local OCR and component punctuation
 evidence. The default remains baseline; this opt-in mode remains review-only.
 [DOI-disjoint holdout R3](benchmarks/v03_scale_engine_holdout/README.md) found no
 net label-recall gain and one lost correct priority. V0.3 is not accepted.
+
+### Experimental anchor-guided geometry
+
+`panel_engine.py --geometry-strategy anchor` uses label-aligned local cutting,
+grid proposals, plot-stroke protection and review-only shared region hypotheses.
+The baseline remains the default. See [geometry checkpoint](benchmarks/v03_anchor_geometry/README.md)
+for independent R4 failure and subsequent development repair. See the
+[scientific semantic association plan](docs/SCIENTIFIC_SEMANTIC_ASSOCIATION.md).
+V0.3 remains unaccepted and V0.4 remains frozen.
