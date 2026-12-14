@@ -1,0 +1,122 @@
+{
+  "method": "legacy",
+  "figures": 10,
+  "correct_review_priorities": 6,
+  "incorrect_review_priorities": 1,
+  "abstentions": 3,
+  "correct_candidate_figures": 7,
+  "total_seconds": 0.441,
+  "scientific_acceptance": false,
+  "rows": [
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "name": "PMC11199567-f3",
+      "selected_min_iou": null,
+      "best_min_iou": 0.9224878161986539,
+      "layout_count": 2,
+      "seconds": 0.071,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "name": "PMC11199567-f22",
+      "selected_min_iou": null,
+      "best_min_iou": 0.0,
+      "layout_count": 0,
+      "seconds": 0.027,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma18102388/Fig8",
+      "name": "PMC12112953-f8",
+      "selected_min_iou": 0.9562341683084717,
+      "best_min_iou": 0.9562341683084717,
+      "layout_count": 2,
+      "seconds": 0.018,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma18102388/Fig11",
+      "name": "PMC12112953-f11",
+      "selected_min_iou": 0.9418202764976958,
+      "best_min_iou": 0.9418202764976958,
+      "layout_count": 2,
+      "seconds": 0.012,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma16114137/Fig2",
+      "name": "PMC10254324-f2",
+      "selected_min_iou": 0.9431573939563848,
+      "best_min_iou": 0.9431573939563848,
+      "layout_count": 1,
+      "seconds": 0.011,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma16114137/Fig3",
+      "name": "PMC10254324-f3",
+      "selected_min_iou": 0.922775870911745,
+      "best_min_iou": 0.922775870911745,
+      "layout_count": 4,
+      "seconds": 0.015,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma16114137/Fig7",
+      "name": "PMC10254324-f7",
+      "selected_min_iou": 0.8759645825089039,
+      "best_min_iou": 0.8759645825089039,
+      "layout_count": 3,
+      "seconds": 0.014,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "name": "PMC10254324-f11",
+      "selected_min_iou": null,
+      "best_min_iou": 0.0,
+      "layout_count": 0,
+      "seconds": 0.192,
+      "truncated": true,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "name": "PMC13416724-f12",
+      "selected_min_iou": 0.9562963284060861,
+      "best_min_iou": 0.9562963284060861,
+      "layout_count": 1,
+      "seconds": 0.044,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "name": "PMC13416724-f14",
+      "selected_min_iou": 0.9525257868288812,
+      "best_min_iou": 0.9525257868288812,
+      "layout_count": 1,
+      "seconds": 0.037,
+      "truncated": false,
+      "beam_pruned": null,
+      "preferred_shared": null
+    }
+  ]
+}
