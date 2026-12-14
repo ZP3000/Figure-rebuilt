@@ -81,6 +81,8 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     if solution["selected"] is None:
         result["review_reasons"].append("no_unique_supported_assignment")
         shared=[h["region"] for a in solution["assignments"] for h in a["geometry"]["shared_hypotheses"]]
+        if shared:
+            result["review_reasons"].append("shared_region_hypothesis_requires_review")
         result["region_hierarchy"]=hierarchy(im.size,[],shared,[],geo["structural_cores"],[])
         return result
     record=solution["assignments"][solution["selected"]];g=record["geometry"]

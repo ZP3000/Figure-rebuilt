@@ -82,6 +82,23 @@ class ModularTest(unittest.TestCase):
         s=solve_constraints(im,{"a","b"},labels+[other],g)
         self.assertIsNone(s["selected"])
 
+    def test_detached_band_is_explained_even_when_assignment_unresolved(self):
+        im, labels = fixture()
+        band = dict(bbox_px=[10, 1, 290, 5], role="shared_band_candidate_unknown")
+        solution = dict(selected=None, missing=[], search_truncated=False, assignments=[
+            dict(geometry=dict(shared_hypotheses=[dict(region=band)]))
+        ])
+        with patch("panel_engine.solve_constraints", return_value=solution):
+            a = analyze(im, "Figure 1. (a) strength; (b) flow.", labels=labels, use_ocr=False)
+        self.assertIn("shared_region_hypothesis_requires_review", a["review_reasons"])
+        self.assertIn("no_unique_supported_assignment", a["review_reasons"])
+        self.assertEqual(a["status"], "review_required")
+        self.assertEqual(a["layouts"], [])
+        self.assertEqual(a["shared_regions"], [])
+        self.assertFalse(a["downstream_eligible"])
+        nodes = a["region_hierarchy"]["nodes"]
+        self.assertTrue(any(n["role"] == "shared_band_candidate_unknown" for n in nodes))
+
     def test_template_only_is_review(self):
         im,labels=fixture()
         labels[0]["source"]="coherent_local_glyph_templates"

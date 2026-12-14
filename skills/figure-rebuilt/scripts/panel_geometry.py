@@ -227,17 +227,16 @@ def labelled_layouts(image,labels,geometry=None,search_budget=2000):
     hypotheses=[]
     # Shared content is a separate region hypothesis; never promote it
     # automatically as a legend or discard it from source evidence.
-    if selected is None or shared_band_hypotheses(mask,labels):
-        for reg in shared_band_hypotheses(mask,labels):
-            a,b,c,d=reg["bbox_px"]
-            if any(not (p["bbox_px"][2]<=a or p["bbox_px"][0]>=c or
-                        p["bbox_px"][3]<=b or p["bbox_px"][1]>=d) for p in labels):
-                continue
-            m=mask.copy();m[b:d,a:c]=False
-            sub,trunc=search(m)
-            if sub:
-                hypotheses.append(dict(region=reg,layouts=sub,search_truncated=trunc,
-                                       status="review_required"))
+    for reg in shared_band_hypotheses(mask,labels):
+        a,b,c,d=reg["bbox_px"]
+        if any(not (p["bbox_px"][2]<=a or p["bbox_px"][0]>=c or
+                    p["bbox_px"][3]<=b or p["bbox_px"][1]>=d) for p in labels):
+            continue
+        m=mask.copy();m[b:d,a:c]=False
+        sub,trunc=search(m)
+        if sub:
+            hypotheses.append(dict(region=reg,layouts=sub,search_truncated=trunc,
+                                   status="review_required"))
     return dict(layouts=layouts,selected=selected,search_truncated=truncated,
                 adjudication=adjudication,shared_hypotheses=hypotheses,
                 frame_strips=frames,frame_hypotheses=frame_hypotheses,
