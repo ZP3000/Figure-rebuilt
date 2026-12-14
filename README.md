@@ -83,3 +83,11 @@ python skills/figure-rebuilt/scripts/figure_inventory.py paper.pdf --output inve
 ```
 
 Generates candidate captions, reference lines, native geometry and visible-ink-refined figure regions. Outputs are proposals, not certified figure identities. See [benchmark results](benchmarks/README.md) for the pinned two-paper regression set, acceptance gates and known limits.
+
+## Two-panel segmentation (V0.3 prototype)
+
+```bash
+python skills/figure-rebuilt/scripts/panel_split.py figure.png --expected-count 2 --output panels.json
+```
+
+Returns ranked, unverified horizontal or vertical whitespace-cut proposals in half-open image pixel coordinates. Expected panel count must be provided. It does not infer labels or establish panel semantics; a shared frame or touching regions may prevent segmentation. Four real-figure exploratory outcomes are saved in benchmarks/v03_prototype_results.json; these are not a V0.3 acceptance benchmark.
