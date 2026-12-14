@@ -1,0 +1,30 @@
+{
+  "observations": 18,
+  "refined": 12,
+  "distinct_figure_label_pairs": 7,
+  "distinct_refined_pairs": 5,
+  "paired_instances_with_targeted_audit": 9,
+  "paired_old_iou": [
+    0.8093,
+    0.7558,
+    0.8067,
+    0.8194,
+    0.8219,
+    0.781,
+    0.8194,
+    0.8219,
+    0.781
+  ],
+  "paired_new_iou": [
+    0.8784,
+    0.8641,
+    0.9068,
+    0.8784,
+    0.8774,
+    0.9068,
+    0.8784,
+    0.8774,
+    0.9068
+  ],
+  "changes_detector_outputs": false
+}
