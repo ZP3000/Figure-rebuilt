@@ -1,0 +1,55 @@
+"""Blind benchmark scorer: wrong pairing and shared content are failures."""
+import copy
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"benchmarks"))
+from evaluate_v03 import score
+from test_panel_layout import example
+from panel_layout import analyze
+
+
+class ScoreTest(unittest.TestCase):
+    def fixture(self):
+        im,labels,_=example()
+        caption="Figure 1. (a) strength; (b) flow."
+        r=analyze(im,caption,labels)
+        self.assertEqual(r["status"],"candidate_requires_independent_review")
+        # Simulated detector output for scoring regression, not real blind data.
+        prediction={"mode":"ocr_only_no_gold_hints","inputs_sha256":"fixture",
+                    "figures":[{"id":"f","image_sha256":"fixture-image",
+                        "caption_sha256":"fixture-caption","result":r}]}
+        gold={"inputs_sha256":"fixture","figures":[{"id":"f",
+              "image_sha256":"fixture-image","caption_sha256":"fixture-caption",
+              "answerable":True,"panels":[
+              {"label":"a","bbox_px":[15,18,150,156],
+               "label_bbox_px":[18,18,25,27],"caption_text":"strength"},
+              {"label":"b","bbox_px":[171,18,285,156],
+               "label_bbox_px":[174,18,181,27],"caption_text":"flow."}]}]}
+        return prediction,gold
+
+    def test_correct_and_wrong_pair(self):
+        p,g=self.fixture()
+        self.assertTrue(score(p,g)["passed"])
+        bad=copy.deepcopy(p)
+        panels=bad["figures"][0]["result"]["layouts"][0]
+        panels[0]["caption_clause"],panels[1]["caption_clause"]=panels[1]["caption_clause"],panels[0]["caption_clause"]
+        r=score(bad,g)
+        self.assertFalse(r["passed"]);self.assertEqual(r["incorrect_candidates"],1)
+
+    def test_shared_and_abstain(self):
+        p,g=self.fixture()
+        g["figures"][0]["shared_regions"]=[dict(bbox_px=[20,40,30,50],role="legend")]
+        r=score(p,g);self.assertFalse(r["passed"])
+        self.assertTrue(r["rows"][0]["shared_intrusions"])
+        p["figures"][0]["result"]["status"]="review_required"
+        r=score(p,g);self.assertFalse(r["passed"])
+        self.assertEqual(r["abstained"],1);self.assertEqual(r["incorrect_candidates"],0)
+
+    def test_hash_and_hints_rejected(self):
+        p,g=self.fixture()
+        g["inputs_sha256"]="changed"
+        with self.assertRaises(ValueError):score(p,g)
+        p,g=self.fixture()
+        p["figures"][0]["result"]["expected_source"]="caller_hint"
+        with self.assertRaises(ValueError):score(p,g)

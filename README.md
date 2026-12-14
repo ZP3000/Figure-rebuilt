@@ -91,3 +91,16 @@ python skills/figure-rebuilt/scripts/panel_split.py figure.png --expected-count 
 ```
 
 Returns ranked, unverified horizontal or vertical whitespace-cut proposals in half-open image pixel coordinates. Expected panel count must be provided. It does not infer labels or establish panel semantics; a shared frame or touching regions may prevent segmentation. Four real-figure exploratory outcomes are saved in benchmarks/v03_prototype_results.json; these are not a V0.3 acceptance benchmark.
+
+### V0.3 labelled multi-panel development
+
+```sh
+python skills/figure-rebuilt/scripts/panel_layout.py figure.png --caption-file caption.txt --ocr --output panel_candidates.json
+```
+
+The new local geometry and caption pipeline handles explicit prefix/suffix
+panel markers, shared-frame candidates and review-only shared-content
+hypotheses. Outputs are never automatically eligible for database export.
+See [blind benchmark protocol](benchmarks/V03_PROTOCOL.md) for independent
+manual annotations, separate prediction and scoring, and acceptance criteria.
+V0.4 automatic coordinate reading remains frozen until V0.3 scientific acceptance.

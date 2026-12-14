@@ -1,0 +1,155 @@
+"""Blind V0.3 panel benchmark: predict before opening human annotations.
+
+Inputs and gold are separate. No label boxes, panel count hints, shared
+regions or gold text spans are passed to the detector.
+"""
+from __future__ import annotations
+import argparse
+import json
+import re
+import hashlib
+import sys
+from pathlib import Path
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"skills/figure-rebuilt/scripts"))
+from panel_layout import analyze
+from pdf_evidence import sha256_file
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(path,data):
+    with Path(path).open("x",encoding="utf-8") as f:
+        json.dump(data,f,ensure_ascii=False,indent=2,allow_nan=False)
+
+
+def unique_rows(rows):
+    result={}
+    for row in rows:
+        if row["id"] in result:raise ValueError("duplicate figure ID")
+        result[row["id"]]=row
+    return result
+
+
+def predict(inputs,output):
+    inputs=Path(inputs)
+    items=unique_rows(read(inputs)["figures"])
+    if not items:raise ValueError("empty input corpus")
+    results=[]
+    for id,row in items.items():
+        image=inputs.parent/row["image"]
+        if sha256_file(image)!=row["image_sha256"]:
+            raise ValueError("image hash mismatch: "+id)
+        caption=row["caption"]
+        with Image.open(image) as im:
+            r=analyze(im,caption,use_ocr=True)
+        results.append(dict(id=id,image_sha256=row["image_sha256"],
+            caption_sha256=hashlib.sha256(caption.encode("utf-8")).hexdigest(),
+            result=r))
+    write(output,dict(schema_version="0.3",mode="ocr_only_no_gold_hints",
+                      inputs_sha256=sha256_file(inputs),figures=results))
+
+
+def iou(a,b):
+    area=lambda q:max(0,q[2]-q[0])*max(0,q[3]-q[1])
+    inter=area([max(a[0],b[0]),max(a[1],b[1]),min(a[2],b[2]),min(a[3],b[3])])
+    denom=area(a)+area(b)-inter
+    return inter/denom if denom else 0.
+
+
+def normalize(s):
+    # Preserve case, chemical symbols, numbers and punctuation.
+    return re.sub(r"\s+"," ",s).strip()
+
+
+def score(predictions,gold,min_coverage=.80,min_iou=.90):
+    if predictions["mode"]!="ocr_only_no_gold_hints":
+        raise ValueError("not an unassisted prediction manifest")
+    if predictions["inputs_sha256"]!=gold["inputs_sha256"]:
+        raise ValueError("input manifest hash mismatch")
+    p=unique_rows(predictions["figures"]);g=unique_rows(gold["figures"])
+    if not g or set(p)!=set(g):raise ValueError("figure ID set mismatch or empty gold")
+    rows=[];correct=wrong=abstained=answerable=0
+    for id,truth in g.items():
+        row=p[id];r=row["result"]
+        for key in ("image_sha256","caption_sha256"):
+            if row[key]!=truth[key]:raise ValueError("hash mismatch: "+id+" "+key)
+        if r.get("downstream_eligible") is not False:
+            raise ValueError("unverified association marked eligible")
+        if r.get("expected_source")!="caption":
+            raise ValueError("external label hints in prediction")
+        available=truth["answerable"]
+        answerable+=int(available)
+        proposed=r["status"]=="candidate_requires_independent_review" and len(r["layouts"])==1
+        details=[];shared_intrusions=[]
+        if not proposed:
+            abstained+=1;verdict="review_required"
+        else:
+            predicted={v["label"]:v for v in r["layouts"][0]}
+            target={v["label"]:v for v in truth["panels"]}
+            if available and (len(target)<2 or len(target)!=len(truth["panels"])):
+                raise ValueError("invalid answerable gold panels: "+id)
+            ok=available and set(predicted)==set(target) and len(predicted)==len(r["layouts"][0])
+            # A shared legend or shared title must not silently enter any
+            # panel crop. Gold shared regions are independent of predictions.
+            shared_intrusions=[]
+            for shared in truth.get("shared_regions",[]):
+                a=shared["bbox_px"]
+                area=(a[2]-a[0])*(a[3]-a[1])
+                if area<=0:raise ValueError("invalid gold shared region")
+                for label,v in predicted.items():
+                    b=v["bbox_px"]
+                    fraction=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))/area
+                    if fraction>.05:
+                        shared_intrusions.append(dict(label=label,role=shared.get("role"),
+                                                      fraction=round(fraction,4)))
+            ok=ok and not shared_intrusions
+            for label,t in target.items():
+                v=predicted.get(label)
+                overlap=iou(v["bbox_px"],t["bbox_px"]) if v else 0.
+                label_overlap=iou(v["label_evidence"]["bbox_px"],t["label_bbox_px"]) if v else 0.
+                c=v.get("caption_clause") if v else None
+                # Exact source phrase (whitespace normalized) and marker identity.
+                actual=normalize(c["text"]) if c else None
+                span_ok=False
+                if c:
+                    a,b=c["marker_span"]
+                    caption=r["caption_evidence"]["caption"]
+                    span_ok=caption[a:b].lower()=="("+label.lower()+")"
+                match=bool(c and span_ok and actual==normalize(t["caption_text"]))
+                passed=overlap>=min_iou and label_overlap>=.5 and match
+                ok=ok and passed
+                details.append(dict(label=label,iou=round(overlap,4),
+                                    label_iou=round(label_overlap,4),
+                                    caption_match=match,passed=passed))
+            if ok:correct+=1;verdict="correct_candidate"
+            else:wrong+=1;verdict="incorrect_candidate"
+        rows.append(dict(id=id,answerable=available,verdict=verdict,panels=details,
+                         shared_intrusions=shared_intrusions,
+                         reasons=r.get("review_reasons",[])))
+    coverage=correct/answerable if answerable else 0.
+    return dict(passed=answerable>0 and wrong==0 and coverage>=min_coverage,
+                gate=dict(min_correct_coverage=min_coverage,min_panel_iou=min_iou,
+                          min_label_iou=.5,max_incorrect_candidates=0),
+                figures=len(g),answerable=answerable,correct_candidates=correct,
+                incorrect_candidates=wrong,abstained=abstained,correct_coverage=coverage,
+                rows=rows)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    sp=p.add_subparsers(dest="mode",required=True)
+    a=sp.add_parser("predict");a.add_argument("--inputs",type=Path,required=True);a.add_argument("--output",type=Path,required=True)
+    b=sp.add_parser("score");b.add_argument("--predictions",type=Path,required=True);b.add_argument("--gold",type=Path,required=True);b.add_argument("--output",type=Path,required=True)
+    arg=p.parse_args()
+    if arg.mode=="predict":predict(arg.inputs,arg.output)
+    else:
+        result=score(read(arg.predictions),read(arg.gold));write(arg.output,result)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        sys.exit(0 if result["passed"] else 1)
+
+
+if __name__=="__main__":main()

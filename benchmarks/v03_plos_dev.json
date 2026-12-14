@@ -1,0 +1,131 @@
+{
+  "schema_version": "0.3",
+  "status": "review_required",
+  "downstream_eligible": false,
+  "expected_labels": [
+    "a",
+    "b"
+  ],
+  "expected_source": "caller_hint",
+  "image_size_px": [
+    1873,
+    618
+  ],
+  "caption_evidence": {
+    "caption": "Fig 5. Changes in ETDRS letters detected in the sample meta-analysis (manual vs. automated).",
+    "clauses": {},
+    "common_prefix": "",
+    "status": "review_required",
+    "reason": "no_explicit_panel_markers"
+  },
+  "labels": [
+    {
+      "label": "a",
+      "bbox_px": [
+        32,
+        45,
+        62,
+        76
+      ],
+      "source": "local_ocr_candidate",
+      "text": "A",
+      "confidence": 95.0
+    },
+    {
+      "label": "b",
+      "bbox_px": [
+        970,
+        46,
+        996,
+        76
+      ],
+      "source": "local_ocr_candidate",
+      "text": "B",
+      "confidence": 91.0
+    }
+  ],
+  "shared_regions": [],
+  "frame_strips": [
+    [
+      0,
+      0,
+      1872,
+      6
+    ],
+    [
+      0,
+      613,
+      1872,
+      618
+    ],
+    [
+      0,
+      0,
+      5,
+      618
+    ],
+    [
+      1866,
+      0,
+      1872,
+      618
+    ]
+  ],
+  "layouts": [
+    [
+      {
+        "label": "a",
+        "bbox_px": [
+          5,
+          8,
+          910,
+          613
+        ],
+        "label_evidence": {
+          "label": "a",
+          "bbox_px": [
+            32,
+            45,
+            62,
+            76
+          ],
+          "source": "local_ocr_candidate",
+          "text": "A",
+          "confidence": 95.0
+        },
+        "caption_clause": null,
+        "association_status": "unresolved"
+      },
+      {
+        "label": "b",
+        "bbox_px": [
+          969,
+          6,
+          1866,
+          613
+        ],
+        "label_evidence": {
+          "label": "b",
+          "bbox_px": [
+            970,
+            46,
+            996,
+            76
+          ],
+          "source": "local_ocr_candidate",
+          "text": "B",
+          "confidence": 91.0
+        },
+        "caption_clause": null,
+        "association_status": "unresolved"
+      }
+    ]
+  ],
+  "review_reasons": [
+    "shared_frame_candidate_removed_for_segmentation",
+    "caption_association_ambiguous",
+    "scientific_association_not_independently_verified"
+  ],
+  "search_truncated": false,
+  "source_image_sha256": "727372e5a22bf5c813e97e69fbcd8a8ae93e920dfe8cde02412ce4510c413758"
+}
