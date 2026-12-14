@@ -85,6 +85,9 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
         row=p[id];r=row["result"]
         for key in ("image_sha256","caption_sha256"):
             if row[key]!=truth[key]:raise ValueError("hash mismatch: "+id+" "+key)
+        caption=r.get("caption_evidence",{}).get("caption")
+        if not isinstance(caption,str) or hashlib.sha256(caption.encode("utf-8")).hexdigest()!=row["caption_sha256"]:
+            raise ValueError("literal caption checksum mismatch: "+id)
         if r.get("downstream_eligible") is not False:
             raise ValueError("unverified association marked eligible")
         if r.get("expected_source")!="caption":
@@ -125,7 +128,6 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
                 span_ok=False
                 if c:
                     a,b=c["marker_span"]
-                    caption=r["caption_evidence"]["caption"]
                     span_ok=caption[a:b].lower()=="("+label.lower()+")"
                 match=bool(c and span_ok and actual==normalize(t["caption_text"]))
                 passed=overlap>=min_iou and label_overlap>=.5 and match

@@ -1,5 +1,6 @@
 """Blind benchmark scorer: wrong pairing and shared content are failures."""
 import copy
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -13,14 +14,15 @@ class ScoreTest(unittest.TestCase):
     def fixture(self):
         im,labels,_=example()
         caption="Figure 1. (a) strength; (b) flow."
+        digest=hashlib.sha256(caption.encode("utf-8")).hexdigest()
         r=analyze(im,caption,labels)
         self.assertEqual(r["status"],"candidate_requires_independent_review")
         # Simulated detector output for scoring regression, not real blind data.
         prediction={"mode":"ocr_only_no_gold_hints","inputs_sha256":"fixture",
                     "figures":[{"id":"f","image_sha256":"fixture-image",
-                        "caption_sha256":"fixture-caption","result":r}]}
+                        "caption_sha256":digest,"result":r}]}
         gold={"inputs_sha256":"fixture","figures":[{"id":"f",
-              "image_sha256":"fixture-image","caption_sha256":"fixture-caption",
+              "image_sha256":"fixture-image","caption_sha256":digest,
               "answerable":True,"panels":[
               {"label":"a","bbox_px":[15,18,150,156],
                "label_bbox_px":[18,18,25,27],"caption_text":"strength"},
@@ -53,3 +55,12 @@ class ScoreTest(unittest.TestCase):
         p,g=self.fixture()
         p["figures"][0]["result"]["expected_source"]="caller_hint"
         with self.assertRaises(ValueError):score(p,g)
+
+    def test_caption_checksum_covers_literal_even_when_abstaining(self):
+        for status in ("candidate_requires_independent_review", "review_required"):
+            p,g=self.fixture()
+            result=p["figures"][0]["result"]
+            result["status"]=status
+            result["caption_evidence"]["caption"]=result["caption_evidence"]["caption"].removeprefix("Figure 1. ")
+            with self.subTest(status=status), self.assertRaisesRegex(ValueError, "literal caption checksum mismatch"):
+                score(p,g)

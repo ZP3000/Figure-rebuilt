@@ -25,7 +25,7 @@ Example gold.json (all boxes and hashes must be replaced by independent manual a
 {"inputs_sha256":"<SHA256 of frozen inputs.json>","figures":[{"id":"DOI/Fig3","image_sha256":"<actual SHA256>","caption_sha256":"<SHA256 of exact caption UTF-8>","answerable":true,"panels":[{"label":"a","label_bbox_px":[10,10,30,25],"bbox_px":[5,5,400,300],"caption_text":"compressive strength"},{"label":"b","label_bbox_px":[420,10,440,25],"bbox_px":[410,5,800,300],"caption_text":"flexural strength."}],"shared_regions":[]}]}
 ```
 
-Freeze the image hashes, manifest and annotations before evaluating. Prediction consumes only inputs.json, never gold.json. Run:
+Freeze the image hashes, manifest and annotations before evaluating. Prediction consumes only inputs.json, never gold.json. The scorer rechecks the checksum of the literal caption carried by each prediction, including abstentions. Do not remove figure prefixes or normalize whitespace before hashing. Run:
 ```sh
 python benchmarks/evaluate_v03.py predict --inputs /path/inputs.json --output /path/predictions.json
 python benchmarks/evaluate_v03.py score --predictions /path/predictions.json --gold /path/gold.json --output /path/score.json
