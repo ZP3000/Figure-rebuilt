@@ -1,0 +1,1100 @@
+{
+  "schema_version": "0.3",
+  "mode": "ocr_only_no_gold_hints",
+  "inputs_sha256": "3d3e11ae3ee7a289cbf87c90c120f4c95be065d4f1b6b2ad0f55759c0f709130",
+  "figures": [
+    {
+      "id": "10.3390/ma17194696/Fig3",
+      "image_sha256": "4b8a8af8d492874dc39c9a7f368f96e6a8ebc8d1de8524ad8baa37515dadfd31",
+      "caption_sha256": "46b20defd1da87b0930708d65692195972ce1a4a6e8ecbdcc0d0919157b3694b",
+      "result": {
+        "schema_version": "0.3",
+        "status": "review_required",
+        "downstream_eligible": false,
+        "expected_labels": [
+          "a",
+          "b"
+        ],
+        "expected_source": "caption",
+        "image_size_px": [
+          530,
+          864
+        ],
+        "caption_evidence": {
+          "caption": "Figure 3. The effect of fly ash content on compressive strength. (a) the compressive strength, (b) the compressive strength rate.",
+          "clauses": {},
+          "common_prefix": "",
+          "status": "review_required",
+          "reason": "mixed_or_ambiguous_marker_grammar"
+        },
+        "labels": [
+          {
+            "label": "a",
+            "bbox_px": [
+              81,
+              49,
+              98,
+              62
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(a)",
+            "confidence": 71.0
+          },
+          {
+            "label": "b",
+            "bbox_px": [
+              76,
+              464,
+              94,
+              478
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(b)",
+            "confidence": 65.0
+          }
+        ],
+        "shared_regions": [],
+        "frame_strips": [],
+        "layouts": [
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                25,
+                29,
+                495,
+                426
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  81,
+                  49,
+                  98,
+                  62
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 71.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                15,
+                442,
+                511,
+                853
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  76,
+                  464,
+                  94,
+                  478
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 65.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                25,
+                29,
+                495,
+                399
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  81,
+                  49,
+                  98,
+                  62
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 71.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                15,
+                405,
+                511,
+                853
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  76,
+                  464,
+                  94,
+                  478
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 65.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            }
+          ]
+        ],
+        "review_reasons": [
+          "no_unique_label_anchored_layout",
+          "caption_association_ambiguous",
+          "scientific_association_not_independently_verified"
+        ],
+        "search_truncated": false
+      }
+    },
+    {
+      "id": "10.3390/ma17194696/Fig9",
+      "image_sha256": "0bf277b32d46ce159edc2808575759dd21676f7839946879a394f0c85729f56b",
+      "caption_sha256": "2ae30dad90c7941f1f9478d9d3d12951f2675bf0204d08f373791725f886ff73",
+      "result": {
+        "schema_version": "0.3",
+        "status": "review_required",
+        "downstream_eligible": false,
+        "expected_labels": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "expected_source": "caption",
+        "image_size_px": [
+          740,
+          516
+        ],
+        "caption_evidence": {
+          "caption": "Figure 9. The 28d SEM photos of solid waste-based cementitious materials: (a) FA0-28d; (b) FA10-28d; (c) Amplification area of point A; (d) Amplification area of point B.",
+          "clauses": {
+            "a": {
+              "text": "FA0-28d",
+              "marker_span": [
+                74,
+                77
+              ],
+              "clause_span": [
+                77,
+                87
+              ]
+            },
+            "b": {
+              "text": "FA10-28d",
+              "marker_span": [
+                87,
+                90
+              ],
+              "clause_span": [
+                90,
+                101
+              ]
+            },
+            "c": {
+              "text": "Amplification area of point A",
+              "marker_span": [
+                101,
+                104
+              ],
+              "clause_span": [
+                104,
+                136
+              ]
+            },
+            "d": {
+              "text": "Amplification area of point B.",
+              "marker_span": [
+                136,
+                139
+              ],
+              "clause_span": [
+                139,
+                170
+              ]
+            }
+          },
+          "common_prefix": "Figure 9. The 28d SEM photos of solid waste-based cementitious materials: ",
+          "status": "explicit_clause_candidates"
+        },
+        "labels": [],
+        "shared_regions": [],
+        "frame_strips": [],
+        "layouts": [],
+        "review_reasons": [
+          "missing_duplicate_or_unexpected_labels"
+        ]
+      }
+    },
+    {
+      "id": "10.3390/ma17204945/Fig5",
+      "image_sha256": "515599536550fdbe8afbe95ff2d1b372daeb186913c3a47f6a88c5cb3d8705dd",
+      "caption_sha256": "fd1089fe315a16ff82e085a83d106420c86189f894c93cc4bd46a2ae4e356cbc",
+      "result": {
+        "schema_version": "0.3",
+        "status": "review_required",
+        "downstream_eligible": false,
+        "expected_labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_source": "caption",
+        "image_size_px": [
+          1050,
+          896
+        ],
+        "caption_evidence": {
+          "caption": "Figure 5. Results of single-factor experiments: (a) Fly ash dosage; (b) Alkali equivalent; (c) Sodium silicate modulus.",
+          "clauses": {
+            "a": {
+              "text": "Fly ash dosage",
+              "marker_span": [
+                48,
+                51
+              ],
+              "clause_span": [
+                51,
+                68
+              ]
+            },
+            "b": {
+              "text": "Alkali equivalent",
+              "marker_span": [
+                68,
+                71
+              ],
+              "clause_span": [
+                71,
+                91
+              ]
+            },
+            "c": {
+              "text": "Sodium silicate modulus.",
+              "marker_span": [
+                91,
+                94
+              ],
+              "clause_span": [
+                94,
+                119
+              ]
+            }
+          },
+          "common_prefix": "Figure 5. Results of single-factor experiments: ",
+          "status": "explicit_clause_candidates"
+        },
+        "labels": [
+          {
+            "label": "a",
+            "bbox_px": [
+              251,
+              27,
+              283,
+              56
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(a)",
+            "confidence": 95.0
+          },
+          {
+            "label": "b",
+            "bbox_px": [
+              767,
+              27,
+              801,
+              56
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(b)",
+            "confidence": 88.0
+          },
+          {
+            "label": "c",
+            "bbox_px": [
+              509,
+              463,
+              541,
+              491
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(c)",
+            "confidence": 73.0
+          },
+          {
+            "label": "b",
+            "bbox_px": [
+              510,
+              830,
+              525,
+              858
+            ],
+            "source": "local_ocr_candidate",
+            "text": "B",
+            "confidence": 75.0
+          }
+        ],
+        "shared_regions": [],
+        "frame_strips": [],
+        "layouts": [],
+        "review_reasons": [
+          "missing_duplicate_or_unexpected_labels"
+        ]
+      }
+    },
+    {
+      "id": "10.3390/ma17204945/Fig11",
+      "image_sha256": "04d2e2257c6a765edee70d06839b2741e9758859b54c2a6938337e1d32e899d9",
+      "caption_sha256": "74ed92b1db83a39df3c7d1372a43ffb14d63758289966680927b97e90e0d7d67",
+      "result": {
+        "schema_version": "0.3",
+        "status": "review_required",
+        "downstream_eligible": false,
+        "expected_labels": [
+          "a",
+          "b"
+        ],
+        "expected_source": "caption",
+        "image_size_px": [
+          1040,
+          454
+        ],
+        "caption_evidence": {
+          "caption": "Figure 11. Changes of backfill: (a) quality and (b) strength.",
+          "clauses": {},
+          "common_prefix": "",
+          "status": "review_required",
+          "reason": "ambiguous_clause_delimiter"
+        },
+        "labels": [
+          {
+            "label": "a",
+            "bbox_px": [
+              72,
+              24,
+              94,
+              44
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(a)",
+            "confidence": 93.0
+          },
+          {
+            "label": "b",
+            "bbox_px": [
+              592,
+              25,
+              616,
+              44
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(b)",
+            "confidence": 92.0
+          }
+        ],
+        "shared_regions": [],
+        "frame_strips": [],
+        "layouts": [
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                12,
+                12,
+                508,
+                435
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  72,
+                  24,
+                  94,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                528,
+                13,
+                1028,
+                440
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  592,
+                  25,
+                  616,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                12,
+                12,
+                566,
+                435
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  72,
+                  24,
+                  94,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                572,
+                18,
+                1028,
+                440
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  592,
+                  25,
+                  616,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                12,
+                12,
+                547,
+                435
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  72,
+                  24,
+                  94,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                550,
+                13,
+                1028,
+                440
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  592,
+                  25,
+                  616,
+                  44
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": null,
+              "association_status": "unresolved"
+            }
+          ]
+        ],
+        "review_reasons": [
+          "possible_shared_top_content",
+          "no_unique_label_anchored_layout",
+          "caption_association_ambiguous",
+          "scientific_association_not_independently_verified"
+        ],
+        "search_truncated": false,
+        "shared_region_hypotheses": [
+          {
+            "region": {
+              "bbox_px": [
+                42,
+                12,
+                1028,
+                22
+              ],
+              "source": "detached_top_band_heuristic",
+              "role": "shared_content_candidate_unknown"
+            },
+            "layouts": [
+              [
+                {
+                  "label": "a",
+                  "bbox_px": [
+                    12,
+                    22,
+                    508,
+                    435
+                  ],
+                  "label_evidence": {
+                    "label": "a",
+                    "bbox_px": [
+                      72,
+                      24,
+                      94,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(a)",
+                    "confidence": 93.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                },
+                {
+                  "label": "b",
+                  "bbox_px": [
+                    528,
+                    22,
+                    1028,
+                    440
+                  ],
+                  "label_evidence": {
+                    "label": "b",
+                    "bbox_px": [
+                      592,
+                      25,
+                      616,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(b)",
+                    "confidence": 92.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                }
+              ],
+              [
+                {
+                  "label": "a",
+                  "bbox_px": [
+                    12,
+                    22,
+                    566,
+                    435
+                  ],
+                  "label_evidence": {
+                    "label": "a",
+                    "bbox_px": [
+                      72,
+                      24,
+                      94,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(a)",
+                    "confidence": 93.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                },
+                {
+                  "label": "b",
+                  "bbox_px": [
+                    572,
+                    22,
+                    1028,
+                    440
+                  ],
+                  "label_evidence": {
+                    "label": "b",
+                    "bbox_px": [
+                      592,
+                      25,
+                      616,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(b)",
+                    "confidence": 92.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                }
+              ],
+              [
+                {
+                  "label": "a",
+                  "bbox_px": [
+                    12,
+                    22,
+                    547,
+                    435
+                  ],
+                  "label_evidence": {
+                    "label": "a",
+                    "bbox_px": [
+                      72,
+                      24,
+                      94,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(a)",
+                    "confidence": 93.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                },
+                {
+                  "label": "b",
+                  "bbox_px": [
+                    550,
+                    22,
+                    1028,
+                    440
+                  ],
+                  "label_evidence": {
+                    "label": "b",
+                    "bbox_px": [
+                      592,
+                      25,
+                      616,
+                      44
+                    ],
+                    "source": "local_ocr_candidate",
+                    "text": "(b)",
+                    "confidence": 92.0
+                  },
+                  "caption_clause": null,
+                  "association_status": "unresolved"
+                }
+              ]
+            ],
+            "status": "review_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "10.3390/ma15248914/Fig3",
+      "image_sha256": "e6d6ede6a28bfef3e0c6582a88d52a5c3687d72e08cbdbe1ddadc535b4e81226",
+      "caption_sha256": "0eabd702743c35360dfb79bd22925968dcc93f119202ee6dc3c544c665165cff",
+      "result": {
+        "schema_version": "0.3",
+        "status": "review_required",
+        "downstream_eligible": false,
+        "expected_labels": [
+          "a",
+          "b"
+        ],
+        "expected_source": "caption",
+        "image_size_px": [
+          1030,
+          330
+        ],
+        "caption_evidence": {
+          "caption": "Figure 3. A-Concrete and B-Concrete compressive strength (MPa): (a) at 28-days; (b) at 90-days.",
+          "clauses": {
+            "a": {
+              "text": "at 28-days",
+              "marker_span": [
+                64,
+                67
+              ],
+              "clause_span": [
+                67,
+                80
+              ]
+            },
+            "b": {
+              "text": "at 90-days.",
+              "marker_span": [
+                80,
+                83
+              ],
+              "clause_span": [
+                83,
+                95
+              ]
+            }
+          },
+          "common_prefix": "Figure 3. A-Concrete and B-Concrete compressive strength (MPa): ",
+          "status": "explicit_clause_candidates"
+        },
+        "labels": [
+          {
+            "label": "a",
+            "bbox_px": [
+              241,
+              303,
+              261,
+              322
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(a)",
+            "confidence": 93.0
+          },
+          {
+            "label": "b",
+            "bbox_px": [
+              763,
+              303,
+              786,
+              322
+            ],
+            "source": "local_ocr_candidate",
+            "text": "(b)",
+            "confidence": 92.0
+          }
+        ],
+        "shared_regions": [],
+        "frame_strips": [],
+        "layouts": [
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                11,
+                21,
+                479,
+                322
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  241,
+                  303,
+                  261,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": {
+                "text": "at 28-days",
+                "marker_span": [
+                  64,
+                  67
+                ],
+                "clause_span": [
+                  67,
+                  80
+                ]
+              },
+              "association_status": "candidate"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                535,
+                22,
+                1003,
+                322
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  763,
+                  303,
+                  786,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": {
+                "text": "at 90-days.",
+                "marker_span": [
+                  80,
+                  83
+                ],
+                "clause_span": [
+                  83,
+                  95
+                ]
+              },
+              "association_status": "candidate"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                11,
+                21,
+                539,
+                322
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  241,
+                  303,
+                  261,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": {
+                "text": "at 28-days",
+                "marker_span": [
+                  64,
+                  67
+                ],
+                "clause_span": [
+                  67,
+                  80
+                ]
+              },
+              "association_status": "candidate"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                558,
+                22,
+                1003,
+                322
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  763,
+                  303,
+                  786,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": {
+                "text": "at 90-days.",
+                "marker_span": [
+                  80,
+                  83
+                ],
+                "clause_span": [
+                  83,
+                  95
+                ]
+              },
+              "association_status": "candidate"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                11,
+                21,
+                593,
+                322
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  241,
+                  303,
+                  261,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": {
+                "text": "at 28-days",
+                "marker_span": [
+                  64,
+                  67
+                ],
+                "clause_span": [
+                  67,
+                  80
+                ]
+              },
+              "association_status": "candidate"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                597,
+                25,
+                1003,
+                322
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  763,
+                  303,
+                  786,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": {
+                "text": "at 90-days.",
+                "marker_span": [
+                  80,
+                  83
+                ],
+                "clause_span": [
+                  83,
+                  95
+                ]
+              },
+              "association_status": "candidate"
+            }
+          ],
+          [
+            {
+              "label": "a",
+              "bbox_px": [
+                11,
+                21,
+                574,
+                322
+              ],
+              "label_evidence": {
+                "label": "a",
+                "bbox_px": [
+                  241,
+                  303,
+                  261,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(a)",
+                "confidence": 93.0
+              },
+              "caption_clause": {
+                "text": "at 28-days",
+                "marker_span": [
+                  64,
+                  67
+                ],
+                "clause_span": [
+                  67,
+                  80
+                ]
+              },
+              "association_status": "candidate"
+            },
+            {
+              "label": "b",
+              "bbox_px": [
+                577,
+                22,
+                1003,
+                322
+              ],
+              "label_evidence": {
+                "label": "b",
+                "bbox_px": [
+                  763,
+                  303,
+                  786,
+                  322
+                ],
+                "source": "local_ocr_candidate",
+                "text": "(b)",
+                "confidence": 92.0
+              },
+              "caption_clause": {
+                "text": "at 90-days.",
+                "marker_span": [
+                  80,
+                  83
+                ],
+                "clause_span": [
+                  83,
+                  95
+                ]
+              },
+              "association_status": "candidate"
+            }
+          ]
+        ],
+        "review_reasons": [
+          "possible_shared_top_content",
+          "no_unique_label_anchored_layout",
+          "scientific_association_not_independently_verified"
+        ],
+        "search_truncated": false,
+        "shared_region_hypotheses": [
+          {
+            "region": {
+              "bbox_px": [
+                11,
+                21,
+                1003,
+                297
+              ],
+              "source": "detached_top_band_heuristic",
+              "role": "shared_content_candidate_unknown"
+            },
+            "layouts": [],
+            "status": "review_required"
+          }
+        ]
+      }
+    }
+  ]
+}
