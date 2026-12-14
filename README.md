@@ -4,6 +4,19 @@
 
 A Python-first, local scientific PDF evidence engine. The runtime must not depend on large language models, generative AI or remote inference services. Original figure evidence, numeric estimates and semantic claims are distinct, and unresolved fields remain unresolved.
 
+## V0.3 Alpha 1 — development preview
+
+The Alpha is an experimental, review-only release, not a validated scientific data extractor. See [release notes and installation instructions](docs/RELEASE_V0.3_ALPHA.md).
+
+```sh
+python -m pip install -r requirements.txt
+# Install Tesseract (English language data) and put it on PATH first.
+python figure_rebuilt.py doctor
+python figure_rebuilt.py pdf paper.pdf --output review-output
+```
+
+The new CLI checks dependencies and returns nonzero on missing or failed requested reports. No automatic coordinate/value reconstruction. Existing manual and legacy entry points remain available.
+
 ## PDF evidence foundation (experimental)
 
 Install with `python -m pip install -r requirements.txt`. Extract an explicitly chosen region, preserving original native geometry, text and figure-reference candidates:
