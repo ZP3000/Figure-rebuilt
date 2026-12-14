@@ -1,6 +1,36 @@
 # Figure Rebuilt
 
-Local-first Codex skill to reconstruct existing scientific figure images as editable SVG and PowerPoint objects.
+**Scientific Figure Extraction, Data Reconstruction and Semantic Understanding Engine**
+
+A Python-first, local scientific PDF evidence engine. The runtime must not depend on large language models, generative AI or remote inference services. Original figure evidence, numeric estimates and semantic claims are distinct, and unresolved fields remain unresolved.
+
+## PDF evidence foundation (experimental)
+
+Install with `python -m pip install -r requirements.txt`. Extract an explicitly chosen region, preserving original native geometry, text and figure-reference candidates:
+
+```bash
+python skills/figure-rebuilt/scripts/pdf_evidence.py paper.pdf --page 2 --bbox 40 100 500 350 --figure-id 2 --output-dir evidence
+```
+
+Coordinates are PDF page points in pdfplumber's top-origin space; pages are 1-based. The output includes a PNG, native objects, word positions, unverified reference candidates, source SHA-256 and a manifest. The caller selects the region; automatic figure detection and semantic pairing are not implemented yet.
+
+Calibrate manually selected points with linear or log10 axes:
+
+```bash
+python skills/figure-rebuilt/scripts/digitize_points.py anchors.json --output digitized.json
+```
+
+Example input:
+
+```json
+{"coordinate_space":"crop_pixels","x_axis":{"position0":0,"value0":0,"position1":100,"value1":10},"y_axis":{"position0":100,"value0":0,"position1":0,"value1":50},"series":[{"id":"M1","points":[[20,40]]}]}
+```
+
+Produces x=2, y=30 with the supplied source coordinates preserved. This is not automatic point selection. Out-of-range positions and invalid axes are rejected. See [development roadmap](ROADMAP.md) for remaining work.
+
+## Legacy editable image reconstruction
+
+Optional local-first tool to reconstruct existing scientific figure images as editable SVG and PowerPoint objects.
 
 **Status: MVP / experimental.** This is not yet a semantically complete image-to-vector reconstruction engine. The first implementation extracts editable contours and optionally restores OCR text, with conservative warnings. It does **not** call paid drawing APIs.
 
