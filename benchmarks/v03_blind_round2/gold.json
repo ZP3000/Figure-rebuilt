@@ -1,0 +1,997 @@
+{
+  "schema_version": "0.3",
+  "annotation_method": "Manual visual annotation from original PMC figure images and grid review previews, before detector prediction; approximate pixel boundaries; single assistant reviewer, not independently user-approved.",
+  "figures": [
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig4",
+      "image_sha256": "f0bceb1b392c5d9e95976358df7def09c1a31f6d7e165c89be7a8e7ff25494f7",
+      "caption_sha256": "a26b4c1961ddd0c0413ae0747a1d97f9dd6449a642f95019ae9a8932c150e7a2",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            331,
+            268
+          ],
+          "label_bbox_px": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "caption_text": "flexural strength of PCFA, NC1-2, NC1-4, NC1-6, and NC1-8"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            348,
+            0,
+            660,
+            268
+          ],
+          "label_bbox_px": [
+            348,
+            0,
+            364,
+            16
+          ],
+          "caption_text": "flexural strength of PCFA, NC2-2, NC2-4, NC2-6, and NC2-8"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            281,
+            331,
+            551
+          ],
+          "label_bbox_px": [
+            4,
+            284,
+            18,
+            298
+          ],
+          "caption_text": "compressive strength of PCFA, NC1-2, NC1-4, NC1-6, and NC1-8"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            348,
+            283,
+            660,
+            551
+          ],
+          "label_bbox_px": [
+            351,
+            285,
+            367,
+            301
+          ],
+          "caption_text": "compressive strength of PCFA, NC2-2, NC2-4, NC2-6, and NC2-8"
+        }
+      ],
+      "shared_regions": [
+        {
+          "bbox_px": [
+            0,
+            556,
+            660,
+            573
+          ],
+          "role": "shared_legend"
+        }
+      ]
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig5",
+      "image_sha256": "56a106720bb0e484eaf97236267ffd2759a26523b221b2addc4748f822da2b32",
+      "caption_sha256": "a7a8ab7ffff3f0782f96d86aa1a2e17ac1f39a3634469d39dc1a5224cdf48e78",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            329,
+            279
+          ],
+          "label_bbox_px": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "caption_text": "flexural strength ration between 3 days and 28 days"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            343,
+            0,
+            660,
+            279
+          ],
+          "label_bbox_px": [
+            347,
+            0,
+            363,
+            16
+          ],
+          "caption_text": "compressive strength ration between 3 days and 28 days"
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig7",
+      "image_sha256": "d17920f81223e214f79d78ce2b6815cfd2a4564bab30a588f358f9334fe9c02a",
+      "caption_sha256": "84a38bbfbe02f37a8e4bb151792c0818e031690eaeeef24e54fa3d571a76698c",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            329,
+            268
+          ],
+          "label_bbox_px": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "caption_text": "PCFA hydrated at 3 days"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            347,
+            0,
+            675,
+            268
+          ],
+          "label_bbox_px": [
+            348,
+            0,
+            364,
+            16
+          ],
+          "caption_text": "PCFA hydrated at 28 days"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            285,
+            328,
+            549
+          ],
+          "label_bbox_px": [
+            0,
+            285,
+            16,
+            301
+          ],
+          "caption_text": "NC2-2 hydrated at 3 days"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            347,
+            285,
+            675,
+            549
+          ],
+          "label_bbox_px": [
+            348,
+            285,
+            364,
+            301
+          ],
+          "caption_text": "NC2-2 hydrated at 28 days"
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig8",
+      "image_sha256": "79b5a77dbe3575232bd30e2e72d64c6dd210e22270d2677ee2f5dabfceced1b5",
+      "caption_sha256": "49af8a3109cecbd7184d71d7eb4fd024e5f9243447f25f5ec35b51e3e0ca951d",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            602,
+            500
+          ],
+          "label_bbox_px": [
+            0,
+            0,
+            28,
+            31
+          ],
+          "caption_text": "hydrated at 3 days"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            0,
+            516,
+            602,
+            1016
+          ],
+          "label_bbox_px": [
+            0,
+            516,
+            28,
+            546
+          ],
+          "caption_text": "hydrated at 28 days"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            1037,
+            602,
+            1532
+          ],
+          "label_bbox_px": [
+            0,
+            1034,
+            28,
+            1065
+          ],
+          "caption_text": "hydrated at 180 days"
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig9",
+      "image_sha256": "e5670e0103389d1e7fa684f8d0264322f81ba9c879122d1582397fc41108a6fe",
+      "caption_sha256": "9a2b6453da78eafd7cc107927707fed8cd82924f6ff56921aa6dfd39cd33e77f",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            609,
+            488
+          ],
+          "label_bbox_px": [
+            0,
+            0,
+            31,
+            31
+          ],
+          "caption_text": "hydrated at 3 days"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            0,
+            518,
+            609,
+            1009
+          ],
+          "label_bbox_px": [
+            0,
+            518,
+            31,
+            549
+          ],
+          "caption_text": "hydrated at 28 days"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            1047,
+            609,
+            1532
+          ],
+          "label_bbox_px": [
+            0,
+            1047,
+            31,
+            1078
+          ],
+          "caption_text": "hydrated at 180 days"
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.3390/ma17174218/Fig7",
+      "image_sha256": "39a202d7ff30ce698eca1e5aef0df0acd1d79e3a76e4ca4e884d51cb4903bc82",
+      "caption_sha256": "ec473a47af2fed24f103eea7dc15fde39e56e259cffcf975831028205677cc25",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            362,
+            324
+          ],
+          "label_bbox_px": [
+            16,
+            12,
+            35,
+            25
+          ],
+          "caption_text": "1 d"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            365,
+            0,
+            724,
+            324
+          ],
+          "label_bbox_px": [
+            375,
+            12,
+            392,
+            25
+          ],
+          "caption_text": "3 d"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            327,
+            362,
+            653
+          ],
+          "label_bbox_px": [
+            16,
+            333,
+            35,
+            347
+          ],
+          "caption_text": "7 d"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            365,
+            327,
+            724,
+            653
+          ],
+          "label_bbox_px": [
+            375,
+            334,
+            394,
+            349
+          ],
+          "caption_text": "28 d."
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.3390/ma17174218/Fig8",
+      "image_sha256": "35fd741ca54da91ece411207c60f944a330151228736629105e910c78b4572c3",
+      "caption_sha256": "6de8825685b89fc112e52270bedada51c5e1d3357431a7b811ca2f62a138de22",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            356,
+            260
+          ],
+          "label_bbox_px": [
+            69,
+            11,
+            88,
+            26
+          ],
+          "caption_text": "3 d"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            362,
+            0,
+            718,
+            260
+          ],
+          "label_bbox_px": [
+            425,
+            11,
+            444,
+            26
+          ],
+          "caption_text": "7 d"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            180,
+            266,
+            538,
+            526
+          ],
+          "label_bbox_px": [
+            246,
+            273,
+            264,
+            287
+          ],
+          "caption_text": "28 d."
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig5",
+      "image_sha256": "fbe95fd23088bcd73b9bd849c1dd89fafb71cafa318eb60b3209374848af0855",
+      "caption_sha256": "b0f8c684fb12accb92a6cac1f3ae833c465839094871e35ef85d63b5239b2e4f",
+      "answerable": false,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            7,
+            6,
+            236,
+            156
+          ],
+          "label_bbox_px": [
+            13,
+            11,
+            30,
+            25
+          ],
+          "caption_text": "raw coal gangue"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            242,
+            6,
+            469,
+            156
+          ],
+          "label_bbox_px": [
+            248,
+            11,
+            265,
+            25
+          ],
+          "caption_text": "raw coal gangue"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            476,
+            6,
+            701,
+            156
+          ],
+          "label_bbox_px": [
+            480,
+            11,
+            497,
+            25
+          ],
+          "caption_text": "300 °C"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            7,
+            161,
+            236,
+            311
+          ],
+          "label_bbox_px": [
+            13,
+            167,
+            30,
+            181
+          ],
+          "caption_text": "500 °C"
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            242,
+            161,
+            469,
+            311
+          ],
+          "label_bbox_px": [
+            248,
+            167,
+            265,
+            181
+          ],
+          "caption_text": "700 °C"
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            476,
+            161,
+            701,
+            311
+          ],
+          "label_bbox_px": [
+            480,
+            167,
+            497,
+            181
+          ],
+          "caption_text": "900 °C"
+        }
+      ],
+      "shared_regions": [],
+      "reason": "Caption groups A and B together as raw coal gangue, with no individual A/B distinction. Remaining C–F identifiable; full unique figure-level mapping not specified."
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig10",
+      "image_sha256": "af5ba53e3adc69e6b8e57bdfb03d8437092060dc402b82f727d3fc47dbdb9d45",
+      "caption_sha256": "897a3c8af8f569cd15373f86a5f29032ad546ad455f5e45c77dc09dd730c8f13",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            7,
+            9,
+            244,
+            163
+          ],
+          "label_bbox_px": [
+            12,
+            15,
+            30,
+            30
+          ],
+          "caption_text": "CGA"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            251,
+            9,
+            491,
+            163
+          ],
+          "label_bbox_px": [
+            257,
+            15,
+            275,
+            30
+          ],
+          "caption_text": "CGB"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            497,
+            9,
+            738,
+            163
+          ],
+          "label_bbox_px": [
+            503,
+            15,
+            521,
+            30
+          ],
+          "caption_text": "CGC"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            7,
+            171,
+            244,
+            328
+          ],
+          "label_bbox_px": [
+            12,
+            177,
+            30,
+            192
+          ],
+          "caption_text": "CGA"
+        },
+        {
+          "label": "e",
+          "bbox_px": [
+            251,
+            171,
+            491,
+            328
+          ],
+          "label_bbox_px": [
+            257,
+            177,
+            275,
+            192
+          ],
+          "caption_text": "CGB"
+        },
+        {
+          "label": "f",
+          "bbox_px": [
+            497,
+            171,
+            738,
+            328
+          ],
+          "label_bbox_px": [
+            503,
+            177,
+            521,
+            192
+          ],
+          "caption_text": "CGC"
+        }
+      ],
+      "shared_regions": [],
+      "reason": "Respectively explicitly pairs six sample identities, with common C-S-H/M-S-H terms; individual sample tokens are literal spans, shared semantics separately recorded.",
+      "semantic_groups": {
+        "a": "C-S-H",
+        "b": "C-S-H",
+        "c": "C-S-H",
+        "d": "M-S-H",
+        "e": "M-S-H",
+        "f": "M-S-H"
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig6",
+      "image_sha256": "74de78b1681db94db2b02bd465943754540efe3aa6843c104910c4b5545fb3d8",
+      "caption_sha256": "f28fbe6b133bb1ef2ce61a4a5672da8b806f298192ceebb35f200a9891c0b970",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            318,
+            316
+          ],
+          "label_bbox_px": [
+            140,
+            298,
+            175,
+            316
+          ],
+          "caption_text": "FA"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            324,
+            0,
+            643,
+            316
+          ],
+          "label_bbox_px": [
+            459,
+            298,
+            494,
+            316
+          ],
+          "caption_text": "CWP."
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig9",
+      "image_sha256": "4c2a7ee7a44a9574ac0ddc63ce456b516ed186ae0c0aaa1454b915d959480b0f",
+      "caption_sha256": "0c3eb281f9af75c8008d0ad45f45fd37c9d5afb7d74079288d18c94d8add5bea",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            323,
+            329
+          ],
+          "label_bbox_px": [
+            0,
+            308,
+            23,
+            326
+          ],
+          "caption_text": "Internalized studentized residual plot"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            330,
+            0,
+            640,
+            329
+          ],
+          "label_bbox_px": [
+            340,
+            308,
+            366,
+            326
+          ],
+          "caption_text": "External studentized residual Plot"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            113,
+            353,
+            576,
+            681
+          ],
+          "label_bbox_px": [
+            115,
+            662,
+            142,
+            681
+          ],
+          "caption_text": "Distribution plot of predicted values and actual values."
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig13",
+      "image_sha256": "ea476deaa363bcb57d7879d1238bf519077bc8758f4ec35d109b245dee2aad13",
+      "caption_sha256": "f1d335c7c1b643961e9af3ea8b47da58e11705482d852f04422b004b4221f9bf",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            317,
+            279
+          ],
+          "label_bbox_px": [
+            74,
+            259,
+            100,
+            278
+          ],
+          "caption_text": "Surface Plots of AB"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            327,
+            0,
+            649,
+            279
+          ],
+          "label_bbox_px": [
+            371,
+            259,
+            397,
+            278
+          ],
+          "caption_text": "Contour Plots of AB"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            0,
+            301,
+            317,
+            585
+          ],
+          "label_bbox_px": [
+            74,
+            564,
+            100,
+            584
+          ],
+          "caption_text": "Surface Plots of BC"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            327,
+            301,
+            649,
+            585
+          ],
+          "label_bbox_px": [
+            371,
+            564,
+            397,
+            584
+          ],
+          "caption_text": "Contour Plots of BC."
+        }
+      ],
+      "shared_regions": []
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig14",
+      "image_sha256": "1167b33ecefbac9788c8955c886f37abba9276bec29c7145c5d81f1d996ed1ae",
+      "caption_sha256": "6aad9dce47b0f91137c43c90ae19cdec74374c26a4a900392f54da3353d64ca7",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            662,
+            436
+          ],
+          "label_bbox_px": [
+            208,
+            411,
+            237,
+            432
+          ],
+          "caption_text": "A 30% B 33.838% C 0.53"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            0,
+            455,
+            662,
+            899
+          ],
+          "label_bbox_px": [
+            120,
+            868,
+            148,
+            890
+          ],
+          "caption_text": "A 30% B 33.838% C 0.38(optimal proportion)."
+        }
+      ],
+      "shared_regions": [],
+      "note": "Each panel contains three magnified regions within a shared table-like frame; these are not independent caption labels."
+    },
+    {
+      "id": "10.3390/ma19020389/Fig10",
+      "image_sha256": "b47a06b8c2abd4a4b371b3c99c2e8e25693190232b6325e59e52c460349d3b6d",
+      "caption_sha256": "c7751ff598a7d8b88aa052b0f2ad6501c7c47adf3c0de5ea99b89d4de897f60f",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            188,
+            298
+          ],
+          "label_bbox_px": [
+            5,
+            5,
+            20,
+            18
+          ],
+          "caption_text": "BF"
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            193,
+            0,
+            378,
+            298
+          ],
+          "label_bbox_px": [
+            198,
+            5,
+            213,
+            18
+          ],
+          "caption_text": "GF"
+        },
+        {
+          "label": "c",
+          "bbox_px": [
+            382,
+            0,
+            567,
+            298
+          ],
+          "label_bbox_px": [
+            386,
+            5,
+            401,
+            18
+          ],
+          "caption_text": "PVA"
+        },
+        {
+          "label": "d",
+          "bbox_px": [
+            572,
+            0,
+            760,
+            298
+          ],
+          "label_bbox_px": [
+            576,
+            5,
+            591,
+            18
+          ],
+          "caption_text": "SF."
+        }
+      ],
+      "shared_regions": [],
+      "note": "Each column comprises a micrograph and its EDS spectrum; dashed frames and close columns."
+    },
+    {
+      "id": "10.1371/journal.pone.0327351/Fig19",
+      "image_sha256": "6789d81db81cc717b1a256719adcf3b376bb682808dd6a61d02c91181a67f3f3",
+      "caption_sha256": "d0681f4b3c315735567eb343502524e2fd0245fda71f8762d46b8c99c29d0fb7",
+      "answerable": false,
+      "panels": [
+        {
+          "label": "a",
+          "bbox_px": [
+            0,
+            0,
+            355,
+            265
+          ],
+          "label_bbox_px": [
+            14,
+            0,
+            83,
+            14
+          ],
+          "caption_text": null
+        },
+        {
+          "label": "b",
+          "bbox_px": [
+            360,
+            0,
+            720,
+            265
+          ],
+          "label_bbox_px": [
+            376,
+            0,
+            453,
+            14
+          ],
+          "caption_text": null
+        }
+      ],
+      "shared_regions": [],
+      "reason": "Caption is only 'XRD spectrum analysis'; image labels identify A-7d and B-28d but no literal panel-specific caption mapping."
+    }
+  ],
+  "inputs_sha256": "e82c8fdf7e63ccade6f7f1d27d94c380ff82db54757963aedf0e30b533b5316f"
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "0.3",
+  "frozen_commit": "7ab808ce0bf4940d18107165a7d04effad2686db",
+  "evaluation_kind": "independent_doi_holdout_round2",
+  "source_mode": "original_PMC_parent_figures_not_PDF_crops",
+  "figures": [
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig4",
+      "pmc": "PMC6219606",
+      "doi": "10.1038/s41598-018-34851-4",
+      "figure_id": "4",
+      "name": "PMC6219606-f4",
+      "caption": "Figure 4. Flexural strength and compressive strength at different ages ((a) flexural strength of PCFA, NC1-2, NC1-4, NC1-6, and NC1-8; (b) flexural strength of PCFA, NC2-2, NC2-4, NC2-6, and NC2-8; (c) compressive strength of PCFA, NC1-2, NC1-4, NC1-6, and NC1-8; (d) compressive strength of PCFA, NC2-2, NC2-4, NC2-6, and NC2-8).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3541/6219606/9d00eeaa2f73/41598_2018_34851_Fig4_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6219606/",
+      "source_html_sha256": "9b68117bd22a07959d2fb9511a163d4601df69164c916f6d6c365aaf1b3b5baa",
+      "image": "PMC6219606-f4.jpg",
+      "image_sha256": "f0bceb1b392c5d9e95976358df7def09c1a31f6d7e165c89be7a8e7ff25494f7",
+      "image_size": [
+        660,
+        573
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        434
+      ],
+      "publisher": "Springer Nature"
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig5",
+      "pmc": "PMC6219606",
+      "doi": "10.1038/s41598-018-34851-4",
+      "figure_id": "5",
+      "name": "PMC6219606-f5",
+      "caption": "Figure 5. Strength ratio between 3 days and 28 days ((a) flexural strength ration between 3 days and 28 days; (b) compressive strength ration between 3 days and 28 days).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3541/6219606/c571e211d0ee/41598_2018_34851_Fig5_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6219606/",
+      "source_html_sha256": "9b68117bd22a07959d2fb9511a163d4601df69164c916f6d6c365aaf1b3b5baa",
+      "image": "PMC6219606-f5.jpg",
+      "image_sha256": "56a106720bb0e484eaf97236267ffd2759a26523b221b2addc4748f822da2b32",
+      "image_size": [
+        660,
+        279
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        211
+      ],
+      "publisher": "Springer Nature"
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig7",
+      "pmc": "PMC6219606",
+      "doi": "10.1038/s41598-018-34851-4",
+      "figure_id": "7",
+      "name": "PMC6219606-f7",
+      "caption": "Figure 7. Backscattered electron images of specimen ((a) PCFA hydrated at 3 days; (b) PCFA hydrated at 28 days; (c) NC2-2 hydrated at 3 days; (d) NC2-2 hydrated at 28 days).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3541/6219606/976bb8578517/41598_2018_34851_Fig7_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6219606/",
+      "source_html_sha256": "9b68117bd22a07959d2fb9511a163d4601df69164c916f6d6c365aaf1b3b5baa",
+      "image": "PMC6219606-f7.jpg",
+      "image_sha256": "d17920f81223e214f79d78ce2b6815cfd2a4564bab30a588f358f9334fe9c02a",
+      "image_size": [
+        675,
+        549
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        407
+      ],
+      "publisher": "Springer Nature"
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig8",
+      "pmc": "PMC6219606",
+      "doi": "10.1038/s41598-018-34851-4",
+      "figure_id": "8",
+      "name": "PMC6219606-f8",
+      "caption": "Figure 8. XRD pattern of specimens ((a) hydrated at 3 days; (b) hydrated at 28 days; (c) hydrated at 180 days).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3541/6219606/20355f6bf3f8/41598_2018_34851_Fig8_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6219606/",
+      "source_html_sha256": "9b68117bd22a07959d2fb9511a163d4601df69164c916f6d6c365aaf1b3b5baa",
+      "image": "PMC6219606-f8.jpg",
+      "image_sha256": "79b5a77dbe3575232bd30e2e72d64c6dd210e22270d2677ee2f5dabfceced1b5",
+      "image_size": [
+        602,
+        1532
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        236,
+        600
+      ],
+      "publisher": "Springer Nature"
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig9",
+      "pmc": "PMC6219606",
+      "doi": "10.1038/s41598-018-34851-4",
+      "figure_id": "9",
+      "name": "PMC6219606-f9",
+      "caption": "Figure 9. TG-DTG digrams ((a) hydrated at 3 days; (b) hydrated at 28 days; (c) hydrated at 180 days).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3541/6219606/fab8593efa73/41598_2018_34851_Fig9_HTML.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6219606/",
+      "source_html_sha256": "9b68117bd22a07959d2fb9511a163d4601df69164c916f6d6c365aaf1b3b5baa",
+      "image": "PMC6219606-f9.jpg",
+      "image_sha256": "e5670e0103389d1e7fa684f8d0264322f81ba9c879122d1582397fc41108a6fe",
+      "image_size": [
+        609,
+        1532
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        239,
+        600
+      ],
+      "publisher": "Springer Nature"
+    },
+    {
+      "id": "10.3390/ma17174218/Fig7",
+      "pmc": "PMC11395811",
+      "doi": "10.3390/ma17174218",
+      "figure_id": "7",
+      "name": "PMC11395811-f7",
+      "caption": "Figure 7. XRD patterns of the selected pastes at (a) 1 d, (b) 3 d, (c) 7 d and (d) 28 d.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0488/11395811/21af17b7ea06/materials-17-04218-g007.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395811/",
+      "source_html_sha256": "7d3c621c88ec7f3ab2faab87096261fc48699af1b1ce7abc83263166194c46e6",
+      "image": "PMC11395811-f7.jpg",
+      "image_sha256": "39a202d7ff30ce698eca1e5aef0df0acd1d79e3a76e4ca4e884d51cb4903bc82",
+      "image_size": [
+        724,
+        653
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        451
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "id": "10.3390/ma17174218/Fig8",
+      "pmc": "PMC11395811",
+      "doi": "10.3390/ma17174218",
+      "figure_id": "8",
+      "name": "PMC11395811-f8",
+      "caption": "Figure 8. TG−DTG curves of selected pastes at (a) 3 d, (b) 7 d and (c) 28 d.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0488/11395811/bac38421787d/materials-17-04218-g008.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395811/",
+      "source_html_sha256": "7d3c621c88ec7f3ab2faab87096261fc48699af1b1ce7abc83263166194c46e6",
+      "image": "PMC11395811-f8.jpg",
+      "image_sha256": "35fd741ca54da91ece411207c60f944a330151228736629105e910c78b4572c3",
+      "image_size": [
+        718,
+        526
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        366
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig5",
+      "pmc": "PMC12029452",
+      "doi": "10.3390/molecules30081725",
+      "figure_id": "5",
+      "name": "PMC12029452-f5",
+      "caption": "Figure 5. SEM observations of the raw CGC and thermally treated CGC samples ((A,B): raw coal gangue; (C): 300 °C; (D): 500 °C; (E): 700 °C; (F): 900 °C).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/73d2/12029452/c419b50af473/molecules-30-01725-g005.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12029452/",
+      "source_html_sha256": "edbf4b48d57e24caba534887009743a2e790b8e25c2772390b00f8edb759ae13",
+      "image": "PMC12029452-f5.jpg",
+      "image_sha256": "fbe95fd23088bcd73b9bd849c1dd89fafb71cafa318eb60b3209374848af0855",
+      "image_size": [
+        708,
+        317
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        224
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig10",
+      "pmc": "PMC12029452",
+      "doi": "10.3390/molecules30081725",
+      "figure_id": "10",
+      "name": "PMC12029452-f10",
+      "caption": "Figure 10. SEM observations of C-S-H and M-S-H ((A), (B), and (C): C-S-H synthesized from CGA, CGB, and CGC, respectively; (D), (E), and (F): M-S-H synthesized from CGA, CGB, and CGC, respectively).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/73d2/12029452/833ed6dd8dcc/molecules-30-01725-g010.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12029452/",
+      "source_html_sha256": "edbf4b48d57e24caba534887009743a2e790b8e25c2772390b00f8edb759ae13",
+      "image": "PMC12029452-f10.jpg",
+      "image_sha256": "af5ba53e3adc69e6b8e57bdfb03d8437092060dc402b82f727d3fc47dbdb9d45",
+      "image_size": [
+        748,
+        334
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        223
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig6",
+      "pmc": "PMC11845027",
+      "doi": "10.1371/journal.pone.0314277",
+      "figure_id": "6",
+      "name": "PMC11845027-f6",
+      "caption": "Figure 6. Relationship between SCMs and compressive strength (water immersion); (a)FA; (b)CWP.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1c4c/11845027/4e33ce55fa76/pone.0314277.g006.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845027/",
+      "source_html_sha256": "e49fe9f342f5278ba99386cfc0672170d2d93c4bb40792c5c896beeef7bf1141",
+      "image": "PMC11845027-f6.jpg",
+      "image_sha256": "74de78b1681db94db2b02bd465943754540efe3aa6843c104910c4b5545fb3d8",
+      "image_size": [
+        643,
+        316
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        246
+      ],
+      "publisher": "PLOS"
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig9",
+      "pmc": "PMC11845027",
+      "doi": "10.1371/journal.pone.0314277",
+      "figure_id": "9",
+      "name": "PMC11845027-f9",
+      "caption": "Figure 9. Fitting of mass change rate in 7 days; (a) Internalized studentized residual plot; (b) External studentized residual Plot; (c) Distribution plot of predicted values and actual values.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1c4c/11845027/fd951146f9b9/pone.0314277.g009.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845027/",
+      "source_html_sha256": "e49fe9f342f5278ba99386cfc0672170d2d93c4bb40792c5c896beeef7bf1141",
+      "image": "PMC11845027-f9.jpg",
+      "image_sha256": "4c2a7ee7a44a9574ac0ddc63ce456b516ed186ae0c0aaa1454b915d959480b0f",
+      "image_size": [
+        640,
+        681
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        532
+      ],
+      "publisher": "PLOS"
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig13",
+      "pmc": "PMC11845027",
+      "doi": "10.1371/journal.pone.0314277",
+      "figure_id": "13",
+      "name": "PMC11845027-f13",
+      "caption": "Figure 13. Response surface of BC factor interaction for 28 days of curing; (a) Surface Plots of AB; (b) Contour Plots of AB; (c) Surface Plots of BC; (d) Contour Plots of BC.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1c4c/11845027/36de738cf160/pone.0314277.g013.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845027/",
+      "source_html_sha256": "e49fe9f342f5278ba99386cfc0672170d2d93c4bb40792c5c896beeef7bf1141",
+      "image": "PMC11845027-f13.jpg",
+      "image_sha256": "ea476deaa363bcb57d7879d1238bf519077bc8758f4ec35d109b245dee2aad13",
+      "image_size": [
+        649,
+        585
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        451
+      ],
+      "publisher": "PLOS"
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig14",
+      "pmc": "PMC11845027",
+      "doi": "10.1371/journal.pone.0314277",
+      "figure_id": "14",
+      "name": "PMC11845027-f14",
+      "caption": "Figure 14. SEM diagram of sulfate erosion of substrate after curing for 7 days; (a) A 30% B 33.838% C 0.53; (b) A 30% B 33.838% C 0.38(optimal proportion).",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1c4c/11845027/bccf6a20ca25/pone.0314277.g014.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845027/",
+      "source_html_sha256": "e49fe9f342f5278ba99386cfc0672170d2d93c4bb40792c5c896beeef7bf1141",
+      "image": "PMC11845027-f14.jpg",
+      "image_sha256": "1167b33ecefbac9788c8955c886f37abba9276bec29c7145c5d81f1d996ed1ae",
+      "image_size": [
+        662,
+        899
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        442,
+        600
+      ],
+      "publisher": "PLOS"
+    },
+    {
+      "id": "10.3390/ma19020389/Fig10",
+      "pmc": "PMC12843286",
+      "doi": "10.3390/ma19020389",
+      "figure_id": "10",
+      "name": "PMC12843286-f10",
+      "caption": "Figure 10. EDS spectra of different fibers after doping: (a) BF, (b) GF, (c) PVA, and (d) SF.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d311/12843286/979f12a96979/materials-19-00389-g010.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12843286/",
+      "source_html_sha256": "235e9b61e424739feef7533275653ac241355e52ba7bb2cf9d60797320b5a2bc",
+      "image": "PMC12843286-f10.jpg",
+      "image_sha256": "b47a06b8c2abd4a4b371b3c99c2e8e25693190232b6325e59e52c460349d3b6d",
+      "image_size": [
+        760,
+        298
+      ],
+      "source_format": "JPEG",
+      "review_size": [
+        500,
+        196
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "id": "10.1371/journal.pone.0327351/Fig19",
+      "pmc": "PMC12262880",
+      "doi": "10.1371/journal.pone.0327351",
+      "figure_id": "19",
+      "name": "PMC12262880-f19",
+      "caption": "Fig 19. XRD spectrum analysis.",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/da8b/12262880/004c587c57b8/pone.0327351.g019.jpg",
+      "license": "CC BY 4.0",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12262880/",
+      "source_html_sha256": "d02507101ea0647baad742f61991c4df5ea62dda517316dda6311652b65e0a08",
+      "image": "PMC12262880-f19.jpg",
+      "image_sha256": "6789d81db81cc717b1a256719adcf3b376bb682808dd6a61d02c91181a67f3f3",
+      "image_size": [
+        720,
+        265
+      ],
+      "review_size": [
+        450,
+        166
+      ],
+      "source_format": "JPEG",
+      "publisher": "PLOS"
+    }
+  ]
+}
