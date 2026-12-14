@@ -75,3 +75,11 @@ Outputs: `reconstructed.pptx` (native polygon shapes and text boxes), `reconstru
 Upstream references: [Fig2Slide](https://github.com/Yutao-Yang/fig2slide) (Apache-2.0), [Image-to-PPT](https://github.com/7zSun/Image-to-PPT) (Apache-2.0), [VTracer](https://github.com/visioncortex/vtracer) (MIT). This repository currently links to these projects but does not redistribute their code.
 
 See [ROADMAP.md](ROADMAP.md) for acceptance gates. See [skills/figure-rebuilt/SKILL.md](skills/figure-rebuilt/SKILL.md) for agent behavior.
+
+## Automatic figure inventory (V0.2 experimental)
+
+```bash
+python skills/figure-rebuilt/scripts/figure_inventory.py paper.pdf --output inventory.json
+```
+
+Generates candidate captions, reference lines, native geometry and visible-ink-refined figure regions. Outputs are proposals, not certified figure identities. See [benchmark results](benchmarks/README.md) for the pinned two-paper regression set, acceptance gates and known limits.
