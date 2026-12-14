@@ -1,0 +1,633 @@
+[
+  {
+    "name": "PMC6219606-f4",
+    "id": "10.1038/s41598-018-34851-4/Fig4",
+    "page": 4,
+    "pdf_sha256": "64b979c55b10e6fcf2b3ebde557df3cdf902593db163cc0e0f7801b64ab380cc",
+    "pdf_bbox_pt": [
+      155.63796997,
+      46.499817389999976,
+      551.63796997,
+      390.17981005999997
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1650,
+      1432
+    ],
+    "jpeg_size": [
+      660,
+      573
+    ],
+    "jpeg_sha256": "f0bceb1b392c5d9e95976358df7def09c1a31f6d7e165c89be7a8e7ff25494f7",
+    "pdf_crop_sha256": "acfb71fd82a728ed9cec689a85ad4f4d9026d885b4c60c2b47242edea293db08",
+    "native_chars": [],
+    "correlation_before": 0.8959261994752835,
+    "correlation_after": 0.975094097181364,
+    "warp": [
+      [
+        1.0011757612228394,
+        -7.145235485950252e-06,
+        0.01454159151762724
+      ],
+      [
+        -6.420408453777782e-07,
+        1.0006903409957886,
+        0.11373919993638992
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC6219606-f5",
+    "id": "10.1038/s41598-018-34851-4/Fig5",
+    "page": 5,
+    "pdf_sha256": "64b979c55b10e6fcf2b3ebde557df3cdf902593db163cc0e0f7801b64ab380cc",
+    "pdf_bbox_pt": [
+      155.63800048,
+      46.49978687999999,
+      551.63800048,
+      213.77978565
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1650,
+      697
+    ],
+    "jpeg_size": [
+      660,
+      279
+    ],
+    "jpeg_sha256": "56a106720bb0e484eaf97236267ffd2759a26523b221b2addc4748f822da2b32",
+    "pdf_crop_sha256": "70d958d91009eda5f489a3fc89d57593f0a89ad949616b9604d04746e0ea160f",
+    "native_chars": [],
+    "correlation_before": 0.8347785424785925,
+    "correlation_after": 0.9544593422100406,
+    "warp": [
+      [
+        1.001163125038147,
+        -1.8406766685075127e-05,
+        0.024102982133626938
+      ],
+      [
+        -1.738896025926806e-05,
+        1.0012948513031006,
+        0.1362994760274887
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC6219606-f7",
+    "id": "10.1038/s41598-018-34851-4/Fig7",
+    "page": 6,
+    "pdf_sha256": "64b979c55b10e6fcf2b3ebde557df3cdf902593db163cc0e0f7801b64ab380cc",
+    "pdf_bbox_pt": [
+      155.63800048,
+      46.49981739999987,
+      479.63800047999996,
+      309.77981616999995
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1350,
+      1097
+    ],
+    "jpeg_size": [
+      675,
+      549
+    ],
+    "jpeg_sha256": "d17920f81223e214f79d78ce2b6815cfd2a4564bab30a588f358f9334fe9c02a",
+    "pdf_crop_sha256": "80745df116878556c6f617783a696619b0bb91a9d97324ad4b0b88a6585d7edb",
+    "native_chars": [],
+    "correlation_before": 0.9472721433506344,
+    "correlation_after": 0.9905427722258972,
+    "warp": [
+      [
+        1.001470923423767,
+        3.371019829501165e-06,
+        0.003962737508118153
+      ],
+      [
+        -4.6145451051415876e-06,
+        1.000907063484192,
+        0.13274016976356506
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC6219606-f8",
+    "id": "10.1038/s41598-018-34851-4/Fig8",
+    "page": 7,
+    "pdf_sha256": "64b979c55b10e6fcf2b3ebde557df3cdf902593db163cc0e0f7801b64ab380cc",
+    "pdf_bbox_pt": [
+      155.63800048,
+      46.49980212999992,
+      372.47799681,
+      598.49980213
+    ],
+    "objects": 1,
+    "native_dpi": 300.2,
+    "render_dpi": 300,
+    "pdf_size": [
+      903,
+      2300
+    ],
+    "jpeg_size": [
+      602,
+      1532
+    ],
+    "jpeg_sha256": "79b5a77dbe3575232bd30e2e72d64c6dd210e22270d2677ee2f5dabfceced1b5",
+    "pdf_crop_sha256": "44fec06043999446c588976bb4d1a6bce2c3c9066b13227b240abd83580c458b",
+    "native_chars": [],
+    "correlation_before": 0.8192863017989052,
+    "correlation_after": 0.9900099076977786,
+    "warp": [
+      [
+        1.0022450685501099,
+        1.3954734185972484e-06,
+        -0.0022661196999251842
+      ],
+      [
+        4.026293481729226e-06,
+        1.0004338026046753,
+        0.16839702427387238
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC6219606-f9",
+    "id": "10.1038/s41598-018-34851-4/Fig9",
+    "page": 8,
+    "pdf_sha256": "64b979c55b10e6fcf2b3ebde557df3cdf902593db163cc0e0f7801b64ab380cc",
+    "pdf_bbox_pt": [
+      155.63800048,
+      45.708847539999965,
+      374.99800109,
+      597.70884754
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      914,
+      2300
+    ],
+    "jpeg_size": [
+      609,
+      1532
+    ],
+    "jpeg_sha256": "e5670e0103389d1e7fa684f8d0264322f81ba9c879122d1582397fc41108a6fe",
+    "pdf_crop_sha256": "ed8f0d272cba17edaa6cb01eb35a8fc9d44d4c33acb6185e4743167d87f2a2df",
+    "native_chars": [],
+    "correlation_before": 0.8959169103398059,
+    "correlation_after": 0.987011702536294,
+    "warp": [
+      [
+        1.0010980367660522,
+        9.025245049087971e-07,
+        0.005337993148714304
+      ],
+      [
+        3.040219098693342e-06,
+        1.000443696975708,
+        0.15909475088119507
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11395811-f7",
+    "id": "10.3390/ma17174218/Fig7",
+    "page": 9,
+    "pdf_sha256": "06b8d1ce62aa6fae11512434ea0983d7b9a68b6f1cb268032090c405a193dd7a",
+    "pdf_bbox_pt": [
+      167.9,
+      91.28999999999996,
+      550.53,
+      438.59
+    ],
+    "objects": 1,
+    "native_dpi": 222.8,
+    "render_dpi": 300,
+    "pdf_size": [
+      1594,
+      1447
+    ],
+    "jpeg_size": [
+      724,
+      653
+    ],
+    "jpeg_sha256": "39a202d7ff30ce698eca1e5aef0df0acd1d79e3a76e4ca4e884d51cb4903bc82",
+    "pdf_crop_sha256": "1800faa566d2e87149c649043dd97bccc6cd68b34c0903b4361acd384dcbf78b",
+    "native_chars": [],
+    "correlation_before": 0.24246697973554013,
+    "correlation_after": 0.9750683285670549,
+    "warp": [
+      [
+        1.023521900177002,
+        -4.367447672848357e-06,
+        -9.696306228637695
+      ],
+      [
+        -1.7280239262618124e-05,
+        1.0160990953445435,
+        -5.29291296005249
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11395811-f8",
+    "id": "10.3390/ma17174218/Fig8",
+    "page": 10,
+    "pdf_sha256": "06b8d1ce62aa6fae11512434ea0983d7b9a68b6f1cb268032090c405a193dd7a",
+    "pdf_bbox_pt": [
+      167.9,
+      91.28996948199995,
+      550.51,
+      369.53999999999996
+    ],
+    "objects": 1,
+    "native_dpi": 220.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1594,
+      1159
+    ],
+    "jpeg_size": [
+      718,
+      526
+    ],
+    "jpeg_sha256": "35fd741ca54da91ece411207c60f944a330151228736629105e910c78b4572c3",
+    "pdf_crop_sha256": "767ff859dbf068338ff953a4028dc5c0df52561358bf48cbd54589a5d4e268fa",
+    "native_chars": [],
+    "correlation_before": 0.285200783497084,
+    "correlation_after": 0.9822938168173845,
+    "warp": [
+      [
+        1.0150115489959717,
+        9.495290669292444e-07,
+        -2.1726741790771484
+      ],
+      [
+        -1.1478881788207218e-05,
+        1.0213525295257568,
+        -4.304924011230469
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC12029452-f5",
+    "id": "10.3390/molecules30081725/Fig5",
+    "page": 7,
+    "pdf_sha256": "6b5f3b4eca4883d5fd2f839b7f795bb704911bf79a02efda0f723abf17bc5df2",
+    "pdf_bbox_pt": [
+      166.44,
+      130.32000000000005,
+      486.035,
+      272.70000000000005
+    ],
+    "objects": 18,
+    "native_dpi": 599.9,
+    "render_dpi": 600,
+    "pdf_size": [
+      2663,
+      1186
+    ],
+    "jpeg_size": [
+      708,
+      317
+    ],
+    "jpeg_sha256": "fbe95fd23088bcd73b9bd849c1dd89fafb71cafa318eb60b3209374848af0855",
+    "pdf_crop_sha256": "0cedacbcdf2b80e7d94476dd6560f9811151fa798298d7c06a5e09d079f6652d",
+    "native_chars": [
+      {
+        "text": " ",
+        "x0": 485.94,
+        "top": 265.3017,
+        "x1": 486.035,
+        "bottom": 272.70000000000005
+      }
+    ],
+    "correlation_before": 0.6231628778824028,
+    "correlation_after": 0.9928267643642615,
+    "warp": [
+      [
+        0.9892497062683105,
+        2.0634995962609537e-05,
+        -3.3036229610443115
+      ],
+      [
+        -6.098213998484425e-05,
+        0.9883441925048828,
+        0.10612228512763977
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC12029452-f10",
+    "id": "10.3390/molecules30081725/Fig10",
+    "page": 11,
+    "pdf_sha256": "6b5f3b4eca4883d5fd2f839b7f795bb704911bf79a02efda0f723abf17bc5df2",
+    "pdf_bbox_pt": [
+      166.44,
+      474.47999999999996,
+      505.51,
+      628.14
+    ],
+    "objects": 19,
+    "native_dpi": 600.1,
+    "render_dpi": 600,
+    "pdf_size": [
+      2826,
+      1280
+    ],
+    "jpeg_size": [
+      748,
+      334
+    ],
+    "jpeg_sha256": "af5ba53e3adc69e6b8e57bdfb03d8437092060dc402b82f727d3fc47dbdb9d45",
+    "pdf_crop_sha256": "b93bab22ab865599760f833440ec106c1dc707695d63f7bd66d3f3433668cb19",
+    "native_chars": [
+      {
+        "text": " ",
+        "x0": 505.4399,
+        "top": 619.5477000000001,
+        "x1": 505.51,
+        "bottom": 628.14
+      }
+    ],
+    "correlation_before": 0.6533472688806111,
+    "correlation_after": 0.996852115938412,
+    "warp": [
+      [
+        0.9849907755851746,
+        -7.291130714293104e-06,
+        7.7368011474609375
+      ],
+      [
+        4.867962343269028e-05,
+        0.9693487882614136,
+        1.1246875524520874
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11845027-f6",
+    "id": "10.1371/journal.pone.0314277/Fig6",
+    "page": 10,
+    "pdf_sha256": "9583bc64d06d73f49042b12c057b0ff4f01b87cded3b266956fdd12c2a761085",
+    "pdf_bbox_pt": [
+      190.091,
+      493.909,
+      576.0,
+      683.263
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1607,
+      788
+    ],
+    "jpeg_size": [
+      643,
+      316
+    ],
+    "jpeg_sha256": "74de78b1681db94db2b02bd465943754540efe3aa6843c104910c4b5545fb3d8",
+    "pdf_crop_sha256": "74c526b733fdf5ee89e351fa89884e329e53bf4793efe19eeed702da951aabde",
+    "native_chars": [],
+    "correlation_before": 0.7661328558860894,
+    "correlation_after": 0.9626987879943985,
+    "warp": [
+      [
+        1.0006954669952393,
+        -0.00011477262887638062,
+        0.012355213053524494
+      ],
+      [
+        2.5775652829906903e-05,
+        1.0024445056915283,
+        0.42708924412727356
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11845027-f9",
+    "id": "10.1371/journal.pone.0314277/Fig9",
+    "page": 16,
+    "pdf_sha256": "9583bc64d06d73f49042b12c057b0ff4f01b87cded3b266956fdd12c2a761085",
+    "pdf_bbox_pt": [
+      191.509,
+      78.00900000000001,
+      575.944,
+      487.162
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1601,
+      1704
+    ],
+    "jpeg_size": [
+      640,
+      681
+    ],
+    "jpeg_sha256": "4c2a7ee7a44a9574ac0ddc63ce456b516ed186ae0c0aaa1454b915d959480b0f",
+    "pdf_crop_sha256": "0f9d2d84057f9186f7ca6b002b79274ef0940a6cb1f7c6e9b00c789a26377025",
+    "native_chars": [],
+    "correlation_before": 0.883223927137166,
+    "correlation_after": 0.9734596234954066,
+    "warp": [
+      [
+        1.0012545585632324,
+        -1.2531949096228345e-06,
+        0.007629403844475746
+      ],
+      [
+        5.993806917103939e-05,
+        1.0011928081512451,
+        -0.029322372749447823
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11845027-f13",
+    "id": "10.1371/journal.pone.0314277/Fig13",
+    "page": 19,
+    "pdf_sha256": "9583bc64d06d73f49042b12c057b0ff4f01b87cded3b266956fdd12c2a761085",
+    "pdf_bbox_pt": [
+      186.236,
+      322.129,
+      575.943,
+      673.682
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1623,
+      1464
+    ],
+    "jpeg_size": [
+      649,
+      585
+    ],
+    "jpeg_sha256": "ea476deaa363bcb57d7879d1238bf519077bc8758f4ec35d109b245dee2aad13",
+    "pdf_crop_sha256": "9d28d006ae1f1c1e1713b9f9fd411d6070cf71062fe0e6c7ad58b9aad2bdc771",
+    "native_chars": [],
+    "correlation_before": 0.963462583436133,
+    "correlation_after": 0.9928512696026194,
+    "warp": [
+      [
+        1.0012092590332031,
+        8.712165254110005e-06,
+        0.0056966631673276424
+      ],
+      [
+        -3.7581157812383026e-06,
+        1.0013818740844727,
+        -0.006088553927838802
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC11845027-f14",
+    "id": "10.1371/journal.pone.0314277/Fig14",
+    "page": 20,
+    "pdf_sha256": "9583bc64d06d73f49042b12c057b0ff4f01b87cded3b266956fdd12c2a761085",
+    "pdf_bbox_pt": [
+      178.299,
+      78.00900000000001,
+      575.943,
+      618.009
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1656,
+      2250
+    ],
+    "jpeg_size": [
+      662,
+      899
+    ],
+    "jpeg_sha256": "1167b33ecefbac9788c8955c886f37abba9276bec29c7145c5d81f1d996ed1ae",
+    "pdf_crop_sha256": "56b256a4bdee33e58e22e6002645ae9554fc427a0a60067cedd819c3d4c8fa4a",
+    "native_chars": [],
+    "correlation_before": 0.9801603228867284,
+    "correlation_after": 0.9912235151489746,
+    "warp": [
+      [
+        1.0012295246124268,
+        -1.2378370684018591e-06,
+        -0.011197810992598534
+      ],
+      [
+        -1.708150375634432e-05,
+        1.0004841089248657,
+        0.0005487928865477443
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC12843286-f10",
+    "id": "10.3390/ma19020389/Fig10",
+    "page": 11,
+    "pdf_sha256": "f66bd80ba5d476ec656ffba094c17b69f60987850922b92a5f61075a1a16c96c",
+    "pdf_bbox_pt": [
+      49.2,
+      580.0799999999999,
+      545.76,
+      771.6
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      2069,
+      798
+    ],
+    "jpeg_size": [
+      760,
+      298
+    ],
+    "jpeg_sha256": "b47a06b8c2abd4a4b371b3c99c2e8e25693190232b6325e59e52c460349d3b6d",
+    "pdf_crop_sha256": "dd6eaa8c5d284073b92553fbea5bec5e2e6b299dd40b99ce2bdce9bae4a4989b",
+    "native_chars": [],
+    "correlation_before": 0.8167787774981176,
+    "correlation_after": 0.9388241814342413,
+    "warp": [
+      [
+        1.0106698274612427,
+        4.076416007592343e-05,
+        -4.194468021392822
+      ],
+      [
+        -1.0908975127676968e-05,
+        1.0292493104934692,
+        -3.898569345474243
+      ]
+    ],
+    "alignment_verified": true
+  },
+  {
+    "name": "PMC12262880-f19",
+    "id": "10.1371/journal.pone.0327351/Fig19",
+    "page": 21,
+    "pdf_sha256": "1519ab90f24d06cb50a991ccb365910c2a647ab3153120aa77af32330b851717",
+    "pdf_bbox_pt": [
+      36.0,
+      97.32958989999997,
+      467.9999903,
+      256.20958629999996
+    ],
+    "objects": 1,
+    "native_dpi": 300.0,
+    "render_dpi": 300,
+    "pdf_size": [
+      1799,
+      661
+    ],
+    "jpeg_size": [
+      720,
+      265
+    ],
+    "jpeg_sha256": "6789d81db81cc717b1a256719adcf3b376bb682808dd6a61d02c91181a67f3f3",
+    "pdf_crop_sha256": "2669e0eb87f77effe365ade6eb7fa311fe7c9e4a4ffc5209c4cc8a5f568add45",
+    "native_chars": [],
+    "correlation_before": 0.9047588052859205,
+    "correlation_after": 0.9863278913291791,
+    "warp": [
+      [
+        1.0005723237991333,
+        -7.921156793599948e-06,
+        0.005823321640491486
+      ],
+      [
+        5.73828720007441e-06,
+        1.0030418634414673,
+        -0.0019335683900862932
+      ]
+    ],
+    "alignment_verified": true
+  }
+]
