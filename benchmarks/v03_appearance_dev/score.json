@@ -1,0 +1,255 @@
+{
+  "labels": 35,
+  "spatial_priorities": 35,
+  "incorrect_priorities": 0,
+  "unresolved": 0,
+  "min_iou": 0.6533333333333333,
+  "all_review_only": true,
+  "rows": [
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.9603008849557516,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.8990745554746781,
+      "pool_iou": 0.9424233743912848
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "label": "c",
+      "priority_count": 1,
+      "priority_iou": 0.9285714285714286,
+      "pool_iou": 0.9285714285714286
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig3",
+      "label": "d",
+      "priority_count": 1,
+      "priority_iou": 0.8860738084768108,
+      "pool_iou": 0.8860738084768108
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.8571428571428571,
+      "pool_iou": 0.8571428571428571
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.6533333333333333,
+      "pool_iou": 0.6533333333333333
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "label": "c",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.1038/s41598-024-65552-w/Fig22",
+      "label": "d",
+      "priority_count": 1,
+      "priority_iou": 0.9333333333333333,
+      "pool_iou": 0.9333333333333333
+    },
+    {
+      "id": "10.3390/ma18102388/Fig8",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/ma18102388/Fig8",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.9047619047619048,
+      "pool_iou": 0.9047619047619048
+    },
+    {
+      "id": "10.3390/ma18102388/Fig11",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.8854166666666666,
+      "pool_iou": 0.8854166666666666
+    },
+    {
+      "id": "10.3390/ma18102388/Fig11",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/ma16114137/Fig2",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.95,
+      "pool_iou": 0.95
+    },
+    {
+      "id": "10.3390/ma16114137/Fig2",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.9545454545454546,
+      "pool_iou": 0.9545454545454546
+    },
+    {
+      "id": "10.3390/ma16114137/Fig3",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/ma16114137/Fig3",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/ma16114137/Fig7",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.8444444444444444,
+      "pool_iou": 0.8444444444444444
+    },
+    {
+      "id": "10.3390/ma16114137/Fig7",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.9444444444444444,
+      "pool_iou": 0.9444444444444444
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.9104166666666667,
+      "pool_iou": 0.9104166666666667
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.9047619047619048,
+      "pool_iou": 0.9047619047619048
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "c",
+      "priority_count": 1,
+      "priority_iou": 0.865424430641822,
+      "pool_iou": 0.865424430641822
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "d",
+      "priority_count": 1,
+      "priority_iou": 0.9523809523809523,
+      "pool_iou": 0.9523809523809523
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "e",
+      "priority_count": 1,
+      "priority_iou": 0.8947368421052632,
+      "pool_iou": 0.8947368421052632
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "f",
+      "priority_count": 1,
+      "priority_iou": 0.8616780045351474,
+      "pool_iou": 0.8616780045351474
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "g",
+      "priority_count": 1,
+      "priority_iou": 0.95,
+      "pool_iou": 0.95
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "h",
+      "priority_count": 1,
+      "priority_iou": 0.9047619047619048,
+      "pool_iou": 0.9047619047619048
+    },
+    {
+      "id": "10.3390/ma16114137/Fig11",
+      "label": "i",
+      "priority_count": 1,
+      "priority_iou": 0.9047619047619048,
+      "pool_iou": 0.9047619047619048
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 0.908883826879271,
+      "pool_iou": 0.908883826879271
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 0.8731808731808732,
+      "pool_iou": 0.8731808731808732
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "label": "c",
+      "priority_count": 1,
+      "priority_iou": 0.9444444444444444,
+      "pool_iou": 0.9545454545454546
+    },
+    {
+      "id": "10.3390/polym18141723/Fig12",
+      "label": "d",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "label": "a",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "label": "b",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "label": "c",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    },
+    {
+      "id": "10.3390/polym18141723/Fig14",
+      "label": "d",
+      "priority_count": 1,
+      "priority_iou": 1.0,
+      "pool_iou": 1.0
+    }
+  ]
+}
