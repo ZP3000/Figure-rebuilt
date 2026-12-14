@@ -140,6 +140,7 @@ def resolve_legend(entry,subject,graph):
         conflicts.append("legend_caption_origin_conflict")
     has_style=entry.get("series_style_evidence") is not None
     if not has_style:conflicts.append("unresolved_series_style")
+    if entry.get("competing_grid_readings") or entry.get("text_conflict"):conflicts.append("competing_legend_readings")
     if sid is None and not duration and origin=="unspecified":conflicts.append("unresolved_legend_identity")
     return dict(literal=value,specimen_id=sid,recipe_edge_ids=[e["id"] for e in recipe_edges],
                 duration_candidates=duration,duration_role="legend_duration_not_verified_curing_age",
@@ -178,7 +179,13 @@ def run_prepared(index,number,im,sha,binding,native=None):
         box=check_box(region["bbox_px"],im.size)
         rid=ev.add("shared_region_candidate",box,region)
         words=[ev.add("shared_region_text_ocr",line["bbox_px"],line) for line in ocr_lines(im,box)]
-        shared.append(dict(region_evidence_id=rid,text_evidence_ids=words,
+        from shared_legend import band_entries
+        band=[]
+        for item in band_entries(im,box):
+            ids=[ev.add("shared_legend_text",item["text_evidence"]["bbox_px"],item["text_evidence"]),
+                 ev.add("shared_legend_swatch_texture",item["swatch_bbox_px"],item["texture"])]
+            band.append(dict(item,visual_evidence_ids=ids))
+        shared.append(dict(region_evidence_id=rid,text_evidence_ids=words,legend_candidates=band,
                            scope="figure_shared_candidate",ownership="unresolved",status="review_required"))
     for p in panels:
         box=check_box(p["bbox_px"],im.size);label=p["label"]
@@ -186,7 +193,7 @@ def run_prepared(index,number,im,sha,binding,native=None):
         s=subj.get(label)
         if s is None:
             results.append(dict(label=label,panel_evidence_id=panel_ev,status="review_required",reason="no_literal_caption_subject"));continue
-        plot=inspect_plot(im,box)
+        plot=inspect_plot(im,box,native)
         # Preserve all axes and swatches, with exact source pixel evidence.
         axis_ids=[]
         for a in plot["axes"]:
@@ -195,6 +202,11 @@ def run_prepared(index,number,im,sha,binding,native=None):
         for entry in plot["legend_entries"]:
             ee=[ev.add("legend_text_ocr",entry["text_evidence"]["bbox_px"],entry["text_evidence"]),
                 ev.add("legend_swatch",entry["swatch"]["bbox_px"],entry["swatch"])]
+            for obs in entry.get("local_text_observations",[]):
+                ee.append(ev.add("legend_local_text_observation",obs["bbox_px"],obs))
+            for competing in entry.get("competing_grid_readings",[]):
+                for obs in competing.get("local_text_observations",[]):
+                    ee.append(ev.add("legend_competing_text_observation",obs["bbox_px"],obs))
             if entry.get("series_style_evidence"):
                 ee.append(ev.add("plot_style_support",entry["series_style_evidence"]["bbox_px"],entry["series_style_evidence"]))
             v=resolve_legend(entry,s,graph);v["visual_evidence_ids"]=ee
@@ -213,6 +225,20 @@ def run_prepared(index,number,im,sha,binding,native=None):
                 categories.append(dict(literal=code,specimen_id=sid,recipe_edge_ids=[e["id"] for e in recipes],
                     visual_evidence_id=ev.add("x_band_specimen_ocr",word["bbox_px"],word),
                     status="review_required",reason="exact_text_match_not_verified_category_or_series"))
+        # Additional rotated x-band observations are kept separate from
+        # category membership until geometry and style are corroborated.
+        slanted=[]
+        if len(plot["frame_candidates"])==1:
+            from shared_legend import slanted_categories
+            x,y,z,t=plot["frame_candidates"][0]["bbox_px"]
+            codes={n["code"]:n["id"] for n in graph["nodes"] if n["kind"]=="Specimen"}
+            if box[3]-t>=8:
+                for obs in slanted_categories(im,[x,t,z,box[3]],codes):
+                    code=obs["specimen_code"];sid=codes[code]
+                    slanted.append(dict(literal=obs["text"],specimen_code=code,specimen_id=sid,
+                        recipe_edge_ids=[e["id"] for e in text_edges(graph,sid,"defined_in_table")],
+                        visual_evidence_id=ev.add("slanted_x_band_specimen_ocr",obs["bbox_px"],obs),
+                        status="review_required",reason="rotated_text_candidate_not_verified_category"))
         m=resolve_measurement(s,plot["axes"])
         # A panel with incomplete or ambiguous plot segmentation cannot be
         # scientifically accepted; all statuses are candidate-level only.
@@ -226,14 +252,19 @@ def run_prepared(index,number,im,sha,binding,native=None):
         from series_semantics import build_series,category_memberships
         series=build_series(im,plot,legends,s,graph,m,ev,panel_ev,cap,axis_ids)
         memberships=category_memberships(series,categories,plot,graph,ev)
+        from bar_texture import category_links
+        shared_matches=[]
+        bands=[b["legend_candidates"] for b in shared if b.get("legend_candidates")]
+        if len(bands)==1:
+            shared_matches=category_links(im,plot,bands[0],slanted,s,graph,m,ev,axis_ids)
         te=text_edges(graph,s["subject_id"],"measurement_candidate")
         text_ids=sorted({e for t in te for e in t["evidence_ids"]})
         results.append(dict(label=label,subject_id=s["subject_id"],panel_evidence_id=panel_ev,
                             measurement=m,measurement_text_evidence_ids=text_ids,
-                            axis_evidence_ids=axis_ids,plot=plot,legend_associations=legends,x_band_specimen_candidates=categories,series_candidates=series,category_memberships=memberships,
+                            axis_evidence_ids=axis_ids,plot=plot,legend_associations=legends,x_band_specimen_candidates=categories,series_candidates=series,category_memberships=memberships,slanted_category_candidates=slanted,shared_texture_memberships=shared_matches,
                             status="review_required",downstream_eligible=False))
     ev.verify()
-    result=dict(schema_version="0.3-rc2",doi=index.doi,figure_id=number,source_sha256=index.sha256,
+    result=dict(schema_version="0.3-alpha2-dev",doi=index.doi,figure_id=number,source_sha256=index.sha256,
                 image_sha256=sha,image_size=list(im.size),asset_binding=binding,text_graph=graph,
                 geometry=geometry,panels=results,shared_region_evidence=shared,visual_evidence=sorted(ev.rows.values(),key=lambda r:r["id"]),
                 warnings=warnings,status="review_required",downstream_eligible=False,numeric_data_extracted=False,
@@ -259,7 +290,7 @@ def validate_report(r):
     for region in r.get("shared_region_evidence",[]):
         rid=region["region_evidence_id"]
         if rid not in vs or vs[rid]["kind"]!="shared_region_candidate":raise ValueError("missing shared evidence")
-        for id in region["text_evidence_ids"]:
+        for id in region["text_evidence_ids"]+[id for v in region.get("legend_candidates",[]) for id in v["visual_evidence_ids"]]:
             if id not in vs or not contains(vs[rid]["bbox_px"],vs[id]["bbox_px"]):raise ValueError("shared OCR outside region")
     for p in r["panels"]:
         if p["panel_evidence_id"] not in vs or vs[p["panel_evidence_id"]]["kind"]!="panel_crop_candidate":raise ValueError("missing panel evidence")
@@ -284,6 +315,22 @@ def validate_report(r):
                 if first["source"]!=sid or first["kind"]!="defined_as_variant" or second["source"]!=first["target"] or second["kind"]!="variant_base_specimen":raise ValueError("variant chain mismatch")
                 if any(id not in edges or edges[id]["source"]!=second["target"] or edges[id]["kind"]!="defined_in_table" for id in bi):raise ValueError("base recipe mismatch")
             elif bi:raise ValueError("base recipe without variant definition")
+        for v in p.get("slanted_category_candidates",[]):
+            sid=v["specimen_id"];id=v["visual_evidence_id"]
+            if sid not in nodes or nodes[sid].get("code")!=v["specimen_code"]:raise ValueError("slanted specimen mismatch")
+            if any(e not in edges or edges[e]["source"]!=sid or edges[e]["kind"]!="defined_in_table" for e in v["recipe_edge_ids"]):raise ValueError("slanted recipe mismatch")
+            if id not in vs or not contains(bounds,vs[id]["bbox_px"]):raise ValueError("slanted evidence outside panel")
+        shared_ids={id for b in r.get("shared_region_evidence",[]) for q in b.get("legend_candidates",[]) for id in q["visual_evidence_ids"]}
+        for v in p.get("shared_texture_memberships",[]):
+            if v["status"]!="review_required" or v["downstream_eligible"] is not False:raise ValueError("invalid shared membership status")
+            sid=v["specimen_id"]
+            if sid not in nodes or nodes[sid].get("code")!=v["specimen_code"]:raise ValueError("shared membership specimen mismatch")
+            if any(e not in edges or edges[e]["source"]!=sid or edges[e]["kind"]!="defined_in_table" for e in v["recipe_edge_ids"]):raise ValueError("shared membership recipe mismatch")
+            if not set(v["text_evidence_ids"])<=ts or not v["shared_legend_evidence_ids"] or not set(v["shared_legend_evidence_ids"])<=shared_ids:raise ValueError("shared membership evidence mismatch")
+            linked=[q for b in r.get("shared_region_evidence",[]) for q in b.get("legend_candidates",[]) if set(q["visual_evidence_ids"])==set(v["shared_legend_evidence_ids"])]
+            if len(linked)!=1 or linked[0]["duration"]!=v["condition_candidate"]:raise ValueError("shared duration mismatch")
+            for id in v["visual_evidence_ids"]:
+                if id not in vs or id not in v["shared_legend_evidence_ids"] and not contains(bounds,vs[id]["bbox_px"]):raise ValueError("shared membership evidence outside panel")
         series_ids={v["series_id"] for v in p.get("series_candidates",[])}
         for m in p.get("category_memberships",[]):
             if m["series_id"] not in series_ids or m["downstream_eligible"] is not False:raise ValueError("invalid category membership")

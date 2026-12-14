@@ -53,6 +53,9 @@ def run_article(path,output,doi=None,dpi=216,figures=None):
             rows.append(dict(figure=n,valid=True,panels=len(r["panels"]),series=len(series),
                  complete_series_candidates=sum(s["complete_candidate"] for s in series),
                  specimen_links=sum(s["specimen_id"] is not None for s in series),
+                 native_legend_candidates=sum(any(o.get("source")=="native_pdf_word_projection" for o in e.get("local_text_observations",[])) for p in r["panels"] for e in p.get("plot",{}).get("legend_entries",[])),
+                 shared_legend_entries=sum(len(b.get("legend_candidates",[])) for b in r["shared_region_evidence"]),
+                 shared_texture_memberships=sum(len(p.get("shared_texture_memberships",[])) for p in r["panels"]),
                  condition_links=sum(s["condition_candidate"] is not None or s.get("variable_condition") is not None for s in series),
                  measurement_candidates=sum(p.get("measurement",{}).get("status")=="corroborated_candidate" for p in r["panels"]),
                  image_sha256=r["image_sha256"],report_sha256=digest((output/("Fig"+n)/"report.json").read_bytes())))

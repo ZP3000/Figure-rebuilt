@@ -37,6 +37,13 @@ def job(args):
                  legend_specimen_mentions=sum(l["specimen_id"] is not None for l in ls),
                  x_band_specimen_candidates=sum(len(p.get("x_band_specimen_candidates",[])) for p in ps),
                  shared_regions=len(r["shared_region_evidence"]),
+                 shared_legend_entries=sum(len(b.get("legend_candidates",[])) for b in r["shared_region_evidence"]),
+                 slanted_category_candidates=sum(len(p.get("slanted_category_candidates",[])) for p in ps),
+                 shared_texture_memberships=sum(len(p.get("shared_texture_memberships",[])) for p in ps),
+                 local_grid_entries=sum(e.get("detection_method")=="aligned_horizontal_stroke_grid" for p in ps for e in p.get("plot",{}).get("legend_entries",[])),
+                 competing_legend_entries=sum(bool(e.get("competing_grid_readings") or e.get("text_conflict")) for p in ps for e in p.get("plot",{}).get("legend_entries",[])),
+                 marker_shape_support=sum(s.get("style_support") is not None and s["style_support"].get("role")=="isolated_marker_shape_candidate" for s in ss),
+                 neutral_style_support=sum(s.get("style_support") is not None and s["style_support"].get("role")=="unique_neutral_stroke_candidate_not_curve_trace" for s in ss),
                  series_candidates=len(ss),series_with_style_support=sum(s["style_support"] is not None for s in ss),
                  series_with_specimen=sum(s["specimen_id"] is not None for s in ss),
                  series_with_condition=sum(s["condition_candidate"] is not None or s["variable_condition"] is not None or s["variant_conditions"] is not None for s in ss),
@@ -67,7 +74,7 @@ def main():
             rows.append(r);print(json.dumps(r,ensure_ascii=False),flush=True)
     ok=[r for r in rows if r["valid"]]
     keys=["expected_labels","labels","panels","subject_matches","axis_evidence","measurement_corroborated",
-          "measurement_conflicts","legend_entries","style_supported","legend_corroborated","legend_specimen_mentions","x_band_specimen_candidates","shared_regions","series_candidates","series_with_style_support","series_with_specimen","series_with_condition","complete_series_candidates","explicit_variant_links","category_memberships","visual_evidence"]
+          "measurement_conflicts","legend_entries","style_supported","legend_corroborated","legend_specimen_mentions","x_band_specimen_candidates","shared_regions","shared_legend_entries","slanted_category_candidates","shared_texture_memberships","local_grid_entries","competing_legend_entries","marker_shape_support","neutral_style_support","series_candidates","series_with_style_support","series_with_specimen","series_with_condition","complete_series_candidates","explicit_variant_links","category_memberships","visual_evidence"]
     report=dict(mode="unassisted_integrated_development_audit",scientific_accuracy_validated=False,
                 strict_v03_accepted=False,figures=len(rows),valid=len(ok),errors=len(rows)-len(ok),
                 figures_with_geometric_priority=sum(r["panels"]>0 for r in ok),

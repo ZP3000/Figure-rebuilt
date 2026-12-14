@@ -22,7 +22,16 @@ def style_support(image,plot,entry):
     """Return separated connected pieces, not a numerical trace.
     Reject diffuse annotation-like marks and color collisions.
     """
-    if not entry.get("series_style_evidence") or entry["swatch"]["style"]["kind"]!="hue":return None
+    if not entry.get("series_style_evidence"):return None
+    if entry["series_style_evidence"].get("role")=="isolated_marker_shape_candidate":
+        from marker_style import marker_support
+        if len(plot["frame_candidates"])!=1:return None
+        return marker_support(image,plot["frame_candidates"][0]["bbox_px"],entry,plot["legend_entries"],plot.get("interior_text",[]))
+    if entry["swatch"]["style"]["kind"]=="neutral":
+        from legend_grid import neutral_support
+        if len(plot["frame_candidates"])!=1:return None
+        return neutral_support(image,plot["frame_candidates"][0]["bbox_px"],entry,plot["legend_entries"],plot.get("interior_text",[]))
+    if entry["swatch"]["style"]["kind"]!="hue":return None
     if len(plot["frame_candidates"])!=1:return None
     x,y,z,t=plot["frame_candidates"][0]["bbox_px"];w,h=z-x,t-y
     rgb=np.asarray(image.convert("RGB"))

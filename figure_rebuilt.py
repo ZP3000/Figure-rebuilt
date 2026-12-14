@@ -5,7 +5,7 @@ import shutil
 import sys
 from pathlib import Path
 
-VERSION = "0.3.0-alpha.1"
+VERSION = "0.3.0-alpha.2"
 SCRIPTS = Path(__file__).resolve().parent / "skills" / "figure-rebuilt" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 

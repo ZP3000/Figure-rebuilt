@@ -29,7 +29,7 @@ jobs:
       - run: python figure_rebuilt.py doctor
       - run: python -m unittest discover -s tests -v
   alpha-release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/release/v0.3.0-alpha.1'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/v0.3.0-alpha.2'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.3.0-alpha.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "V0.3 Alpha 1 — Development preview" --notes-file docs/RELEASE_V0.3_ALPHA.md
+          gh release create v0.3.0-alpha.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "V0.3 Alpha 2 — Development preview" --notes-file docs/RELEASE_V0.3_ALPHA2.md

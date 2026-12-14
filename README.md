@@ -4,6 +4,14 @@
 
 A Python-first, local scientific PDF evidence engine. The runtime must not depend on large language models, generative AI or remote inference services. Original figure evidence, numeric estimates and semantic claims are distinct, and unresolved fields remain unresolved.
 
+## V0.3 Alpha 2 — development preview
+
+See [Alpha 2 release notes](docs/RELEASE_V0.3_ALPHA2.md) and
+[development audit](benchmarks/alpha2_legend/README.md). New capabilities
+include local multi-column legends, native PDF text candidates, rotated
+category labels and review-only shared texture/category associations.
+No scientific acceptance or numerical extraction is implied.
+
 ## V0.3 Alpha 1 — development preview
 
 The Alpha is an experimental, review-only release, not a validated scientific data extractor. See [release notes and installation instructions](docs/RELEASE_V0.3_ALPHA.md).

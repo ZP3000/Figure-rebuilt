@@ -14,15 +14,20 @@ from panel_geometry import contains,box_iou
 def union(bs):
     return [min(b[0] for b in bs),min(b[1] for b in bs),max(b[2] for b in bs),max(b[3] for b in bs)]
 
-def ocr_lines(image,box,rotation=0,psm=11):
+def ocr_lines(image,box,rotation=0,psm=11,max_scale=3.,binary=False):
     """Recognize text within a known window; return original source boxes."""
     crop=image.crop(box).convert("RGB");w,h=crop.size
     if min(w,h)<5:return []
     v=crop.rotate(rotation,expand=True)
-    scale=min(3.,max(1.,1100/max(v.size)))
+    scale=min(max_scale,max(1.,1100/max(v.size)))
     size=(max(1,round(v.width*scale)),max(1,round(v.height*scale)))
     sx,sy=size[0]/v.width,size[1]/v.height
-    v=ImageOps.expand(v.resize(size,Image.Resampling.LANCZOS),12,fill="white")
+    v=v.resize(size,Image.Resampling.LANCZOS)
+    if binary:
+        a=np.asarray(v.convert("L"))
+        _,a=cv2.threshold(a,0,255,cv2.THRESH_BINARY|cv2.THRESH_OTSU)
+        v=Image.fromarray(a).convert("RGB")
+    v=ImageOps.expand(v,12,fill="white")
     try:d=pytesseract.image_to_data(v,config=f"--psm {psm}",output_type=pytesseract.Output.DICT,timeout=5)
     except RuntimeError:return []
     groups={}
@@ -176,7 +181,7 @@ def _swatch_rows(image,plot_box):
         if len(group)>=2:out+=group
     return out
 
-def legend_candidates(image,plot_box,lines):
+def legend_candidates(image,plot_box,lines,native=None):
     """Left-of-text swatches inside a plot only, preserve competing marks."""
     rgb=np.asarray(image.convert("RGB"));W,H=image.size;x,y,z,t=plot_box
     # Exclude recognized text from style support, including other legend words.
@@ -209,6 +214,36 @@ def legend_candidates(image,plot_box,lines):
     for v in _swatch_rows(image,plot_box):
         if not any(v["text"]==q["text"] and box_iou(v["swatch"]["bbox_px"],q["swatch"]["bbox_px"])>.35 for q in out):
             out.append(v)
+    from legend_grid import grid_entries
+    from series_semantics import canonical_code
+    for v in grid_entries(image,plot_box,native):
+        overlapping=[q for q in out if box_iou(v["swatch"]["bbox_px"],q["swatch"]["bbox_px"])>.30 or
+                     box_iou(v["text_evidence"]["bbox_px"],q["text_evidence"]["bbox_px"])>.50]
+        same=[q for q in overlapping if canonical_code(v["text"])==canonical_code(q["text"])]
+        if len(same)==1 and len(overlapping)==1 and not v.get("text_conflict"):
+            same[0]["local_text_observations"]=v["local_text_observations"]
+        elif not overlapping:
+            # Preserve candidates with competing readings, but do not
+            # grant them style corroboration.
+            out.append(v)
+        else:
+            # Preserve contradictory OCR; never choose via known specimen list.
+            for q in overlapping:q["competing_grid_readings"]=[v]
+    # A native word can corroborate an existing localized OCR observation.
+    # It must be wholly inside a bounded window and have visible ink.
+    if native:
+        from legend_grid import native_lines
+        for v in out:
+            a,b,c,d=v["text_evidence"]["bbox_px"]
+            pad=max(2,round(.20*(d-b)))
+            roi=[max(x,a-pad),max(y,b-pad),min(z,c+pad),min(t,d+pad)]
+            for n in native_lines(native,roi,image):
+                if box_iou(n["bbox_px"],v["text_evidence"]["bbox_px"])<.40:continue
+                if canonical_code(n["text"])==canonical_code(v["text"]):
+                    v.setdefault("local_text_observations",[]).append(n)
+                else:
+                    v.setdefault("competing_grid_readings",[]).append(dict(text=n["text"],local_text_observations=[n]))
+    # Suppress style support when text disagreement is explicit.
     # Remove all legend rows and words from plot data-support search. Neutral
     # styles cannot distinguish black axes/text from black data; abstain.
     interior=np.zeros((H,W),bool)
@@ -221,7 +256,21 @@ def legend_candidates(image,plot_box,lines):
     for v in out:
         sig=v["swatch"]["style"]
         v["series_style_evidence"]=None;v["reason"]="neutral_or_unresolved_style"
-        if sig["kind"]!="hue":continue
+        if v.get("competing_grid_readings") or v.get("text_conflict"):
+            v["reason"]="competing_legend_readings";continue
+        from marker_style import marker_support
+        markers=marker_support(image,plot_box,v,out,lines)
+        if markers:
+            v["series_style_evidence"]=markers
+            v["reason"]="isolated_marker_shape_candidate"
+            continue
+        if sig["kind"]!="hue":
+            from legend_grid import neutral_support
+            support=neutral_support(image,plot_box,v,out,lines)
+            if support:
+                v["series_style_evidence"]=support
+                v["reason"]="unique_neutral_stroke_candidate"
+            continue
         clashes=[q for q in out if q is not v and q["swatch"]["style"]["kind"]=="hue" and
                   min(abs(sig["hue"]-q["swatch"]["style"]["hue"]),180-abs(sig["hue"]-q["swatch"]["style"]["hue"]))<=14]
         if clashes:v["reason"]="nonunique_legend_color";continue
@@ -235,7 +284,7 @@ def legend_candidates(image,plot_box,lines):
         else:v["reason"]="no_spatial_color_support"
     return out
 
-def inspect_plot(image,box):
+def inspect_plot(image,box,native=None):
     frames=frame_candidates(image,box)
     result=dict(panel_bbox_px=box,frame_candidates=frames,axes=[],legend_entries=[],status="review_required",numeric_data_extracted=False)
     if len(frames)!=1:
@@ -249,7 +298,7 @@ def inspect_plot(image,box):
     if x-a>=5:
         for rot in (90,-90):result["axes"]+=axis_observations(ocr_lines(image,[a,y,x,t],rot,6),"y")
     lines=ocr_lines(image,p)
-    result["legend_entries"]=legend_candidates(image,p,lines)
+    result["legend_entries"]=legend_candidates(image,p,lines,native)
     result["interior_text"]=lines
     result["reason"]="plot_evidence_candidates"
     return result
