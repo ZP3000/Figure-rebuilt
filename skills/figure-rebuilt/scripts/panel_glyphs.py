@@ -8,6 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 import hashlib
+import math
 import string
 import numpy as np
 import cv2
@@ -39,7 +40,7 @@ def _templates():
         families[name]=(digest,items)
     return families
 
-def match_glyph_group(image,expected,geometry):
+def _match_glyph_group_at_scale(image,expected,geometry):
     """Search similar, separated dense regions for one actual glyph each."""
     cores=geometry["dense_cores"]
     result=dict(status="review_required",candidates=[],families=[],reason=None)
@@ -104,3 +105,62 @@ def match_glyph_group(image,expected,geometry):
         support_bbox_px=v["support_bbox_px"],confidence=None) for v in top]
     result["status"]="glyph_group_candidate";result["reason"]=None
     return result
+
+
+# Bounded search at predeclared scales, independent of any evaluation labels.
+# Keep original behavior on the original pixel grid when it already works.
+_FALLBACK_SCALES = (0.75, 0.5, 0.375, 0.25)
+_NORMALIZED_WIDTHS = (850, 650)
+
+def _box_to_source(box, sx, sy, width, height):
+    """Map half-open bounds outwards from resized to original pixels."""
+    return [max(0, math.floor(box[0]/sx)), max(0, math.floor(box[1]/sy)),
+            min(width, math.ceil(box[2]/sx)), min(height, math.ceil(box[3]/sy))]
+
+def match_glyph_group(image, expected, geometry):
+    """Try reduced scales for large raster inputs without granting acceptance."""
+    original = _match_glyph_group_at_scale(image, expected, geometry)
+    if (original["status"] == "glyph_group_candidate"
+            or original["reason"] != "glyph_group_insufficient_visual_support"
+            or max(image.size) < 1400):
+        return original
+    width, height = image.size
+    accepted = []
+    attempts = []
+    factors = list(dict.fromkeys((*_FALLBACK_SCALES,
+                                  *(w/width for w in _NORMALIZED_WIDTHS if w<width))))
+    for factor in factors:
+        rw, rh = round(width*factor), round(height*factor)
+        if min(rw, rh) < 128:
+            continue
+        sx, sy = rw/width, rh/height
+        cores = [[math.floor(b[0]*sx), math.floor(b[1]*sy),
+                  math.ceil(b[2]*sx), math.ceil(b[3]*sy)]
+                 for b in geometry["dense_cores"]]
+        result = _match_glyph_group_at_scale(
+            image.resize((rw, rh), Image.Resampling.LANCZOS), expected,
+            {**geometry, "dense_cores": cores})
+        attempts.append(dict(scale=factor, status=result["status"],
+                             reason=result["reason"]))
+        if result["status"] != "glyph_group_candidate":
+            continue
+        for candidate in result["candidates"]:
+            candidate["source"] = "coherent_local_glyph_templates"
+            candidate["search_scale"] = [sx, sy]
+            for key in ("bbox_px", "support_bbox_px"):
+                candidate[key] = _box_to_source(candidate[key], sx, sy, width, height)
+        accepted.append((factor, result["candidates"]))
+    original["scale_attempts"] = attempts
+    if not accepted:
+        return original
+    factor, candidates = accepted[0]
+    # Ordered here by the same physical core, not by the expected label sequence.
+    for _, other in accepted[1:]:
+        if any(a["label"] != b["label"]
+               or box_iou(a["bbox_px"], b["bbox_px"]) < .40
+               for a, b in zip(candidates, other)):
+            original["reason"] = "conflicting_glyph_evidence_across_scales"
+            return original
+    original.update(status="glyph_group_candidate", reason=None,
+                    candidates=candidates, chosen_search_scale=factor)
+    return original

@@ -1,0 +1,22 @@
+{
+  "original_pdf": {
+    "identity": 32,
+    "frozen_box": 16,
+    "targeted_audit_box": 12
+  },
+  "multiscale_pdf": {
+    "identity": 38,
+    "frozen_box": 16,
+    "targeted_audit_box": 18
+  },
+  "new_glyph_candidates": {
+    "10.3390/molecules30081725/Fig10": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "f",
+      "e"
+    ]
+  }
+}
