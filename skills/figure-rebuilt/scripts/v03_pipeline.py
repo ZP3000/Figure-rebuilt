@@ -150,10 +150,13 @@ def run_figure(index,number,path,asset_url,expected_sha):
     path=Path(path);raw=path.read_bytes();sha=digest(raw)
     if sha!=expected_sha:raise ValueError("image manifest hash mismatch")
     binding=bind_asset(index,number,asset_url)
-    graph=associate(index,{number});verify_source(index,graph)
-    f=graph["figures"][0];cap=f["caption"]
     with Image.open(io.BytesIO(raw)) as src:
         im=src.convert("RGB")
+    return run_prepared(index,number,im,sha,binding)
+
+def run_prepared(index,number,im,sha,binding,native=None):
+    graph=associate(index,{number});verify_source(index,graph)
+    f=graph["figures"][0];cap=f["caption"]
     ev=VisualEvidence(im,sha,number)
     # No caller labels or reference layouts. Use only native caption.
     geometry=analyze(im,cap,label_strategy="appearance-aware",geometry_strategy="anchor",figure_id=number)
@@ -220,18 +223,22 @@ def run_figure(index,number,path,asset_url,expected_sha):
             for v in legends:
                 v["status"]="review_required"
                 v["conflicts"]=sorted(set(v["conflicts"]+["measurement_scope_conflict"]))
+        from series_semantics import build_series,category_memberships
+        series=build_series(im,plot,legends,s,graph,m,ev,panel_ev,cap,axis_ids)
+        memberships=category_memberships(series,categories,plot,graph,ev)
         te=text_edges(graph,s["subject_id"],"measurement_candidate")
         text_ids=sorted({e for t in te for e in t["evidence_ids"]})
         results.append(dict(label=label,subject_id=s["subject_id"],panel_evidence_id=panel_ev,
                             measurement=m,measurement_text_evidence_ids=text_ids,
-                            axis_evidence_ids=axis_ids,plot=plot,legend_associations=legends,x_band_specimen_candidates=categories,
+                            axis_evidence_ids=axis_ids,plot=plot,legend_associations=legends,x_band_specimen_candidates=categories,series_candidates=series,category_memberships=memberships,
                             status="review_required",downstream_eligible=False))
     ev.verify()
-    result=dict(schema_version="0.3-rc1",doi=index.doi,figure_id=number,source_sha256=index.sha256,
+    result=dict(schema_version="0.3-rc2",doi=index.doi,figure_id=number,source_sha256=index.sha256,
                 image_sha256=sha,image_size=list(im.size),asset_binding=binding,text_graph=graph,
                 geometry=geometry,panels=results,shared_region_evidence=shared,visual_evidence=sorted(ev.rows.values(),key=lambda r:r["id"]),
                 warnings=warnings,status="review_required",downstream_eligible=False,numeric_data_extracted=False,
                 strict_v03_accepted=False)
+    if native is not None:result["native_pdf_evidence"]=native
     validate_report(result)
     return result
 
@@ -262,6 +269,27 @@ def validate_report(r):
         for id in p["axis_evidence_ids"]+[id for l in p["legend_associations"] for id in l["visual_evidence_ids"]]:
             if id not in vs or not contains(bounds,vs[id]["bbox_px"]):raise ValueError("visual evidence outside panel")
         nodes={n["id"]:n for n in r["text_graph"]["nodes"]};edges={e["id"]:e for e in r["text_graph"]["edges"]}
+        for v in p.get("series_candidates",[]):
+            if v["downstream_eligible"] is not False or v["status"]!="review_required":raise ValueError("series is not review-only")
+            if not set(v["text_evidence_ids"])<=ts:raise ValueError("series text evidence missing")
+            for id in v["visual_evidence_ids"]:
+                if id not in vs or not contains(bounds,vs[id]["bbox_px"]):raise ValueError("series visual evidence outside panel")
+            sid=v["specimen_id"]
+            if sid is not None and (sid not in nodes or nodes[sid]["kind"]!="Specimen" or nodes[sid]["code"]!=v["specimen_code"]):raise ValueError("series specimen mismatch")
+            if any(id not in edges or edges[id]["source"]!=sid or edges[id]["kind"]!="defined_in_table" for id in v["recipe_edge_ids"]):raise ValueError("series recipe mismatch")
+            vi=v.get("variant_edge_ids",[]);bi=v.get("base_recipe_edge_ids",[])
+            if vi:
+                if len(vi)!=2 or any(id not in edges for id in vi):raise ValueError("invalid variant chain")
+                first,second=[edges[id] for id in vi]
+                if first["source"]!=sid or first["kind"]!="defined_as_variant" or second["source"]!=first["target"] or second["kind"]!="variant_base_specimen":raise ValueError("variant chain mismatch")
+                if any(id not in edges or edges[id]["source"]!=second["target"] or edges[id]["kind"]!="defined_in_table" for id in bi):raise ValueError("base recipe mismatch")
+            elif bi:raise ValueError("base recipe without variant definition")
+        series_ids={v["series_id"] for v in p.get("series_candidates",[])}
+        for m in p.get("category_memberships",[]):
+            if m["series_id"] not in series_ids or m["downstream_eligible"] is not False:raise ValueError("invalid category membership")
+            if m["specimen_id"] not in nodes or nodes[m["specimen_id"]].get("code")!=m["specimen_code"]:raise ValueError("invalid category specimen")
+            if any(id not in edges or edges[id]["source"]!=m["specimen_id"] or edges[id]["kind"]!="defined_in_table" for id in m["recipe_edge_ids"]):raise ValueError("category recipe mismatch")
+            if any(id not in vs or not contains(bounds,vs[id]["bbox_px"]) for id in m["visual_evidence_ids"]):raise ValueError("category evidence mismatch")
         for l in p["legend_associations"]+p.get("x_band_specimen_candidates",[]):
             sid=l["specimen_id"]
             if sid is not None and (sid not in nodes or nodes[sid]["kind"]!="Specimen" or nodes[sid]["code"]!=l["literal"]):

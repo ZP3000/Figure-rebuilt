@@ -26,9 +26,9 @@ def overlap(a, b):
     return max(0, min(a[2], b[2])-max(a[0], b[0]))
 
 
-def candidates(page):
+def candidates(page, lines=None):
     result = []
-    lines = page.extract_text_lines()
+    lines = page.extract_text_lines() if lines is None else lines
     for i, line in enumerate(lines):
         match = CAPTION.match(line["text"])
         if not match:

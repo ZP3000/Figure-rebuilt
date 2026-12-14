@@ -154,3 +154,12 @@ evidence, plot title OCR and legend-style candidates. See the
 [RC1 reproducibility report](benchmarks/v03_rc1/README.md).
 Historical geometry coverage is 28/34, with one failing crop; scientific
 accuracy is unvalidated and V0.3 has not passed acceptance. No V0.4.
+
+### V0.3 RC2 — PDF-only and series association candidates
+
+`python skills/figure-rebuilt/scripts/pdf_semantic_pipeline.py article.pdf --output new-report-dir`
+accepts a local PDF directly, inventories figure/caption candidates, renders
+them and builds review-only semantic reports with source/pixel evidence.
+Series candidates link legend styles, sample/recipe identities and fixed or
+variable conditions. See [RC2 development audit](benchmarks/v03_rc2/README.md).
+Full scientific association remains incomplete and V0.3 is not accepted.

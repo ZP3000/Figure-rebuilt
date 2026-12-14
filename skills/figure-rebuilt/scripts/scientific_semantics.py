@@ -10,6 +10,8 @@ from specimen_registry import registry,mentions
 def associate(index,figure_ids=None):
     g=EvidenceGraph(index.doi,index.raw,index.kind)
     roster,skipped=registry(index,g)
+    from specimen_variants import register_variants
+    register_variants(index,g,roster)
     summaries=[]
     for n in sorted(index.figures,key=lambda s:(s.startswith("S"),int(s.lstrip("S")))):
         if figure_ids is not None and n not in figure_ids:continue
@@ -112,15 +114,22 @@ def verify_source(index,result):
     if index.sha256!=result["source_sha256"] or digest(index.path.read_bytes())!=index.sha256:raise ValueError("source file changed")
     if index.doi!=result["doi"]:raise ValueError("DOI mismatch")
     for e in result["sources"]:
-        els=index.root.xpath(e["locator"]["dom_path"])
-        if len(els)!=1 or text(els[0])!=e["container_text"]:raise ValueError("source locator mismatch "+e["id"])
+        if index.kind=="pdf_native":
+            if index.source_text(e["locator"])!=e["container_text"]:raise ValueError("PDF source locator mismatch "+e["id"])
+        else:
+            els=index.root.xpath(e["locator"]["dom_path"])
+            if len(els)!=1 or text(els[0])!=e["container_text"]:raise ValueError("source locator mismatch "+e["id"])
     return True
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("source",type=Path);p.add_argument("--doi");p.add_argument("--figure",action="append")
     p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args();index=DocumentIndex(a.source,a.doi)
+    a=p.parse_args()
+    if a.source.suffix.lower()==".pdf":
+        from pdf_document import PDFDocument
+        index=PDFDocument(a.source,a.doi)
+    else:index=DocumentIndex(a.source,a.doi)
     ids={n.upper() for n in a.figure} if a.figure else None
     if ids is not None and not ids<=index.figures.keys():raise ValueError("unknown figure")
     r=associate(index,ids);verify_source(index,r)

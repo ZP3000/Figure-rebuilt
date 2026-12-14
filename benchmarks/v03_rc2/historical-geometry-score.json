@@ -1,0 +1,343 @@
+{
+  "mode": "historical_development_geometry_replay_only",
+  "full_v03_accepted": false,
+  "rows": [
+    {
+      "corpus": "blind-v03-r2",
+      "answerable": 13,
+      "correct": 11,
+      "incorrect": 0,
+      "abstentions": 2,
+      "negative_splits": 0,
+      "negatives": 2,
+      "rows": [
+        {
+          "id": "10.1038/s41598-018-34851-4/Fig4",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9423435706084959,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.1038/s41598-018-34851-4/Fig5",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9875389408099688,
+          "labels": 2,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.1038/s41598-018-34851-4/Fig7",
+          "answerable": true,
+          "state": "abstain",
+          "min_iou": null,
+          "labels": 3,
+          "label_spatial_matches": 1
+        },
+        {
+          "id": "10.1038/s41598-018-34851-4/Fig8",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9596928982725528,
+          "labels": 3,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.1038/s41598-018-34851-4/Fig9",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.991869918699187,
+          "labels": 3,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/ma17174218/Fig7",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9747226845320064,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.3390/ma17174218/Fig8",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9547508928665493,
+          "labels": 3,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/molecules30081725/Fig5",
+          "answerable": false,
+          "state": "negative_reject",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": null
+        },
+        {
+          "id": "10.3390/molecules30081725/Fig10",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9233454766241651,
+          "labels": 6,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.1371/journal.pone.0314277/Fig6",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9968553459119497,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.1371/journal.pone.0314277/Fig9",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9700587836724229,
+          "labels": 3,
+          "label_spatial_matches": 3
+        },
+        {
+          "id": "10.1371/journal.pone.0314277/Fig13",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9727932814276966,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.1371/journal.pone.0314277/Fig14",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9821029082774049,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma19020389/Fig10",
+          "answerable": true,
+          "state": "abstain",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.1371/journal.pone.0327351/Fig19",
+          "answerable": false,
+          "state": "negative_reject",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": null
+        }
+      ]
+    },
+    {
+      "corpus": "blind-v03-r3-labels",
+      "answerable": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "abstentions": 0,
+      "negative_splits": 0,
+      "negatives": 1,
+      "rows": [
+        {
+          "id": "10.1038/s41598-024-65552-w/Fig3",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9620971752962766,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.1038/s41598-024-65552-w/Fig22",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9876938853993078,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.3390/ma18102388/Fig8",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9938271604938271,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma18102388/Fig11",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9736155610413713,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma16114137/Fig2",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.968694684671016,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma16114137/Fig3",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9664575689430702,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma16114137/Fig7",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.919494459833795,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma16114137/Fig11",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9523085025454971,
+          "labels": 9,
+          "label_spatial_matches": 9
+        },
+        {
+          "id": "10.3390/ma17133225/Fig8",
+          "answerable": false,
+          "state": "negative_reject",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": null
+        },
+        {
+          "id": "10.3390/polym18141723/Fig12",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.96961321164711,
+          "labels": 4,
+          "label_spatial_matches": 4
+        },
+        {
+          "id": "10.3390/polym18141723/Fig14",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9746056938795754,
+          "labels": 4,
+          "label_spatial_matches": 4
+        }
+      ]
+    },
+    {
+      "corpus": "blind-v03-anchor-r4",
+      "answerable": 11,
+      "correct": 7,
+      "incorrect": 1,
+      "abstentions": 3,
+      "negative_splits": 0,
+      "negatives": 1,
+      "rows": [
+        {
+          "id": "10.3390/molecules31173132/Fig2",
+          "answerable": true,
+          "state": "abstain",
+          "min_iou": null,
+          "labels": 3,
+          "label_spatial_matches": 3
+        },
+        {
+          "id": "10.3390/molecules31173132/Fig3",
+          "answerable": true,
+          "state": "incorrect",
+          "min_iou": 0.89929951270449,
+          "labels": 3,
+          "label_spatial_matches": 3
+        },
+        {
+          "id": "10.3390/molecules31173132/Fig5",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9515462626768498,
+          "labels": 5,
+          "label_spatial_matches": 5
+        },
+        {
+          "id": "10.3390/molecules31173132/Fig7",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9420154736724925,
+          "labels": 6,
+          "label_spatial_matches": 5
+        },
+        {
+          "id": "10.3390/polym17081072/Fig4",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.962299520933139,
+          "labels": 2,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/polym17081072/Fig11",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9590270551508845,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/polym17081072/Fig14",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9564174330267893,
+          "labels": 2,
+          "label_spatial_matches": 2
+        },
+        {
+          "id": "10.3390/ma18174080/Fig2",
+          "answerable": false,
+          "state": "negative_reject",
+          "min_iou": null,
+          "labels": 2,
+          "label_spatial_matches": null
+        },
+        {
+          "id": "10.3390/ma18174080/Fig12",
+          "answerable": true,
+          "state": "abstain",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/ma19010012/Fig3",
+          "answerable": true,
+          "state": "abstain",
+          "min_iou": null,
+          "labels": 0,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/ma19010012/Fig4",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9785661884937996,
+          "labels": 2,
+          "label_spatial_matches": 0
+        },
+        {
+          "id": "10.3390/ma19010012/Fig7",
+          "answerable": true,
+          "state": "correct",
+          "min_iou": 0.9876382200820403,
+          "labels": 4,
+          "label_spatial_matches": 0
+        }
+      ]
+    }
+  ]
+}

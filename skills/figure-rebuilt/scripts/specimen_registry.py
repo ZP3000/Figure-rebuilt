@@ -83,17 +83,18 @@ def registry(index,graph):
                                    header_evidence=he,value_evidence=ve,explicit_rowspan=v["rowspan"]))
             if not values:continue
             row_id=graph.node("MixtureRow",[t["table_id"],row["locator"]],table_id=t["table_id"],
-                              literal_specimen_cell=label,specimen_codes=codes,cells=values)
+                              literal_specimen_cell=label,specimen_codes=codes,cells=values,
+                              structure_status=t.get("structure_status","native_table_structure"))
             for code in codes:
-                found.setdefault(code,[]).append(dict(row_id=row_id,evidence=evidence,values=values,shared_recipe=len(codes)>1))
+                found.setdefault(code,[]).append(dict(row_id=row_id,evidence=evidence,values=values,shared_recipe=len(codes)>1,partial=t.get("structure_status")=="partial_pdf_alignment_review_required"))
     result={}
     for code,rows in sorted(found.items()):
         sid=graph.node("Specimen",code,code=code,scope="document_local")
-        conflict=len(rows)>1
+        conflict=len(rows)>1 or any(r["partial"] for r in rows)
         for r in rows:
             graph.edge("defined_in_table",sid,r["row_id"],r["evidence"],
                        "review_required" if conflict else "explicit_candidate",
-                       "multiple_recipe_rows" if conflict else "shared_literal_recipe_row_distinct_specimen" if r["shared_recipe"] else "literal_mixture_table_row",
+                       "partial_pdf_recipe_review_required" if r["partial"] else "multiple_recipe_rows" if conflict else "shared_literal_recipe_row_distinct_specimen" if r["shared_recipe"] else "literal_mixture_table_row",
                        alternatives=[q["row_id"] for q in rows if q!=r],rule="specimen_table")
         result[code]=dict(node_id=sid,ambiguous=conflict,rows=rows)
     return result,skipped

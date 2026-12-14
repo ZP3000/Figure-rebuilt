@@ -25,6 +25,7 @@ def job(args):
         path.write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False))
         ps=r["panels"];ms=[p["measurement"] for p in ps if "measurement" in p]
         ls=[l for p in ps for l in p.get("legend_associations",[])]
+        ss=[s for p in ps for s in p.get("series_candidates",[])]
         row=dict(id=f["id"],name=f["name"],file=path.name,sha256=digest(path.read_bytes()),image_sha256=r["image_sha256"],
                  source_sha256=r["source_sha256"],expected_labels=len(r["geometry"]["expected_labels"]),
                  labels=len(r["geometry"]["labels"]),panels=len(ps),subject_matches=len(ms),
@@ -36,6 +37,12 @@ def job(args):
                  legend_specimen_mentions=sum(l["specimen_id"] is not None for l in ls),
                  x_band_specimen_candidates=sum(len(p.get("x_band_specimen_candidates",[])) for p in ps),
                  shared_regions=len(r["shared_region_evidence"]),
+                 series_candidates=len(ss),series_with_style_support=sum(s["style_support"] is not None for s in ss),
+                 series_with_specimen=sum(s["specimen_id"] is not None for s in ss),
+                 series_with_condition=sum(s["condition_candidate"] is not None or s["variable_condition"] is not None or s["variant_conditions"] is not None for s in ss),
+                 complete_series_candidates=sum(s["complete_candidate"] for s in ss),
+                 explicit_variant_links=sum(bool(s["variant_edge_ids"]) for s in ss),
+                 category_memberships=sum(len(p.get("category_memberships",[])) for p in ps),
                  visual_evidence=len(r["visual_evidence"]),warnings=r["warnings"],valid=True)
     except Exception as e:
         row=dict(id=f["id"],name=f["name"],valid=False,error=type(e).__name__+": "+str(e))
@@ -60,7 +67,7 @@ def main():
             rows.append(r);print(json.dumps(r,ensure_ascii=False),flush=True)
     ok=[r for r in rows if r["valid"]]
     keys=["expected_labels","labels","panels","subject_matches","axis_evidence","measurement_corroborated",
-          "measurement_conflicts","legend_entries","style_supported","legend_corroborated","legend_specimen_mentions","x_band_specimen_candidates","shared_regions","visual_evidence"]
+          "measurement_conflicts","legend_entries","style_supported","legend_corroborated","legend_specimen_mentions","x_band_specimen_candidates","shared_regions","series_candidates","series_with_style_support","series_with_specimen","series_with_condition","complete_series_candidates","explicit_variant_links","category_memberships","visual_evidence"]
     report=dict(mode="unassisted_integrated_development_audit",scientific_accuracy_validated=False,
                 strict_v03_accepted=False,figures=len(rows),valid=len(ok),errors=len(rows)-len(ok),
                 figures_with_geometric_priority=sum(r["panels"]>0 for r in ok),

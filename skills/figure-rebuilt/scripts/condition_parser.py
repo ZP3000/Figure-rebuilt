@@ -28,7 +28,7 @@ PROPERTIES={
 # Retain only explicit words, no assumption that a property implies a unit.
 UNITS={"MPa":r"(?<!\w)MPa(?!\w)","Pa":r"(?<!\w)Pa(?!\w)","kPa":r"(?<!\w)kPa(?!\w)","GPa":r"(?<!\w)GPa(?!\w)","percent":r"%",
        "mm":r"(?<!\w)mm(?!\w)","min":r"(?<!\w)min(?!\w)"}
-AGE=re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(days?|d|hours?|h)\b",re.I)
+AGE=re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*[- ]?\s*(days?|d|hours?|h)\b",re.I)
 TEMP=re.compile(r"(?<![\w.])([−-]?\d+(?:\.\d+)?)\s*°\s*C\b",re.I)
 # Relative cues must be syntactically tied to a measured quantity, not
 # a mixture ratio, water/binder ratio or a compositional percentage.
