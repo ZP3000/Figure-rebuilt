@@ -19,7 +19,7 @@
 
 ## Upstream strategy
 
-Use pdfplumber as a library for native text and geometry; investigate pypdfium2 for rendering, OpenCV/scikit-image for raster algorithms, and Matplotlib for data-driven plots. PDFFigures2 (Scala) and GROBID (Java) are references for layout and scholarly text structure, not required runtime dependencies. WebPlotDigitizer (AGPL-3.0) is an algorithmic reference; do not copy its code into this project unless licensing is explicitly resolved. No third-party source has been vendored in this milestone. Verify license and notices before reusing code, including transitive dependencies. A public repository alone is not a license; choose a project license explicitly before third-party redistribution.
+Use pdfplumber as a library for native text and geometry; investigate pypdfium2 for rendering, OpenCV/scikit-image for raster algorithms, and Matplotlib for data-driven plots. PDFFigures2 (Scala) and GROBID (Java) are references for layout and scholarly text structure, not required runtime dependencies. WebPlotDigitizer (AGPL-3.0) is an algorithmic reference; do not copy its code into this project unless licensing is explicitly resolved. No third-party source has been vendored in this milestone. Verify license and notices before reusing code, including transitive dependencies. The project is licensed under Apache-2.0 (see LICENSE, NOTICE and docs/THIRD_PARTY_LICENSES.md); verify license and notices again before vendoring any third-party code.
 
 ## Benchmark gates
 
