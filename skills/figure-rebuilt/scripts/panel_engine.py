@@ -73,13 +73,27 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     geo=region_proposals(im)
     detection=(detect_labels(im,expected,geo,local_budget=12) if labels is None and use_ocr
                else dict(candidates=labels or [],all_observations=labels or [],status="caller_supplied" if labels is not None else "disabled"))
-    if label_strategy not in ("baseline","scale-aware"):
+    if label_strategy not in ("baseline","scale-aware","appearance-aware"):
         raise ValueError("unknown label strategy")
     if label_strategy=="scale-aware":
         if labels is not None or expected_labels is not None or not use_ocr:
             raise ValueError("scale-aware mode requires unassisted caption-driven OCR")
         from panel_scale_labels import detect_scale_aware
         detection=detect_scale_aware(im,expected,geo,baseline=detection,local_budget=12)
+    if label_strategy=="appearance-aware":
+        if labels is not None or expected_labels is not None or not use_ocr:
+            raise ValueError("appearance-aware mode requires unassisted caption-driven OCR")
+        from panel_appearance_labels import review_appearance_aware
+        appearance=review_appearance_aware(im,expected,geo,baseline=detection)
+        priorities=[]
+        for v in appearance["priorities"]:
+            q=dict(v);b=q["bbox_px"]
+            q["projected_bbox_px"]=b
+            q["bbox_px"]=[max(0,math.floor(b[0])),max(0,math.floor(b[1])),
+                          min(im.width,math.ceil(b[2])),min(im.height,math.ceil(b[3]))]
+            priorities.append(q)
+        detection=dict(candidates=priorities,baseline=detection,appearance=appearance,
+                       candidate_pool=appearance["pool"],status="review_required")
     solution=solve_constraints(im,expected,detection["candidates"],geo,geometry_strategy=geometry_strategy)
     result=dict(schema_version="0.3-modular",status="review_required",downstream_eligible=False,
                 expected_labels=sorted(expected),expected_source="caller_hint" if expected_labels is not None or labels is not None else "caption",
@@ -90,9 +104,9 @@ def analyze(image,caption,labels=None,shared_regions=(),use_ocr=True,expected_la
     if geometry_strategy=="anchor":
         result["geometry_strategy"]="anchor"
         result["review_reasons"].append("experimental_anchor_geometry_requires_independent_validation")
-    if label_strategy=="scale-aware":
+    if label_strategy!="baseline":
         result["label_strategy"]=label_strategy
-        result["review_reasons"].append("experimental_scale_evidence_requires_independent_validation")
+        result["review_reasons"].append("experimental_label_evidence_requires_independent_validation")
     if parsed["status"]!="explicit_clause_candidates":
         result["review_reasons"].append("caption_association_ambiguous")
     if solution["missing"]:result["review_reasons"].append("missing_label_identities")
@@ -152,7 +166,7 @@ def main():
     p.add_argument("image",type=Path);p.add_argument("--caption-file",type=Path,required=True)
     p.add_argument("--context-file",type=Path);p.add_argument("--figure-id")
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--label-strategy",choices=("baseline","scale-aware"),default="baseline")
+    p.add_argument("--label-strategy",choices=("baseline","scale-aware","appearance-aware"),default="baseline")
     p.add_argument("--geometry-strategy",choices=("baseline","anchor"),default="baseline")
     a=p.parse_args()
     with Image.open(a.image) as im:

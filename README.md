@@ -145,3 +145,12 @@ scientific association candidates from local PMC HTML or JATS XML. It preserves
 literal caption spans, native cross-references, explicit mixture table cells
 and document-local specimen codes. No numerical extraction or database import.
 See [implementation and automatic source audit](benchmarks/v03_semantics_s0_s3/README.md).
+
+### V0.3 RC1 integrated review pipeline
+
+`skills/figure-rebuilt/scripts/v03_pipeline.py` links local native document
+and figure assets, appearance-aware labels, anchor geometry, caption/recipe
+evidence, plot title OCR and legend-style candidates. See the
+[RC1 reproducibility report](benchmarks/v03_rc1/README.md).
+Historical geometry coverage is 28/34, with one failing crop; scientific
+accuracy is unvalidated and V0.3 has not passed acceptance. No V0.4.
