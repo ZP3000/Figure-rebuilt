@@ -112,3 +112,14 @@ adjudication, and evidence-linked magnification relationships are implemented.
 Use optional --context-file for original body references. All proposed
 associations remain unverified. [Development regression results](benchmarks/v03_repair_round1/README.md)
 are not independent acceptance. V0.4 remains frozen.
+
+### V0.3 modular engine (experimental, opt-in)
+
+```sh
+python skills/figure-rebuilt/scripts/panel_engine.py figure.png --caption-file caption.txt --output panel_candidates.json
+```
+
+Separates caption syntax, OCR/glyph observations, region geometry, bounded
+identity constraints and typed region hierarchy. The original panel_layout
+entry point remains unchanged. See [module-level development diagnostics](benchmarks/v03_modular_round1/README.md).
+The strict acceptance gate is not met; V0.4 remains frozen.

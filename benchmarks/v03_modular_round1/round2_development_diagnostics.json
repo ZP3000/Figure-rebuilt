@@ -1,0 +1,1089 @@
+{
+  "strict_gate": {
+    "passed": false,
+    "panel_gate_passed": false,
+    "relationship_gate_required": false,
+    "relationship_gate_passed": false,
+    "gate": {
+      "min_correct_coverage": 0.8,
+      "min_panel_iou": 0.9,
+      "min_label_iou": 0.5,
+      "max_incorrect_candidates": 0
+    },
+    "figures": 15,
+    "answerable": 13,
+    "correct_candidates": 2,
+    "incorrect_candidates": 2,
+    "abstained": 11,
+    "correct_coverage": 0.15384615384615385,
+    "rows": [
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig4",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig5",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "missing_label_identities",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig7",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "missing_label_identities",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig8",
+        "answerable": true,
+        "verdict": "incorrect_candidate",
+        "panels": [
+          {
+            "label": "a",
+            "iou": 0.9907,
+            "label_iou": 0.477,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "b",
+            "iou": 0.9807,
+            "label_iou": 0.3179,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "c",
+            "iou": 0.9871,
+            "label_iou": 0.4202,
+            "caption_match": true,
+            "passed": false
+          }
+        ],
+        "shared_intrusions": [],
+        "reasons": [
+          "scientific_association_not_independently_verified"
+        ]
+      },
+      {
+        "id": "10.1038/s41598-018-34851-4/Fig9",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "missing_label_identities",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.3390/ma17174218/Fig7",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "constraint_search_truncated",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.3390/ma17174218/Fig8",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.3390/molecules30081725/Fig5",
+        "answerable": false,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "caption_association_ambiguous",
+          "missing_label_identities",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.3390/molecules30081725/Fig10",
+        "answerable": true,
+        "verdict": "incorrect_candidate",
+        "panels": [
+          {
+            "label": "a",
+            "iou": 0.9626,
+            "label_iou": 0.2667,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "b",
+            "iou": 0.9667,
+            "label_iou": 0.2593,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "c",
+            "iou": 0.9831,
+            "label_iou": 0.3704,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "d",
+            "iou": 0.9812,
+            "label_iou": 0.3333,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "e",
+            "iou": 0.9917,
+            "label_iou": 0.2333,
+            "caption_match": true,
+            "passed": false
+          },
+          {
+            "label": "f",
+            "iou": 0.977,
+            "label_iou": 0.2593,
+            "caption_match": true,
+            "passed": false
+          }
+        ],
+        "shared_intrusions": [],
+        "reasons": [
+          "scientific_association_not_independently_verified"
+        ]
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig6",
+        "answerable": true,
+        "verdict": "correct_candidate",
+        "panels": [
+          {
+            "label": "a",
+            "iou": 0.9969,
+            "label_iou": 0.8442,
+            "caption_match": true,
+            "passed": true
+          },
+          {
+            "label": "b",
+            "iou": 0.9875,
+            "label_iou": 0.9143,
+            "caption_match": true,
+            "passed": true
+          }
+        ],
+        "shared_intrusions": [],
+        "reasons": [
+          "scientific_association_not_independently_verified"
+        ]
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig9",
+        "answerable": true,
+        "verdict": "correct_candidate",
+        "panels": [
+          {
+            "label": "a",
+            "iou": 0.9818,
+            "label_iou": 0.6604,
+            "caption_match": true,
+            "passed": true
+          },
+          {
+            "label": "b",
+            "iou": 0.9839,
+            "label_iou": 0.618,
+            "caption_match": true,
+            "passed": true
+          },
+          {
+            "label": "c",
+            "iou": 0.9793,
+            "label_iou": 0.7368,
+            "caption_match": true,
+            "passed": true
+          }
+        ],
+        "shared_intrusions": [],
+        "reasons": [
+          "scientific_association_not_independently_verified"
+        ]
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig13",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.1371/journal.pone.0314277/Fig14",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "mixed_label_styles_require_review",
+          "scientific_association_not_independently_verified"
+        ]
+      },
+      {
+        "id": "10.3390/ma19020389/Fig10",
+        "answerable": true,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "missing_label_identities",
+          "no_unique_supported_assignment"
+        ]
+      },
+      {
+        "id": "10.1371/journal.pone.0327351/Fig19",
+        "answerable": false,
+        "verdict": "review_required",
+        "panels": [],
+        "shared_intrusions": [],
+        "reasons": [
+          "caption_association_ambiguous",
+          "no_unique_supported_assignment"
+        ]
+      }
+    ]
+  },
+  "module_summary": {
+    "answerable_figures": 13,
+    "answerable_panels": 44,
+    "caption_correct_panels": 44,
+    "caption_complete_figures": 13,
+    "label_identity_present_panels": 37,
+    "label_spatial_match_panels": 17,
+    "label_candidate_count": 53,
+    "spatially_supported_label_candidates": 17,
+    "detected_geometry_candidate_figures": 7,
+    "detected_geometry_or_shared_candidate_figures": 7,
+    "selected_geometry_figures": 5,
+    "oracle_geometry_candidate_figures": 11,
+    "oracle_geometry_or_shared_candidate_figures": 12,
+    "oracle_selected_geometry_figures": 9
+  },
+  "rows": [
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig4",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.5469,
+          "label_spatial_match": true
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.6094,
+          "label_spatial_match": true
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7296,
+          "label_spatial_match": true
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.5156,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 1.0,
+      "label_candidate_count": 4,
+      "spatially_supported_label_candidates": 4,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.8963,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 4,
+        "best_min_iou": 0.0,
+        "selected_min_iou": null,
+        "shared_hypothesis_best_min_iou": 0.9029,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig5",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 0.5,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 1,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "missing_label_identities",
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 1,
+        "best_min_iou": 0.9878,
+        "selected_min_iou": 0.9878,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig7",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.4511,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.6602,
+          "label_spatial_match": true
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.4037,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 0.75,
+      "candidate_label_spatial_recall": 0.25,
+      "label_candidate_count": 3,
+      "spatially_supported_label_candidates": 1,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "missing_label_identities",
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 1,
+        "best_min_iou": 0.9732,
+        "selected_min_iou": 0.9732,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig8",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.477,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3179,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.4202,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 3,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.9807,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": 0.9807,
+      "status": "candidate_requires_independent_review",
+      "reasons": [
+        "scientific_association_not_independently_verified"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 9,
+        "best_min_iou": 0.9823,
+        "selected_min_iou": 0.9823,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1038/s41598-018-34851-4/Fig9",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3892,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.4284,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 0.6666666666666666,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 2,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "missing_label_identities",
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 9,
+        "best_min_iou": 0.9857,
+        "selected_min_iou": 0.9857,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.3390/ma17174218/Fig7",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7669,
+          "label_spatial_match": true
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7158,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 0.5,
+      "label_candidate_count": 20,
+      "spatially_supported_label_candidates": 2,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "constraint_search_truncated",
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 9,
+        "best_min_iou": 0.935,
+        "selected_min_iou": 0.935,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.3390/ma17174218/Fig8",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3934,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3934,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3901,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 3,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.9416,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 10,
+        "best_min_iou": 0.9416,
+        "selected_min_iou": null,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig5",
+      "answerable": false,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3025,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.2647,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "d",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3403,
+          "label_spatial_match": false
+        },
+        {
+          "label": "e",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "f",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": false,
+      "candidate_label_identity_recall": 0.5,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 4,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "caption_association_ambiguous",
+        "missing_label_identities",
+        "no_unique_supported_assignment"
+      ]
+    },
+    {
+      "id": "10.3390/molecules30081725/Fig10",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.2667,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.2593,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3704,
+          "label_spatial_match": false
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.3333,
+          "label_spatial_match": false
+        },
+        {
+          "label": "e",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.2333,
+          "label_spatial_match": false
+        },
+        {
+          "label": "f",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.2593,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 6,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.9626,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": 0.9626,
+      "status": "candidate_requires_independent_review",
+      "reasons": [
+        "scientific_association_not_independently_verified"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 1,
+        "best_min_iou": 0.9626,
+        "selected_min_iou": 0.9626,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig6",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.8442,
+          "label_spatial_match": true
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.9143,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 1.0,
+      "label_candidate_count": 2,
+      "spatially_supported_label_candidates": 2,
+      "detected_geometry_best_min_iou": 0.9875,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": 0.9875,
+      "status": "candidate_requires_independent_review",
+      "reasons": [
+        "scientific_association_not_independently_verified"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 2,
+        "best_min_iou": 0.9875,
+        "selected_min_iou": 0.9875,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig9",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.6604,
+          "label_spatial_match": true
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.618,
+          "label_spatial_match": true
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7368,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 1.0,
+      "label_candidate_count": 3,
+      "spatially_supported_label_candidates": 3,
+      "detected_geometry_best_min_iou": 0.9793,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": 0.9793,
+      "status": "candidate_requires_independent_review",
+      "reasons": [
+        "scientific_association_not_independently_verified"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 1,
+        "best_min_iou": 0.9814,
+        "selected_min_iou": 0.9814,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig13",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7227,
+          "label_spatial_match": true
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.8016,
+          "label_spatial_match": true
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.6865,
+          "label_spatial_match": true
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.7192,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 1.0,
+      "label_candidate_count": 4,
+      "spatially_supported_label_candidates": 4,
+      "detected_geometry_best_min_iou": 0.9503,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 25,
+        "best_min_iou": 0.9503,
+        "selected_min_iou": null,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0314277/Fig14",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": true,
+          "label_best_iou": 0.5795,
+          "label_spatial_match": true
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 1.0,
+      "candidate_label_spatial_recall": 0.5,
+      "label_candidate_count": 2,
+      "spatially_supported_label_candidates": 1,
+      "detected_geometry_best_min_iou": 0.973,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": 0.973,
+      "status": "review_required",
+      "reasons": [
+        "mixed_label_styles_require_review",
+        "scientific_association_not_independently_verified"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 1,
+        "best_min_iou": 0.9752,
+        "selected_min_iou": 0.9752,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.3390/ma19020389/Fig10",
+      "answerable": true,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "c",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "d",
+          "caption_match": true,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": true,
+      "candidate_label_identity_recall": 0.0,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 0,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "missing_label_identities",
+        "no_unique_supported_assignment"
+      ],
+      "oracle_geometry": {
+        "candidate_count": 0,
+        "best_min_iou": 0.0,
+        "selected_min_iou": null,
+        "shared_hypothesis_best_min_iou": 0.0,
+        "truncated": false
+      }
+    },
+    {
+      "id": "10.1371/journal.pone.0327351/Fig19",
+      "answerable": false,
+      "panels": [
+        {
+          "label": "a",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        },
+        {
+          "label": "b",
+          "caption_match": false,
+          "scope_match": true,
+          "label_identity_present": false,
+          "label_best_iou": 0.0,
+          "label_spatial_match": false
+        }
+      ],
+      "caption_full_match": false,
+      "candidate_label_identity_recall": 0.0,
+      "candidate_label_spatial_recall": 0.0,
+      "label_candidate_count": 0,
+      "spatially_supported_label_candidates": 0,
+      "detected_geometry_best_min_iou": 0.0,
+      "detected_shared_hypothesis_best_min_iou": 0.0,
+      "selected_geometry_min_iou": null,
+      "status": "review_required",
+      "reasons": [
+        "caption_association_ambiguous",
+        "no_unique_supported_assignment"
+      ]
+    }
+  ],
+  "diagnostic_only": true,
+  "oracle_not_used_in_prediction": true
+}
