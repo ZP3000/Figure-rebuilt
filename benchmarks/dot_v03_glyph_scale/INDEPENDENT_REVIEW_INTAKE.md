@@ -13,7 +13,8 @@ The response is **not** evaluator gold. Use this envelope:
 ```
 
 Use one response per input ID. For answerable figures, give at least two panels and an
-exact half-open character span into the original caption for each label. Index characters
+exact, non-overlapping half-open character span into the original caption for each
+label. Leave any shared introduction out of panel-specific spans. Index characters
 by Unicode code point, not bytes. Ambiguous cases may have visible labels without a
 caption span. Record label and panel boxes as half-open integer coordinates in the
 PNG grid, and shared regions as objects with `role` and `bbox_px`. Do not infer a

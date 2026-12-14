@@ -75,7 +75,7 @@ def check_review(review, inputs_sha, items):
         if row["answerable"] and len(panels) < 2:
             raise ValueError(f"{id}: answerable multi-panel figure needs at least two panels")
         dims = item["crop_dimensions_px"]
-        seen_spans = set()
+        seen_spans = []
         for label, panel in panels.items():
             if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{0,7}", label):
                 raise ValueError(f"{id}: use bare visible label, such as a or A1")
@@ -89,9 +89,9 @@ def check_review(review, inputs_sha, items):
                     or not 0 <= span[0] < span[1] <= len(caption)
                     or not caption[span[0]:span[1]].strip()):
                 raise ValueError(f"{id}/{label}: invalid caption span")
-            if row["answerable"] and tuple(span) in seen_spans:
-                raise ValueError(f"{id}: shared clause cannot be a distinct paired caption")
-            seen_spans.add(tuple(span))
+            if row["answerable"] and any(max(span[0], lo) < min(span[1], hi) for lo, hi in seen_spans):
+                raise ValueError(f"{id}: shared clause or overlapping spans cannot be distinct paired captions")
+            seen_spans.append(tuple(span))
         shared = row.get("shared_regions", [])
         if not isinstance(shared, list):
             raise ValueError(f"{id}: shared_regions must be a list")

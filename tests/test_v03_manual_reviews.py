@@ -83,6 +83,19 @@ class ReviewerIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"shared clause"):
             self.compare()
 
+    def test_distinct_but_overlapping_caption_spans_are_not_independent_clauses(self):
+        ps = self.b["figures"][0]["panels"]
+        ps[0]["caption_span"] = [4, 29]
+        with self.assertRaisesRegex(ValueError, "overlapping spans"):
+            self.compare()
+
+    def test_adjacent_half_open_caption_spans_do_not_overlap(self):
+        ps = self.b["figures"][0]["panels"]
+        ps[0]["caption_span"] = [4, 22]
+        ps[1]["caption_span"] = [22, 48]
+        result = self.compare()
+        self.assertEqual(result["disagreements"][0]["discrepancies"], ["b:caption_span"])
+
     def test_file_tampering_rejected(self):
         (self.tmp/"image.png").write_bytes(b"replaced")
         with self.assertRaisesRegex(ValueError,"checksum"):
