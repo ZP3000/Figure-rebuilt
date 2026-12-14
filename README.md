@@ -137,3 +137,11 @@ The baseline remains the default. See [geometry checkpoint](benchmarks/v03_ancho
 for independent R4 failure and subsequent development repair. See the
 [scientific semantic association plan](docs/SCIENTIFIC_SEMANTIC_ASSOCIATION.md).
 V0.3 remains unaccepted and V0.4 remains frozen.
+
+### Scientific semantic association prototype (S0–S3)
+
+`scientific_semantics.py article.html --output graph.json` builds review-only
+scientific association candidates from local PMC HTML or JATS XML. It preserves
+literal caption spans, native cross-references, explicit mixture table cells
+and document-local specimen codes. No numerical extraction or database import.
+See [implementation and automatic source audit](benchmarks/v03_semantics_s0_s3/README.md).

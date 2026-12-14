@@ -41,3 +41,11 @@ Build the initial development set from previously audited materials papers (stre
 ## Stop conditions
 
 No automatic measurement import until geometry, label/caption matching and scientific identity are independently validated together. High oracle-geometry scores are not end-to-end validation. Current anchor geometry remains opt-in review-only; complex shared background and irregular title ownership are open cases. Coordinate/data reconstruction is deliberately frozen.
+
+## Implementation checkpoint
+
+S0–S3 text-side prototype and automatic source-integrity audit implemented.
+See [checkpoint](../benchmarks/v03_semantics_s0_s3/README.md).
+No new manual annotations were collected. Automated source and determinism
+checks are not scientific-accuracy acceptance. Geometry remains frozen;
+series identity, axis evidence and cross-evidence adjudication remain open.
