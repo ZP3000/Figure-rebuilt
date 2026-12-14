@@ -1,0 +1,69 @@
+{
+  "corpus": "second already-seen corpus; JPEG references projected to PDF",
+  "trial_character_candidate_changes": 5,
+  "arms": {
+    "native": {
+      "answerable": 13,
+      "correct_candidates": 2,
+      "incorrect_candidates": 1,
+      "abstained": 12,
+      "passed": false,
+      "proposed_figures": [
+        [
+          "10.3390/ma17174218/Fig7",
+          "correct_candidate"
+        ],
+        [
+          "10.3390/ma17174218/Fig8",
+          "incorrect_candidate"
+        ],
+        [
+          "10.1371/journal.pone.0314277/Fig9",
+          "correct_candidate"
+        ]
+      ]
+    },
+    "scaled": {
+      "answerable": 13,
+      "correct_candidates": 2,
+      "incorrect_candidates": 1,
+      "abstained": 12,
+      "passed": false,
+      "proposed_figures": [
+        [
+          "10.3390/ma17174218/Fig7",
+          "correct_candidate"
+        ],
+        [
+          "10.3390/ma17174218/Fig8",
+          "incorrect_candidate"
+        ],
+        [
+          "10.1371/journal.pone.0314277/Fig9",
+          "correct_candidate"
+        ]
+      ]
+    },
+    "scaled_plus_char_boxes": {
+      "answerable": 13,
+      "correct_candidates": 2,
+      "incorrect_candidates": 1,
+      "abstained": 12,
+      "passed": false,
+      "proposed_figures": [
+        [
+          "10.3390/ma17174218/Fig7",
+          "correct_candidate"
+        ],
+        [
+          "10.3390/ma17174218/Fig8",
+          "incorrect_candidate"
+        ],
+        [
+          "10.1371/journal.pone.0314277/Fig9",
+          "correct_candidate"
+        ]
+      ]
+    }
+  }
+}
