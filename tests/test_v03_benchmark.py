@@ -97,3 +97,25 @@ class ScoreTest(unittest.TestCase):
                 self.assertFalse(r["passed"])
                 self.assertEqual(r["incorrect_candidates"],1)
                 self.assertFalse(r["rows"][0]["panels"][0]["caption_match"])
+
+    def test_identical_sample_tokens_do_not_override_required_material_scope(self):
+        from caption_compiler import compile_caption
+        p,g=self.fixture()
+        caption="Figure 2. Images ((a), and (b): C-S-H synthesized from CGA and CGB, respectively)."
+        evidence=compile_caption(caption)
+        p["schema_version"]="0.3-modular"
+        prow,grow=p["figures"][0],g["figures"][0]
+        prow["caption_sha256"]=grow["caption_sha256"]=hashlib.sha256(caption.encode()).hexdigest()
+        result=prow["result"]
+        result["caption_evidence"]=evidence
+        for panel,target in zip(result["layouts"][0],grow["panels"]):
+            panel["caption_clause"]=evidence["clauses"][panel["label"]]
+            target["caption_text"]=panel["caption_clause"]["text"]
+        grow["semantic_groups"]={"a":"C-S-H","b":"C-S-H"}
+        self.assertTrue(score(p,g)["passed"])
+        for wrong in ("M-S-H","S-H"):
+            with self.subTest(wrong=wrong):
+                grow["semantic_groups"]["a"]=wrong
+                report=score(p,g)
+                self.assertEqual(report["incorrect_candidates"],1)
+                self.assertFalse(report["rows"][0]["panels"][0]["caption_match"])

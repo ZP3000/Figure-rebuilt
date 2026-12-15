@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"skills/figure-rebuilt/scripts"))
 from panel_engine import analyze
 from panel_geometry import labelled_layouts
-from evaluate_v03 import read,write,score,iou,normalize,unique_rows
+from evaluate_v03 import read,write,score,iou,normalize,unique_rows,scope_matches
 from pdf_evidence import sha256_file
 
 def predict(inputs,output):
@@ -63,7 +63,7 @@ def stage_row(pred,truth,oracle=None):
     for p in targets:
         label=p["label"];c=clauses.get(label)
         scope=truth.get("semantic_groups",{}).get(label)
-        scope_ok=not scope or (c is not None and scope in c.get("shared_scope",""))
+        scope_ok=scope_matches(c,scope)
         text_ok=bool(c and p["caption_text"] is not None and
                      normalize(c["text"])==normalize(p["caption_text"]) and scope_ok)
         spatial=max([iou(v["bbox_px"],p["label_bbox_px"]) for v in candidates

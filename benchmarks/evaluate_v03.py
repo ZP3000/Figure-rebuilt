@@ -86,6 +86,16 @@ def same_source_clause(actual, source):
             and actual.get("shared_scope")==source.get("shared_scope"))
 
 
+def scope_matches(clause, reference):
+    if reference is None:
+        return True
+    if not isinstance(reference,str) or not normalize(reference):
+        raise ValueError("invalid gold semantic scope")
+    source=clause.get("shared_scope") if isinstance(clause,dict) else None
+    return bool(isinstance(source,str) and re.search(
+        r"(?<![\w–—-])"+re.escape(normalize(reference))+r"(?![\w–—-])",normalize(source)))
+
+
 def score(predictions,gold,min_coverage=.80,min_iou=.90):
     if predictions["mode"]!="ocr_only_no_gold_hints":
         raise ValueError("not an unassisted prediction manifest")
@@ -145,7 +155,8 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
                 # Reconstruct the association from the checksummed original.
                 # This also handles both legacy delimiter spans and modular scopes.
                 match=(same_source_clause(c,source_clauses.get(label))
-                       and normalize(c["text"])==normalize(t["caption_text"]))
+                       and normalize(c["text"])==normalize(t["caption_text"])
+                       and scope_matches(c,truth.get("semantic_groups",{}).get(label)))
                 passed=overlap>=min_iou and label_overlap>=.5 and match
                 ok=ok and passed
                 details.append(dict(label=label,iou=round(overlap,4),
