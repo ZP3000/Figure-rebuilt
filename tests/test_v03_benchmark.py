@@ -78,3 +78,22 @@ class ScoreTest(unittest.TestCase):
                 row["answerable"]=None
             with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "gold (panel set|answerability)"):
                 score(p,g)
+
+    def test_correct_text_without_valid_source_span_is_not_creditable(self):
+        for mutation in ("swapped", "outside", "missing", "float"):
+            p,g=self.fixture()
+            panels=p["figures"][0]["result"]["layouts"][0]
+            clause=panels[0]["caption_clause"]
+            if mutation=="swapped":
+                clause["clause_span"]=panels[1]["caption_clause"]["clause_span"]
+            elif mutation=="outside":
+                clause["clause_span"]=[1000,1005]
+            elif mutation=="missing":
+                del clause["clause_span"]
+            else:
+                clause["clause_span"]=[float(v) for v in clause["clause_span"]]
+            r=score(p,g)
+            with self.subTest(mutation=mutation):
+                self.assertFalse(r["passed"])
+                self.assertEqual(r["incorrect_candidates"],1)
+                self.assertFalse(r["rows"][0]["panels"][0]["caption_match"])

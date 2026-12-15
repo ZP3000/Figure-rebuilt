@@ -13,7 +13,8 @@ from pathlib import Path
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"skills/figure-rebuilt/scripts"))
-from panel_layout import analyze
+from panel_layout import analyze, caption_clauses
+from caption_compiler import compile_caption
 from panel_relationships import score_relationships
 from pdf_evidence import sha256_file
 
@@ -71,6 +72,20 @@ def normalize(s):
     return re.sub(r"\s+"," ",s).strip()
 
 
+def same_source_clause(actual, source):
+    """Validate the published span, not just the detector's separate text field."""
+    if not isinstance(actual, dict) or not source:
+        return False
+    for key in ("marker_span", "clause_span"):
+        span=actual.get(key)
+        if (not isinstance(span,list) or len(span)!=2
+                or any(type(v) is not int for v in span) or span!=source[key]):
+            return False
+    text=actual.get("text")
+    return (isinstance(text,str) and normalize(text)==normalize(source["text"])
+            and actual.get("shared_scope")==source.get("shared_scope"))
+
+
 def score(predictions,gold,min_coverage=.80,min_iou=.90):
     if predictions["mode"]!="ocr_only_no_gold_hints":
         raise ValueError("not an unassisted prediction manifest")
@@ -120,18 +135,17 @@ def score(predictions,gold,min_coverage=.80,min_iou=.90):
                         shared_intrusions.append(dict(label=label,role=shared.get("role"),
                                                       fraction=round(fraction,4)))
             ok=ok and not shared_intrusions
+            parser=compile_caption if predictions.get("schema_version")=="0.3-modular" else caption_clauses
+            source_clauses=parser(caption)["clauses"]
             for label,t in target.items():
                 v=predicted.get(label)
                 overlap=iou(v["bbox_px"],t["bbox_px"]) if v else 0.
                 label_overlap=iou(v["label_evidence"]["bbox_px"],t["label_bbox_px"]) if v else 0.
                 c=v.get("caption_clause") if v else None
-                # Exact source phrase (whitespace normalized) and marker identity.
-                actual=normalize(c["text"]) if c else None
-                span_ok=False
-                if c:
-                    a,b=c["marker_span"]
-                    span_ok=caption[a:b].lower()=="("+label.lower()+")"
-                match=bool(c and span_ok and actual==normalize(t["caption_text"]))
+                # Reconstruct the association from the checksummed original.
+                # This also handles both legacy delimiter spans and modular scopes.
+                match=(same_source_clause(c,source_clauses.get(label))
+                       and normalize(c["text"])==normalize(t["caption_text"]))
                 passed=overlap>=min_iou and label_overlap>=.5 and match
                 ok=ok and passed
                 details.append(dict(label=label,iou=round(overlap,4),
