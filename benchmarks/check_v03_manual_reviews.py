@@ -62,6 +62,17 @@ def valid_box(box, width, height):
             and 0 <= box[1] < box[3] <= height)
 
 
+def valid_span(span, caption):
+    return (isinstance(span,list) and len(span)==2
+            and all(type(v) is int for v in span)
+            and 0 <= span[0] < span[1] <= len(caption)
+            and bool(caption[span[0]:span[1]].strip()))
+
+
+def overlaps(a,b):
+    return max(a[0],b[0]) < min(a[1],b[1])
+
+
 def check_review(review, inputs_sha, items):
     reviewer = review.get("reviewer_id")
     if not isinstance(reviewer, str) or not reviewer.strip():
@@ -87,22 +98,28 @@ def check_review(review, inputs_sha, items):
             raise ValueError(f"{id}: answerable multi-panel figure needs at least two panels")
         dims = item["crop_dimensions_px"]
         seen_spans = []
+        scope_spans = []
         for label, panel in panels.items():
             if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{0,7}", label):
                 raise ValueError(f"{id}: use bare visible label, such as a or A1")
             if not all(valid_box(panel.get(k), *dims) for k in ("bbox_px", "label_bbox_px")):
                 raise ValueError(f"{id}/{label}: box outside PNG or not half-open integer")
+            scope = panel.get("semantic_scope_span")
+            if "semantic_scope_span" in panel:
+                if not valid_span(scope,caption):
+                    raise ValueError(f"{id}/{label}: invalid semantic scope span")
+                scope_spans.append((label,scope))
             span = panel.get("caption_span")
             if span is None and not row["answerable"]:
                 continue
-            if (not isinstance(span, list) or len(span) != 2
-                    or not all(type(v) is int for v in span)
-                    or not 0 <= span[0] < span[1] <= len(caption)
-                    or not caption[span[0]:span[1]].strip()):
+            if not valid_span(span,caption):
                 raise ValueError(f"{id}/{label}: invalid caption span")
-            if row["answerable"] and any(max(span[0], lo) < min(span[1], hi) for lo, hi in seen_spans):
+            if row["answerable"] and any(overlaps(span,other) for other in seen_spans):
                 raise ValueError(f"{id}: shared clause or overlapping spans cannot be distinct paired captions")
-            seen_spans.append(tuple(span))
+            seen_spans.append(span)
+        for label,scope in scope_spans:
+            if any(overlaps(scope,other) for other in seen_spans):
+                raise ValueError(f"{id}/{label}: semantic scope overlaps a panel-specific caption span")
         shared = row.get("shared_regions", [])
         if not isinstance(shared, list):
             raise ValueError(f"{id}: shared_regions must be a list")
@@ -138,6 +155,8 @@ def compare(sha_value, items, a, b):
             px, py = panes[0][label], panes[1][label]
             if px.get("caption_span") != py.get("caption_span"):
                 flags.append(f"{label}:caption_span")
+            if px.get("semantic_scope_span") != py.get("semantic_scope_span"):
+                flags.append(f"{label}:semantic_scope_span")
             if box_iou(px["bbox_px"], py["bbox_px"]) < .90:
                 flags.append(f"{label}:panel_box")
             if box_iou(px["label_bbox_px"], py["label_bbox_px"]) < .50:

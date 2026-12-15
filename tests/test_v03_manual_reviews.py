@@ -118,3 +118,27 @@ class ReviewerIntakeTests(unittest.TestCase):
         (self.tmp/"image.png").write_bytes(b"replaced")
         with self.assertRaisesRegex(ValueError,"checksum"):
             check.load_inputs(self.path)
+
+    def test_group_scope_can_be_shared_but_remains_separate_from_individual_spans(self):
+        self.item["caption"]+=" C-S-H and M-S-H."
+        self.path.write_text(json.dumps(dict(figures=[self.item])))
+        self.digest,self.items=check.load_inputs(self.path)
+        start=self.item["caption"].index("C-S-H")
+        alt=self.item["caption"].index("M-S-H")
+        for review in (self.a,self.b):
+            review["inputs_sha256"]=self.digest
+            row=review["figures"][0]
+            row["caption_sha256"]=check.sha(self.item["caption"].encode())
+            for panel in row["panels"]:
+                panel["semantic_scope_span"]=[start,start+5]
+        self.assertEqual(self.compare()["disagreements"],[])
+        panel=self.b["figures"][0]["panels"][1]
+        panel["semantic_scope_span"]=[alt,alt+5]
+        self.assertEqual(self.compare()["disagreements"][0]["discrepancies"],
+                         ["b:semantic_scope_span"])
+        panel["semantic_scope_span"]=[5,10]
+        with self.assertRaisesRegex(ValueError,"scope overlaps"):
+            self.compare()
+        panel["semantic_scope_span"]=[alt,alt+50]
+        with self.assertRaisesRegex(ValueError,"invalid semantic scope"):
+            self.compare()

@@ -16,6 +16,14 @@ Experimental. V0.4 is frozen. No predicted panel is automatically eligible for d
 
 Keep development, validation and blind papers separate by DOI. Use only openly licensed figures. Save exact source PDF DOI, license, PDF SHA-256, page, parent figure ID, render DPI, parent crop bbox and image SHA-256. Annotate on the original lossless parent PNG, coordinates half-open [left,top,right,bottom] in pixels. Record (a), (b), ... identity, label rectangle, full panel rectangle and literal caption phrase. For common-only or ambiguous captions mark answerable=false and include reason. Do not guess a panel-specific phrase from the drawing. Record shared regions and their scope separately. Do not include panel coordinates or expected labels in the input manifest.
 
+For independent review of a grouped caption, an optional panel field
+`semantic_scope_span` may point to the exact group descriptor in the original
+caption (half-open character offsets). It is separate from `caption_span`:
+several panels may share the same scope span, but the scope must not overlap
+any panel-specific span. Review intake reports disagreements without writing
+gold. An adjudicator may carry the independently verified descriptor into
+`semantic_groups` in the finalized gold; do not infer it from predictions.
+
 Store two manifests separately. Example inputs.json (placeholder values, NOT a test result):
 ```json
 {"figures":[{"id":"DOI/Fig3","image":"fig3.png","image_sha256":"<actual SHA256>","caption":"Figure 3. (a) compressive strength; (b) flexural strength.","doi":"<DOI>","license":"CC BY 4.0","page":6,"figure_id":"3","render_dpi":250,"parent_bbox_pt":[0,0,1,1]}]}
